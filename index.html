@@ -4041,7 +4041,7 @@
       // Feedback & Public Progress Board dialog (GitHub-free, API-ready)
       const FEEDBACK_STORAGE_KEY = "aion2-party-feedback-board-v2";
       const FEEDBACK_VOTES_KEY = "aion2-party-feedback-votes-v1";
-      const FEEDBACK_API_URL = ""; // 백엔드 연결 시 "/api/feedback" 또는 Google Apps Script URL 입력
+      const FEEDBACK_API_URL = "https://script.google.com/macros/s/AKfycbyf-_l2KVm0WI7JkPh9h8OWtOQrRVvc1LgT089W_ZHRPMg-6VjVMGRC_4Hi0BY1NyH_/exec";
       const FB_STATUS_LABEL = { open: "접수됨", review: "검토중", progress: "개발중", done: "완료됨", hold: "보류" };
       const feedbackDialog = document.getElementById("feedback-dialog");
       const feedbackStatus = document.getElementById("feedback-status");
@@ -4220,11 +4220,14 @@
       async function openFeedbackDialog() {
         if (feedbackStatus) { feedbackStatus.textContent = ""; feedbackStatus.className = "transfer-status"; }
         updatePollSelectedCount();
-        feedbackItemsCache = await fetchFeedbackBoard();
-        const totalBadge = document.getElementById("fb-total-count");
-        if (totalBadge) totalBadge.textContent = String(feedbackItemsCache.length);
-        if (activeFeedbackTab === "board") renderFeedbackBoard();
         if (feedbackDialog && !feedbackDialog.open) feedbackDialog.showModal();
+        if (activeFeedbackTab === "board") {
+          await refreshFeedbackBoard();
+        } else {
+          feedbackItemsCache = await fetchFeedbackBoard();
+          const totalBadge = document.getElementById("fb-total-count");
+          if (totalBadge) totalBadge.textContent = String(feedbackItemsCache.length);
+        }
       }
       function closeFeedbackDialog() {
         if (feedbackDialog && feedbackDialog.open) feedbackDialog.close();
