@@ -1,5 +1,5 @@
 /**
- * 아이온2 파티 메이커 — 공개 건의 · 기능 제안 게시판 (Google Sheets + Apps Script)
+ * 아이온2 편의 메이커 — 공개 건의 · 기능 제안 게시판 (Google Sheets + Apps Script)
  *
  * [설치 방법]
  * 1. 새 구글 스프레드시트 생성 후 상단 메뉴 [확장 프로그램] -> [Apps Script] 클릭

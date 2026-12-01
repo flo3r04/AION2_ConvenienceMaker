@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" id="meta-theme-color" content="#f2f4f6">
-  <title>아이온2 파티 메이커</title>
+  <title>아이온2 편의 메이커</title>
   <script>
     (function () {
       try {
@@ -181,6 +181,9 @@
     html[data-theme="dark"] .theme-toggle .icon-sun { display: inline-block; }
 
     .app { max-width: 1520px; margin: 0 auto; padding: 20px 28px 56px; }
+    .domain-migrate-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; padding: 13px 18px; border: 1px solid var(--blue-border); border-radius: 16px; background: var(--blue-soft); color: var(--ink); font-size: 13.5px; line-height: 1.5; }
+    .domain-migrate-banner[hidden] { display: none; }
+    .domain-migrate-banner strong { color: var(--blue-text); font-weight: 800; }
     .summary-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
     .summary-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: var(--shadow); }
     .summary-label { color: var(--muted); font-size: 13.5px; font-weight: 650; }
@@ -711,8 +714,8 @@
       <div class="brand">
         <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
         <div class="brand-copy">
-          <div class="brand-name">아이온2 파티 메이커</div>
-          <div class="brand-sub">무스펠 · 비탄 본캐·부캐 그룹 편성 도구</div>
+          <div class="brand-name">아이온2 편의 메이커</div>
+          <div class="brand-sub">아이온2 파티 편성 · 플레이 편의 도구</div>
         </div>
       </div>
       <div class="topbar-right">
@@ -731,6 +734,10 @@
   </div>
 
   <div class="app">
+    <div class="domain-migrate-banner" id="domain-migrate-banner" role="region" aria-label="새 도메인 이전 안내" hidden>
+      <div><strong>새 주소로 이전했어요!</strong> 이제 <b>conveniencemaker.vercel.app</b> 에서 이용하실 수 있습니다. 아래 버튼을 누르면 저장된 명단·편성 그대로 안전하게 이동합니다.</div>
+      <button class="button primary small" id="domain-migrate-btn" type="button">내 데이터 그대로 새 주소로 이동 →</button>
+    </div>
     <section class="summary-strip" aria-live="polite" aria-label="편성 현황 요약">
       <div class="summary-card"><span class="summary-label">전체 캐릭터</span><span class="summary-value" id="summary-characters">0<small>명</small></span></div>
       <div class="summary-card"><span class="summary-label">자동 편성 후보</span><span class="summary-value" id="summary-candidates">0<small>명</small></span></div>
@@ -925,15 +932,15 @@
     <div class="settings-content">
       <div class="settings-head">
         <div>
-          <h2 id="tutorial-title">아이온2 파티 메이커 사용 가이드</h2>
+          <h2 id="tutorial-title">아이온2 편의 메이커 사용 가이드</h2>
           <p>핵심 기능을 5단계로 빠르게 익혀 보세요. 상단 <b>사용법</b> 버튼으로 언제든 다시 볼 수 있어요.</p>
         </div>
         <button class="settings-close" id="close-tutorial" type="button" aria-label="튜토리얼 닫기">×</button>
       </div>
       <div class="tutorial-welcome-banner">
         <div class="tutorial-welcome-copy">
-          <strong>아이온2 플레이에 필요한 기능이 있으신가요?</strong><br>
-          파티 메이커 이외에도 아이온2를 플레이하시면서 구현되었으면 하는 기능이나 추가·개선을 원하시는 부분이 있다면 언제든 편하게 말씀해 주세요!
+          <strong>아이온2 플레이에 필요한 편의 기능이 있으신가요?</strong><br>
+          파티 편성 이외에도 아이온2를 플레이하시면서 구현되었으면 하는 편의 기능이나 추가·개선을 원하시는 부분이 있다면 언제든 편하게 말씀해 주세요!
         </div>
         <button class="button primary small" id="tutorial-open-feedback" type="button">건의 · 기능 제안하기 →</button>
       </div>
@@ -953,7 +960,7 @@
     <div class="settings-content">
       <div class="settings-head" style="margin-bottom:14px">
         <div>
-          <div class="changelog-crumb"><b>아이온2 파티 메이커</b> &nbsp;/&nbsp; 업데이트 내역</div>
+          <div class="changelog-crumb"><b>아이온2 편의 메이커</b> &nbsp;/&nbsp; 업데이트 내역</div>
           <h2 id="changelog-title">업데이트 내역</h2>
           <p>버전별 변경 내용을 시간순으로 확인하세요.</p>
         </div>
@@ -982,7 +989,7 @@
         <button class="settings-close" id="close-support" type="button" aria-label="후원 창 닫기">×</button>
       </div>
       <p class="support-copy">
-        아이온2 파티 메이커가 파티 편성에 도움이 되셨나요?<br>
+        아이온2 편의 메이커가 플레이에 도움이 되셨나요?<br>
         보내주시는 따뜻한 커피 한 잔의 후원은 더 나은 기능 개발과 지속적인 업데이트, 쾌적한 서비스 유지에 큰 힘이 됩니다.
       </p>
       <div class="account-box">
@@ -3501,7 +3508,7 @@
         ctx.textBaseline = "alphabetic";
         ctx.fillStyle = "#6b7684";
         ctx.font = "700 11.5px " + fontFamily;
-        ctx.fillText("아이온2 파티 메이커", PAD + 58, PAD + 19);
+        ctx.fillText("아이온2 편의 메이커", PAD + 58, PAD + 19);
 
         ctx.fillStyle = "#191f28";
         ctx.font = "800 26px " + fontFamily;
@@ -3798,7 +3805,7 @@
         ctx.font = "600 11px " + fontFamily;
         ctx.textBaseline = "middle";
         ctx.textAlign = "left";
-        ctx.fillText("아이온2 파티 메이커 · " + sectionName + " 편성 요약", PAD, bottomY + 20);
+        ctx.fillText("아이온2 편의 메이커 · " + sectionName + " 편성 요약", PAD, bottomY + 20);
         ctx.textAlign = "right";
         ctx.fillText("PNG 공유 카드 · " + dateInfo.display, W - PAD, bottomY + 20);
 
@@ -4058,7 +4065,7 @@
               '<div class="tutorial-visual-row"><div class="tutorial-visual-left"><span>업데이트 내역 · 다크/라이트 전환</span></div><span class="assignment-tag">상단 메뉴에서 바로 이용</span></div>' +
             '</div>',
           points: [
-            "<b>건의 · 제안</b>에서 파티 메이커뿐 아니라 아이온2 플레이에 필요한 기능·개선 의견을 남기고, 다른 이용자 의견에 <b>공감(👍)</b>할 수 있어요.",
+            "<b>건의 · 제안</b>에서 파티 편성뿐 아니라 아이온2 플레이에 필요한 편의 기능·개선 의견을 남기고, 다른 이용자 의견에 <b>공감(👍)</b>할 수 있어요.",
             "<b>업데이트</b> 버튼으로 버전별 신규 기능과 개선 내역을 시간순으로 언제든 확인할 수 있습니다.",
             "우측 상단 <b>다크 / 라이트</b> 버튼으로 눈이 편안한 테마로 즉시 전환할 수 있어요."
           ]
@@ -4731,6 +4738,28 @@
         document.getElementById("fb-pane-board").hidden = false;
         renderFeedbackBoard();
       });
+
+      // Old domain -> conveniencemaker.vercel.app 1-click data migration banner
+      (function initDomainMigrationBanner() {
+        const host = (window.location && window.location.hostname || "").toLowerCase();
+        const banner = document.getElementById("domain-migrate-banner");
+        const btn = document.getElementById("domain-migrate-btn");
+        if (!banner || !btn || host !== "partymaker-rho.vercel.app") return;
+        banner.hidden = false;
+        btn.addEventListener("click", async function () {
+          const targetBase = "https://conveniencemaker.vercel.app/";
+          if (state && Array.isArray(state.accounts) && state.accounts.length > 0) {
+            btn.disabled = true;
+            btn.textContent = "데이터 옮기는 중...";
+            try {
+              const code = await encodeStateCode(state);
+              window.location.href = targetBase + "#data=" + encodeURIComponent(code);
+              return;
+            } catch (e) {}
+          }
+          window.location.href = targetBase;
+        });
+      })();
 
       render();
       checkSharedLinkOnLoad();
