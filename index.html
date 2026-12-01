@@ -998,7 +998,10 @@
             <button class="fb-filter-btn" type="button" data-fb-status="progress">개발중</button>
             <button class="fb-filter-btn" type="button" data-fb-status="done">완료됨</button>
           </div>
-          <button class="fb-admin-toggle" id="fb-admin-toggle" type="button" title="개발자 진행 현황 관리">개발자 관리</button>
+          <div style="display:flex;align-items:center;gap:6px">
+            <button class="fb-admin-toggle" id="fb-refresh-btn" type="button" title="최신 의견 새로고침">새로고침</button>
+            <button class="fb-admin-toggle" id="fb-admin-toggle" type="button" title="개발자 진행 현황 관리">개발자 관리</button>
+          </div>
         </div>
         <div class="fb-sync-banner" id="fb-sync-banner"></div>
         <div class="feedback-board-list" id="fb-board-list"></div>
@@ -4094,10 +4097,21 @@
           refreshFeedbackBoard();
         }
       }
+      async function postFeedbackAction(bodyObj) {
+        const res = await fetch(FEEDBACK_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(bodyObj)
+        });
+        if (!res.ok) throw new Error("http_" + res.status);
+        const data = await res.json();
+        if (data && data.ok === false) throw new Error(data.error || "failed");
+        return data;
+      }
       async function fetchFeedbackBoard() {
         if (FEEDBACK_API_URL) {
           try {
-            const res = await fetch(FEEDBACK_API_URL, { headers: { "Accept": "application/json" } });
+            const res = await fetch(FEEDBACK_API_URL);
             if (res.ok) {
               const data = await res.json();
               if (Array.isArray(data.items)) return data.items;
@@ -4108,6 +4122,10 @@
         return loadLocalFeedbackBoard();
       }
       async function refreshFeedbackBoard() {
+        const list = document.getElementById("fb-board-list");
+        if (FEEDBACK_API_URL && list) {
+          list.innerHTML = '<div class="fb-empty">의견 목록을 불러오는 중이에요...</div>';
+        }
         feedbackItemsCache = await fetchFeedbackBoard();
         renderFeedbackBoard();
       }
@@ -4118,7 +4136,7 @@
         if (banner) {
           banner.innerHTML = FEEDBACK_API_URL
             ? "<b>실시간 공개 게시판</b> · 모든 이용자가 등록한 의견과 개발 진행 현황이 실시간 공유됩니다."
-            : "<b>미리보기 모드(로컬 저장)</b> · 공용 DB(Vercel + Upstash/Supabase 또는 Google Sheets)를 연결하면 모든 이용자가 의견을 함께 보고 개발자가 진행 상태를 실시간 관리할 수 있어요.";
+            : "<b>구글 시트 연결 대기 중</b> · Google Apps Script 웹 앱 URL을 연결하면 모든 이용자의 의견과 진행 현황이 실시간 공유됩니다.";
         }
         const adminBtn = document.getElementById("fb-admin-toggle");
         if (adminBtn) {
@@ -4231,9 +4249,14 @@
         });
         renderFeedbackBoard();
       });
-      document.getElementById("fb-admin-toggle").addEventListener("click", function () {
+      document.getElementById("fb-refresh-btn").addEventListener("click", async function () {
+        await refreshFeedbackBoard();
+        showToast("최신 의견 목록을 불러왔어요.");
+      });
+      document.getElementById("fb-admin-toggle").addEventListener("click", async function () {
         if (feedbackAdminMode) {
           feedbackAdminMode = false;
+          feedbackAdminPin = "";
           renderFeedbackBoard();
           showToast("개발자 관리 모드를 종료했어요.");
           return;
@@ -4241,7 +4264,13 @@
         if (FEEDBACK_API_URL) {
           const pin = window.prompt("개발자 관리자 비밀번호를 입력해 주세요:");
           if (!pin) return;
-          feedbackAdminPin = pin;
+          try {
+            await postFeedbackAction({ action: "verify_admin", pin: pin });
+            feedbackAdminPin = pin;
+          } catch (e) {
+            showToast("관리자 비밀번호가 일치하지 않아요.");
+            return;
+          }
         }
         feedbackAdminMode = true;
         renderFeedbackBoard();
@@ -4260,18 +4289,18 @@
           if (already) votedIds.splice(votedIds.indexOf(id), 1);
           else votedIds.push(id);
           saveLocalVotes(votedIds);
+          renderFeedbackBoard();
           if (FEEDBACK_API_URL) {
             try {
-              await fetch(FEEDBACK_API_URL, {
-                method: "PATCH",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ action: "vote", id: id, delta: delta })
-              });
+              const res = await postFeedbackAction({ action: "vote", id: id, delta: delta });
+              if (Array.isArray(res.items)) {
+                feedbackItemsCache = res.items;
+                renderFeedbackBoard();
+              }
             } catch (e) {}
           } else {
             saveLocalFeedbackBoard(feedbackItemsCache);
           }
-          renderFeedbackBoard();
           return;
         }
         const saveBtn = event.target.closest("[data-fb-admin-save]");
@@ -4284,18 +4313,20 @@
           const target = feedbackItemsCache.find(function (x) { return x.id === id; });
           if (!target) return;
           if (FEEDBACK_API_URL) {
+            saveBtn.disabled = true;
             try {
-              const res = await fetch(FEEDBACK_API_URL, {
-                method: "PATCH",
-                headers: { "Content-Type": "application/json", "x-admin-pin": feedbackAdminPin },
-                body: JSON.stringify({ action: "admin", id: id, status: nextStatus, reply: nextReply })
-              });
-              if (!res.ok) { showToast("관리자 인증에 실패했어요."); return; }
-            } catch (e) { showToast("서버 저장에 실패했어요."); return; }
+              const res = await postFeedbackAction({ action: "admin", pin: feedbackAdminPin, id: id, status: nextStatus, reply: nextReply });
+              if (Array.isArray(res.items)) feedbackItemsCache = res.items;
+            } catch (e) {
+              saveBtn.disabled = false;
+              showToast("관리자 저장에 실패했어요: " + (e.message || "오류"));
+              return;
+            }
+          } else {
+            target.status = nextStatus;
+            target.reply = nextReply;
+            saveLocalFeedbackBoard(feedbackItemsCache);
           }
-          target.status = nextStatus;
-          target.reply = nextReply;
-          if (!FEEDBACK_API_URL) saveLocalFeedbackBoard(feedbackItemsCache);
           renderFeedbackBoard();
           showToast("진행 현황을 업데이트했어요.");
           return;
@@ -4305,16 +4336,20 @@
           const id = delBtn.dataset.fbAdminDel;
           if (!window.confirm("이 의견을 삭제할까요?")) return;
           if (FEEDBACK_API_URL) {
+            delBtn.disabled = true;
             try {
-              const res = await fetch(FEEDBACK_API_URL + "?id=" + encodeURIComponent(id), {
-                method: "DELETE",
-                headers: { "x-admin-pin": feedbackAdminPin }
-              });
-              if (!res.ok) { showToast("관리자 인증에 실패했어요."); return; }
-            } catch (e) { showToast("삭제에 실패했어요."); return; }
+              const res = await postFeedbackAction({ action: "delete", pin: feedbackAdminPin, id: id });
+              if (Array.isArray(res.items)) feedbackItemsCache = res.items;
+              else feedbackItemsCache = feedbackItemsCache.filter(function (x) { return x.id !== id; });
+            } catch (e) {
+              delBtn.disabled = false;
+              showToast("삭제에 실패했어요: " + (e.message || "오류"));
+              return;
+            }
+          } else {
+            feedbackItemsCache = feedbackItemsCache.filter(function (x) { return x.id !== id; });
+            saveLocalFeedbackBoard(feedbackItemsCache);
           }
-          feedbackItemsCache = feedbackItemsCache.filter(function (x) { return x.id !== id; });
-          if (!FEEDBACK_API_URL) saveLocalFeedbackBoard(feedbackItemsCache);
           renderFeedbackBoard();
           showToast("의견을 삭제했어요.");
         }
@@ -4362,19 +4397,31 @@
           feedbackStatus.className = "transfer-status error";
           return;
         }
+        const submitBtn = document.getElementById("submit-feedback-btn");
         if (FEEDBACK_API_URL) {
+          if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "등록 중..."; }
           try {
-            const res = await fetch(FEEDBACK_API_URL, {
-              method: "POST",
-              headers: { "Content-Type": "application/json", "Accept": "application/json" },
-              body: JSON.stringify(payload)
+            const res = await postFeedbackAction({
+              action: "create",
+              category: payload.category,
+              polls: payload.polls,
+              message: payload.message,
+              author: payload.author
             });
-            if (!res.ok) throw new Error("failed");
+            if (Array.isArray(res.items)) feedbackItemsCache = res.items;
+            const createdId = res.id || payload.id;
+            const votedIds = loadLocalVotes();
+            if (votedIds.indexOf(createdId) === -1) {
+              votedIds.push(createdId);
+              saveLocalVotes(votedIds);
+            }
           } catch (e) {
             feedbackStatus.textContent = "서버 등록에 실패했어요. 잠시 후 다시 시도해 주세요.";
             feedbackStatus.className = "transfer-status error";
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "의견 등록하기"; }
             return;
           }
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "의견 등록하기"; }
         } else {
           feedbackItemsCache.unshift(payload);
           saveLocalFeedbackBoard(feedbackItemsCache);
@@ -4388,7 +4435,15 @@
         updatePollSelectedCount();
         feedbackStatus.textContent = "";
         showToast("소중한 의견이 등록되었어요!");
-        switchFeedbackTab("board");
+        activeFeedbackTab = "board";
+        document.querySelectorAll("#feedback-tabs [data-fb-tab]").forEach(function (btn) {
+          const isActive = btn.dataset.fbTab === "board";
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-selected", String(isActive));
+        });
+        document.getElementById("fb-pane-write").hidden = true;
+        document.getElementById("fb-pane-board").hidden = false;
+        renderFeedbackBoard();
       });
 
       render();
