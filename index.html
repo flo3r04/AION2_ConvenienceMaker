@@ -163,8 +163,8 @@
     .brand-copy { display: grid; gap: 1px; }
     .brand-name { font-size: 16.5px; font-weight: 800; letter-spacing: -.03em; color: var(--ink); line-height: 1.2; }
     .brand-sub { color: var(--muted); font-size: 12px; font-weight: 500; }
-    .nav-btn { display: inline-flex; align-items: center; gap: 5px; height: 36px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: var(--ink-soft); font-size: 13px; font-weight: 600; white-space: nowrap; transition: background .15s var(--ease), color .15s var(--ease), transform .12s var(--ease); }
-    .nav-btn:hover { background: var(--surface-2); color: var(--ink); }
+    .nav-btn { display: inline-flex; align-items: center; gap: 5px; height: 36px; padding: 0 12px; border: 0; border-radius: 10px; background: var(--surface-2); color: var(--ink-soft); font-size: 13px; font-weight: 650; white-space: nowrap; transition: background .15s var(--ease), color .15s var(--ease), transform .12s var(--ease); }
+    .nav-btn:hover { background: var(--surface-hover); color: var(--ink); }
     .nav-btn:active { transform: scale(0.97); }
     .nav-btn svg { width: 15px; height: 15px; flex: 0 0 auto; color: var(--muted); }
     .nav-btn:hover svg { color: var(--ink-soft); }
@@ -718,14 +718,14 @@
       <div class="topbar-right">
         <button class="nav-btn" id="open-tutorial" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>사용법</button>
         <button class="nav-btn" id="open-changelog" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>업데이트</button>
-        <button class="nav-btn" id="open-support" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>커피 사주기</button>
         <button class="nav-btn" id="open-feedback" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h8"/><path d="M8 14h5"/></svg>건의 · 제안</button>
-        <button class="nav-btn emphasis" id="open-transfer" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 21H3v-5"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>저장 · 불러오기</button>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="테마 전환" aria-pressed="false" title="라이트 / 다크 모드 전환">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
           <span id="theme-toggle-label">다크</span>
         </button>
+        <button class="nav-btn emphasis" id="open-transfer" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 21H3v-5"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>저장 · 불러오기</button>
+        <button class="nav-btn" id="open-support" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>커피 사주기</button>
       </div>
     </header>
   </div>
