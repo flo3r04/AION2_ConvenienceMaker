@@ -442,14 +442,15 @@
     .toast.show { transform: translateY(0) scale(1); opacity: 1; }
 
     /* Toss Modals */
-    #group-settings-dialog, #transfer-dialog, #image-export-dialog, #tutorial-dialog, #support-dialog, #feedback-dialog { width: min(760px, calc(100vw - 28px)); max-height: min(88vh, 840px); overflow: auto; padding: 0; border: 0; border-radius: 24px; background: var(--paper); color: var(--ink); box-shadow: var(--shadow-pop); }
-    #group-settings-dialog[open], #transfer-dialog[open], #image-export-dialog[open], #tutorial-dialog[open], #support-dialog[open], #feedback-dialog[open] { animation: dialogReveal .22s var(--ease) both; }
+    #group-settings-dialog, #transfer-dialog, #image-export-dialog, #tutorial-dialog, #support-dialog, #feedback-dialog, #changelog-dialog { width: min(760px, calc(100vw - 28px)); max-height: min(88vh, 840px); overflow: auto; padding: 0; border: 0; border-radius: 24px; background: var(--paper); color: var(--ink); box-shadow: var(--shadow-pop); }
+    #group-settings-dialog[open], #transfer-dialog[open], #image-export-dialog[open], #tutorial-dialog[open], #support-dialog[open], #feedback-dialog[open], #changelog-dialog[open] { animation: dialogReveal .22s var(--ease) both; }
     #transfer-dialog { width: min(680px, calc(100vw - 28px)); }
     #image-export-dialog { width: min(920px, calc(100vw - 28px)); }
-    #tutorial-dialog { width: min(650px, calc(100vw - 28px)); }
+    #tutorial-dialog { width: min(700px, calc(100vw - 28px)); }
     #support-dialog { width: min(460px, calc(100vw - 28px)); }
     #feedback-dialog { width: min(650px, calc(100vw - 28px)); }
-    #group-settings-dialog::backdrop, #transfer-dialog::backdrop, #image-export-dialog::backdrop, #tutorial-dialog::backdrop, #support-dialog::backdrop, #feedback-dialog::backdrop { background: var(--backdrop-bg); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); animation: softFade .18s ease both; }
+    #changelog-dialog { width: min(680px, calc(100vw - 28px)); }
+    #group-settings-dialog::backdrop, #transfer-dialog::backdrop, #image-export-dialog::backdrop, #tutorial-dialog::backdrop, #support-dialog::backdrop, #feedback-dialog::backdrop, #changelog-dialog::backdrop { background: var(--backdrop-bg); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); animation: softFade .18s ease both; }
 
     /* Support (Coffee) & Feedback Modals */
     .support-hero { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
@@ -536,10 +537,43 @@
     .fb-del-cancel { height: 30px; padding: 0 9px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--paper); color: var(--muted); font-size: 11.5px; font-weight: 700; }
     .fb-empty { padding: 32px 16px; text-align: center; color: var(--muted); font-size: 13px; border: 1px dashed var(--line-strong); border-radius: 16px; background: var(--surface); }
 
-    .tutorial-steps-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 16px; }
-    .tutorial-step-tab { display: flex; align-items: center; justify-content: center; gap: 5px; height: 36px; padding: 0 9px; border: 0; border-radius: 10px; background: var(--surface-2); color: var(--muted); font-size: 12.5px; font-weight: 650; transition: background .14s, color .14s; }
+    .tutorial-welcome-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; padding: 13px 16px; border: 1px solid var(--blue-border); border-radius: 16px; background: var(--blue-soft); }
+    .tutorial-welcome-copy { flex: 1 1 260px; color: var(--ink); font-size: 13px; line-height: 1.55; font-weight: 600; }
+    .tutorial-welcome-copy strong { color: var(--blue-text); font-weight: 800; }
+    .tutorial-steps-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-bottom: 16px; }
+    .tutorial-step-tab { display: flex; align-items: center; justify-content: center; gap: 4px; height: 36px; padding: 0 7px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 650; white-space: nowrap; transition: background .14s, border-color .14s, color .14s; }
     .tutorial-step-tab:hover { background: var(--surface-hover); color: var(--ink); }
-    .tutorial-step-tab.active { background: var(--blue); color: #ffffff; font-weight: 700; }
+    .tutorial-step-tab.active { border-color: var(--blue); background: var(--blue); color: #ffffff; font-weight: 750; }
+
+    /* Changelog Modal (Accordion Timeline) */
+    .changelog-crumb { margin-bottom: 6px; color: var(--subtle); font-size: 12px; font-weight: 650; }
+    .changelog-crumb b { color: var(--ink-soft); }
+    .changelog-list { display: grid; margin-top: 6px; border-top: 1px solid var(--line); }
+    .changelog-item { border-bottom: 1px solid var(--line); }
+    .changelog-row { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: 16px; width: 100%; padding: 16px 4px; border: 0; background: transparent; color: var(--ink); text-align: left; transition: background .14s var(--ease); border-radius: 10px; }
+    .changelog-row:hover { background: var(--surface); }
+    .changelog-date { display: grid; gap: 2px; padding-right: 14px; border-right: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+    .changelog-date strong { color: var(--ink-soft); font-size: 13px; font-weight: 750; line-height: 1.2; }
+    .changelog-date small { color: var(--subtle); font-size: 11.5px; font-weight: 600; }
+    .changelog-ver-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+    .changelog-ver { font-size: 16px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .changelog-summary { color: var(--muted); font-size: 12.5px; font-weight: 550; }
+    .changelog-right { display: inline-flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+    .changelog-current-badge { display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border-radius: 7px; background: var(--healer-bg); color: var(--healer-fg); font-size: 11.5px; font-weight: 750; }
+    .changelog-toggle-label { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 12.5px; font-weight: 650; }
+    .changelog-row:hover .changelog-toggle-label { color: var(--ink); }
+    .changelog-details { padding: 2px 8px 18px 88px; animation: softFade .16s var(--ease) both; }
+    .changelog-details[hidden] { display: none; }
+    .changelog-notes { margin: 0; padding: 14px 16px; list-style: none; display: grid; gap: 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .changelog-notes li { display: flex; align-items: flex-start; gap: 8px; color: var(--ink-soft); font-size: 13px; line-height: 1.55; }
+    .cl-tag { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; height: 21px; padding: 0 7px; margin-top: 1px; border-radius: 6px; font-size: 11px; font-weight: 750; }
+    .cl-tag.new { background: var(--blue-soft); color: var(--blue-text); }
+    .cl-tag.imp { background: var(--healer-bg); color: var(--healer-fg); }
+    .cl-tag.ui { background: var(--dps-bg); color: var(--dps-fg); }
+    .changelog-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .changelog-ver-foot { color: var(--subtle); font-size: 12.5px; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .version-foot-btn { border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; padding: 2px 6px; border-radius: 6px; transition: background .14s, color .14s; }
+    .version-foot-btn:hover { background: var(--surface-2); color: var(--blue-text); }
     .tutorial-stage { padding: 20px; border: 0; border-radius: 18px; background: var(--surface); }
     .tutorial-badge { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px; padding: 4px 10px; border-radius: 7px; background: var(--blue-soft); color: var(--blue-text); font-size: 11.5px; font-weight: 700; }
     .tutorial-stage h3 { margin: 0 0 8px; font-size: 18px; font-weight: 800; letter-spacing: -.03em; color: var(--ink); }
@@ -652,6 +686,10 @@
       .image-scope-label { justify-content: space-between; }
       .image-toolbar-actions .button { flex: 1; }
       .tutorial-steps-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .changelog-row { grid-template-columns: 58px minmax(0, 1fr) auto; gap: 10px; padding: 13px 2px; }
+      .changelog-date { padding-right: 10px; }
+      .changelog-summary { display: none; }
+      .changelog-details { padding: 2px 2px 14px 2px; }
       .tutorial-footer { flex-direction: column; align-items: stretch; }
       .tutorial-nav-actions { justify-content: flex-end; }
       .tutorial-nav-actions .button { flex: 1; }
@@ -679,6 +717,7 @@
       </div>
       <div class="topbar-right">
         <button class="nav-btn" id="open-tutorial" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>사용법</button>
+        <button class="nav-btn" id="open-changelog" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>업데이트</button>
         <button class="nav-btn" id="open-support" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>커피 사주기</button>
         <button class="nav-btn" id="open-feedback" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h8"/><path d="M8 14h5"/></svg>건의 · 제안</button>
         <button class="nav-btn emphasis" id="open-transfer" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 21H3v-5"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>저장 · 불러오기</button>
@@ -777,7 +816,7 @@
         </div>
         <div class="groups" id="groups"></div>
         <div class="planner-foot">
-          <span class="local-note">등록한 명단과 편성은 이 기기에 자동 저장됩니다.</span>
+          <span class="local-note">등록한 명단과 편성은 이 기기에 자동 저장됩니다. <button class="version-foot-btn" id="foot-open-changelog" type="button" title="업데이트 내역 보기">v1.5.0</button></span>
           <button class="button small danger" id="reset-all" type="button">전체 데이터 초기화</button>
         </div>
       </section>
@@ -887,9 +926,16 @@
       <div class="settings-head">
         <div>
           <h2 id="tutorial-title">아이온2 파티 메이커 사용 가이드</h2>
-          <p>핵심 기능을 4단계로 빠르게 익혀 보세요. 상단 <b>? 사용법</b> 버튼으로 언제든 다시 볼 수 있어요.</p>
+          <p>핵심 기능을 5단계로 빠르게 익혀 보세요. 상단 <b>사용법</b> 버튼으로 언제든 다시 볼 수 있어요.</p>
         </div>
         <button class="settings-close" id="close-tutorial" type="button" aria-label="튜토리얼 닫기">×</button>
+      </div>
+      <div class="tutorial-welcome-banner">
+        <div class="tutorial-welcome-copy">
+          <strong>아이온2 플레이에 필요한 기능이 있으신가요?</strong><br>
+          파티 메이커 이외에도 아이온2를 플레이하시면서 구현되었으면 하는 기능이나 추가·개선을 원하시는 부분이 있다면 언제든 편하게 말씀해 주세요!
+        </div>
+        <button class="button primary small" id="tutorial-open-feedback" type="button">건의 · 기능 제안하기 →</button>
       </div>
       <div class="tutorial-steps-nav" id="tutorial-steps-nav" role="tablist" aria-label="가이드 단계"></div>
       <div class="tutorial-stage" id="tutorial-stage"></div>
@@ -899,6 +945,24 @@
           <button class="button small" id="tutorial-prev" type="button">이전</button>
           <button class="button primary small" id="tutorial-next" type="button">다음 →</button>
         </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="changelog-dialog" aria-labelledby="changelog-title">
+    <div class="settings-content">
+      <div class="settings-head" style="margin-bottom:14px">
+        <div>
+          <div class="changelog-crumb"><b>아이온2 파티 메이커</b> &nbsp;/&nbsp; 업데이트 내역</div>
+          <h2 id="changelog-title">업데이트 내역</h2>
+          <p>버전별 변경 내용을 시간순으로 확인하세요.</p>
+        </div>
+        <button class="settings-close" id="close-changelog" type="button" aria-label="업데이트 내역 닫기">×</button>
+      </div>
+      <div class="changelog-list" id="changelog-list"></div>
+      <div class="changelog-footer">
+        <span class="changelog-ver-foot" id="changelog-current-foot">현재 버전 v1.5.0</span>
+        <button class="button small" id="cancel-changelog" type="button">닫기</button>
       </div>
     </div>
   </dialog>
@@ -3848,45 +3912,130 @@
         }
       });
 
+      const APP_VERSION = "v1.5.0";
+      const CHANGELOG_ENTRIES = [
+        {
+          version: "v1.5.0",
+          date: "12.02",
+          year: "2026",
+          summary: "실시간 건의 게시판 · 업데이트 내역 · 사용 가이드 개편",
+          notes: [
+            { tag: "new", label: "신규", text: "Google Sheets 연동 실시간 공개 건의 · 기능 제안 게시판 및 개발 진행 현황(접수됨·검토중·개발중·완료됨) 표시 기능 추가" },
+            { tag: "new", label: "신규", text: "개발자 전용 인라인 관리자 인증, 진행 상태·답변 수정 및 게시글 직접 삭제 기능 추가" },
+            { tag: "new", label: "신규", text: "버전별 변경 사항을 시간순으로 펼쳐 볼 수 있는 업데이트 내역 모달 구현" },
+            { tag: "imp", label: "개선", text: "신규 기능에 맞춰 사용법 팝업을 5단계로 개편하고 상단에 아이온2 기능 제안 안내 배너 추가" }
+          ]
+        },
+        {
+          version: "v1.4.0",
+          date: "12.01",
+          year: "2026",
+          summary: "토스(TDS) 스타일 UI 전면 개편 · 다크 모드 · 커피 후원",
+          notes: [
+            { tag: "ui", label: "디자인", text: "눈의 피로를 줄인 토스(TDS) 스타일 라이트·다크 테마 전면 개편 및 탱커·딜러·힐러 3색 시맨틱 가독성 강화" },
+            { tag: "imp", label: "개선", text: "라이트 ↔ 다크 모드 전환 시 밀림 없이 0ms 즉시 전환되도록 최적화" },
+            { tag: "new", label: "신규", text: "상단 네비게이션에 '개발자에게 커피 사주기' 후원 모달 및 토스뱅크 계좌번호 원클릭 복사 기능 추가" }
+          ]
+        },
+        {
+          version: "v1.3.0",
+          date: "12.01",
+          year: "2026",
+          summary: "던전별 출발 시간 · 비고 설정 및 PNG 일정 배너",
+          notes: [
+            { tag: "new", label: "신규", text: "무스펠 · 비탄 던전별로 출발 시간과 비고 안내 문구를 따로 입력·저장하는 출발 일정 바 추가" },
+            { tag: "imp", label: "개선", text: "고해상도 PNG 공유 카드 상단에 출발 시각·비고 안내 배너가 자동 포함되도록 개선" }
+          ]
+        },
+        {
+          version: "v1.2.0",
+          date: "11.27",
+          year: "2026",
+          summary: "본캐별·클래스·투입 가능 필터 & 스크롤 고정 명단",
+          notes: [
+            { tag: "new", label: "신규", text: "명단 필터 하단에 본캐릭터(계정)별 칩을 추가해 해당 계정의 본캐·부캐만 바로 모아보기 지원" },
+            { tag: "new", label: "신규", text: "그룹별 [투입 가능] 필터로 아직 해당 그룹에 들어가지 않은 계정만 강조 표시" },
+            { tag: "imp", label: "개선", text: "스크롤 시 왼쪽 캐릭터 명단이 따라오는 sticky 패널 및 캐릭터를 잡은 채 휠 스크롤 드래그 배치 구현" }
+          ]
+        },
+        {
+          version: "v1.1.0",
+          date: "11.27",
+          year: "2026",
+          summary: "유동 자동 편성 로직 · 빠른 프리셋 · 9개 직업 아이콘",
+          notes: [
+            { tag: "new", label: "신규", text: "2힐 파티 [치유성 + 호법성] 조합 우선 및 인원 부족 시 정석 → 1힐 → 노탱 자동 대체 유동 편성 추가" },
+            { tag: "new", label: "신규", text: "편성 설정에 정석(탱1·딜2·힐2), 1힐(탱1·딜3·힐1), 노탱(딜4·힐1) 원클릭 프리셋 추가" },
+            { tag: "ui", label: "디자인", text: "검성~권성 9개 직업 공식 클래스 아이콘을 명단·드롭다운·파티·PNG 편성표 전체에 적용" }
+          ]
+        },
+        {
+          version: "v1.0.0",
+          date: "11.26",
+          year: "2026",
+          summary: "아이온2 파티 메이커 최초 출시",
+          notes: [
+            { tag: "new", label: "신규", text: "무스펠 · 비탄 독립 저장, 계정당 1캐릭터 자동 제한, 수동 고정 + 빈 자리 자동 편성 구현" },
+            { tag: "new", label: "신규", text: "2x 고해상도 PNG 편성표 이미지 저장/클립보드 복사 및 저장 코드·공유 링크 기기 동기화 지원" }
+          ]
+        }
+      ];
+
       const TUTORIAL_STORAGE_KEY = "aion2-party-maker-tutorial-seen-v1";
       const TUTORIAL_STEPS = [
         {
-          tab: "1. 명단 등록",
-          badge: "STEP 01 · 캐릭터 & 던전",
-          title: "본캐와 부캐를 등록하면 그룹이 자동 생성돼요",
-          lead: "계정별로 본캐와 부캐(직업·전투력)를 입력하면, 캐릭터가 가장 많은 계정 수에 맞춰 1그룹·2그룹이 자동으로 만들어집니다.",
+          tab: "1. 명단 · 필터",
+          badge: "STEP 01 · 캐릭터 등록 & 빠른 탐색",
+          title: "본캐·부캐 등록부터 4가지 필터로 빠르게 찾아 배치하세요",
+          lead: "계정별로 본캐와 부캐를 등록하면 계정당 캐릭터 수에 맞춰 1·2·3그룹이 자동 생성되며, 명단이 많아도 필터로 원하는 캐릭터만 즉시 골라볼 수 있어요.",
           visual:
             '<div class="tutorial-visual">' +
               '<div class="tutorial-visual-row"><div class="tutorial-visual-left"><span>홍길동</span>' + renderJobTag("검성") + '<span class="type-tag main">본캐</span></div><span class="power">50,000</span></div>' +
-              '<div class="tutorial-visual-row"><div class="tutorial-visual-left"><span>홍길동부캐</span>' + renderJobTag("치유성") + '<span class="type-tag">부캐 1</span></div><span class="power">38,000</span></div>' +
+              '<div class="tutorial-visual-row highlight"><div class="tutorial-visual-left"><span>필터: 1그룹 투입 가능 · 본캐별 · 역할 · 9개 직업</span></div><span class="assignment-tag locked">명단 스크롤 고정</span></div>' +
             '</div>',
           points: [
-            "<b>무스펠 · 비탄</b> 탭은 서로 독립적으로 저장되며, 던전별 <b>최소 전투력(K)</b> 기준을 따로 설정할 수 있어요.",
-            "한 그룹(1·2파티 합산) 안에는 <b>같은 계정의 캐릭터 1명</b>만 배치되도록 자동 제한됩니다.",
-            "명단 왼쪽 체크박스를 해제하면 해당 캐릭터는 자동 편성 후보에서 제외됩니다."
+            "<b>무스펠 · 비탄</b> 탭은 서로 독립 저장되며, 던전별 <b>최소 전투력(K)</b> 기준도 따로 설정할 수 있어요.",
+            "<b>투입 가능(그룹별) · 역할 · 9개 직업 · 본캐별</b> 필터를 조합해 아직 배치되지 않은 캐릭터만 한눈에 추려볼 수 있습니다.",
+            "스크롤을 내려도 왼쪽 명단이 함께 따라오며, 캐릭터를 잡은 채 <b>마우스 휠 스크롤</b>로 아래 그룹까지 바로 끌어 놓을 수 있어요."
           ]
         },
         {
-          tab: "2. 수동 고정",
-          badge: "STEP 02 · 수동 배치 & 자동 편성",
-          title: "본캐를 먼저 직접 배치해도 자동 편성 시 유지돼요",
-          lead: "직업 밸런스나 전투력에 맞춰 먼저 넣고 싶은 캐릭터를 드래그(또는 ＋ 버튼)로 배치한 뒤 전체 자동 편성을 눌러 보세요.",
+          tab: "2. 고정 · 자동",
+          badge: "STEP 02 · 수동 고정 & 유동 자동 편성",
+          title: "본캐를 먼저 고정해 두고 남은 자리만 똑똑하게 채우세요",
+          lead: "직접 넣고 싶은 캐릭터를 드래그(또는 ＋ 버튼)로 먼저 배치하면 자동 '고정'되며, 전체/그룹 자동 편성 시 빈 자리만 역할에 맞춰 채워집니다.",
           visual:
             '<div class="tutorial-visual">' +
               '<div class="tutorial-visual-row highlight"><div class="tutorial-visual-left"><span>1. 메인탱커</span>' + renderJobTag("수호성") + '<span class="type-tag main">본캐</span></div><span class="assignment-tag locked">고정 · 자동 편성 시 유지</span></div>' +
-              '<div class="tutorial-visual-row"><div class="tutorial-visual-left"><span>2~5. 남은 빈 자리</span><span class="job-tag">딜러 · 힐러</span></div><span class="assignment-tag">자동 편성으로 충원</span></div>' +
+              '<div class="tutorial-visual-row"><div class="tutorial-visual-left"><span>2~5. 남은 자리</span><span class="job-tag">치유+호법 우선 · 유동 대체</span></div><span class="assignment-tag">자동 편성으로 충원</span></div>' +
             '</div>',
           points: [
-            "직접 배치한 캐릭터는 자동으로 <b>고정</b> 상태가 되어 <b>전체 자동 편성</b>이나 <b>이 그룹 자동 편성</b>을 눌러도 초기화되지 않습니다.",
-            "슬롯 오른쪽의 <b>자물쇠(고정) 버튼</b>을 눌러 수동 고정을 해제하거나, 자동 배치된 캐릭터를 추가로 고정할 수 있어요.",
-            "<b>편성 설정</b>에서 파티별 탱커·딜러·힐러 수와 본캐 목표 수, 부캐 충원 여부를 자유롭게 바꿀 수 있습니다."
+            "2힐 파티는 <b>치유성 + 호법성</b> 조합을 우선 맞추고, 인원이 부족한 부캐 라인은 <b>정석 → 1힐 → 노탱</b> 순으로 빈 자리 없이 자동 대체됩니다.",
+            "슬롯 오른쪽 <b>고정(자물쇠) 버튼</b>으로 언제든 고정·해제할 수 있으며, 한 그룹 안에는 계정당 1캐릭터만 들어갑니다.",
+            "<b>편성 설정</b>에서 본캐 목표 수와 정석/1힐/노탱 빠른 프리셋, 유동 조합 켜기·끄기를 자유롭게 조절할 수 있어요."
           ]
         },
         {
-          tab: "3. 기기 동기화",
-          badge: "STEP 03 · 코드 저장 & 공유 링크",
-          title: "저장 코드와 공유 링크로 여러 기기에서 불러오세요",
-          lead: "입력한 명단과 편성은 현재 브라우저에 자동 저장되며, 다른 PC·모바일로 옮길 때는 상단 '저장 · 불러오기'를 사용하면 됩니다.",
+          tab: "3. 일정 · PNG",
+          badge: "STEP 03 · 출발 안내 & 고해상도 PNG 공유",
+          title: "출발 시간과 비고를 담아 깔끔한 편성표 사진으로 공유하세요",
+          lead: "던전별 출발 시간과 안내 문구를 적어 둔 뒤 'PNG 공유' 또는 그룹별 'PNG' 버튼을 누르면 바로 공유 가능한 고해상도 편성표 이미지가 만들어집니다.",
+          visual:
+            '<div class="tutorial-visual">' +
+              '<div class="tutorial-visual-row highlight"><div class="tutorial-visual-left"><span>22:00 출발 · 아티팩트 점령전 종료 후 출발</span></div><span class="assignment-tag locked">PNG 상단 배너 자동 반영</span></div>' +
+              '<div class="tutorial-visual-row"><div class="tutorial-visual-left"><span>이미지 클립보드 복사</span><span class="job-tag">Ctrl + V</span></div><span class="assignment-tag">카톡 · 디스코드 즉시 붙여넣기</span></div>' +
+            '</div>',
+          points: [
+            "<b>출발 시간 · 비고 안내</b>는 무스펠/비탄별로 각각 저장되며 PNG 공유 카드 최상단에 보기 좋게 함께 출력됩니다.",
+            "미리보기 창에서 <b>전체 그룹</b> 또는 <b>특정 그룹만</b> 골라 2x 고해상도 PNG로 저장하거나 클립보드에 복사할 수 있어요.",
+            "PC에서는 <b>이미지 클립보드 복사</b> 후 카카오톡·디스코드 채팅창에 바로 <b>Ctrl+V</b>로 붙여넣으면 가장 빠릅니다."
+          ]
+        },
+        {
+          tab: "4. 동기화",
+          badge: "STEP 04 · 코드 저장 & 공유 링크",
+          title: "저장 코드와 공유 링크로 PC·모바일 어디서든 이어서 쓰세요",
+          lead: "입력한 명단과 편성은 현재 브라우저에 자동 저장되며, 기기를 옮기거나 파티원에게 전달할 때는 상단 '저장 · 불러오기'를 이용하면 됩니다.",
           visual:
             '<div class="tutorial-visual">' +
               '<div class="tutorial-visual-row highlight"><div class="tutorial-visual-left"><span>저장 코드 복사</span><span class="job-tag">AION2Z:...</span></div><span class="assignment-tag locked">명단 + 편성 전체 저장</span></div>' +
@@ -3899,19 +4048,19 @@
           ]
         },
         {
-          tab: "4. PNG 공유",
-          badge: "STEP 04 · 한눈에 보는 편성표 이미지",
-          title: "완성된 파티를 고해상도 PNG 사진으로 공유하세요",
-          lead: "편성이 끝나면 'PNG 공유'(전체 그룹) 또는 각 그룹의 'PNG' 버튼으로 깔끔한 요약 편성표 이미지를 만들 수 있어요.",
+          tab: "5. 소통 · 테마",
+          badge: "STEP 05 · 실시간 건의 · 업데이트 · 다크모드",
+          title: "필요한 기능을 제안하고 개발 진행 현황을 함께 확인하세요",
+          lead: "상단 메뉴에서 실시간 건의 게시판, 업데이트 내역, 다크/라이트 즉시 전환, 개발자 커피 후원 기능을 모두 이용할 수 있습니다.",
           visual:
             '<div class="tutorial-visual">' +
-              '<div class="tutorial-visual-row highlight"><div class="tutorial-visual-left"><span>PNG 파일 저장</span><span class="job-tag">2x 고해상도</span></div><span class="assignment-tag locked">모바일 · 보관용</span></div>' +
-              '<div class="tutorial-visual-row"><div class="tutorial-visual-left"><span>이미지 클립보드 복사</span><span class="job-tag">Ctrl + V</span></div><span class="assignment-tag">카톡 · 디스코드 즉시 붙여넣기</span></div>' +
+              '<div class="tutorial-visual-row highlight"><div class="tutorial-visual-left"><span>건의 · 제안 게시판</span><span class="job-tag">접수됨 · 검토중 · 개발중 · 완료됨</span></div><span class="assignment-tag locked">실시간 공유 · 공감 투표</span></div>' +
+              '<div class="tutorial-visual-row"><div class="tutorial-visual-left"><span>업데이트 내역 · 다크/라이트 전환</span></div><span class="assignment-tag">상단 메뉴에서 바로 이용</span></div>' +
             '</div>',
           points: [
-            "편집 버튼 없이 <b>출발 시간·비고 안내, 던전명, 그룹별 1·2파티, 직업·본캐/부캐·역할·평균 전투력</b>만 한눈에 정리됩니다.",
-            "미리보기 창에서 <b>전체 그룹</b> 또는 <b>특정 그룹만</b> 골라 출력할 수 있어요.",
-            "PC에서는 <b>이미지 클립보드 복사</b> 후 카카오톡·디스코드 채팅창에 바로 <b>Ctrl+V</b>로 붙여넣으면 가장 편합니다."
+            "<b>건의 · 제안</b>에서 파티 메이커뿐 아니라 아이온2 플레이에 필요한 기능·개선 의견을 남기고, 다른 이용자 의견에 <b>공감(👍)</b>할 수 있어요.",
+            "<b>업데이트</b> 버튼으로 버전별 신규 기능과 개선 내역을 시간순으로 언제든 확인할 수 있습니다.",
+            "우측 상단 <b>다크 / 라이트</b> 버튼으로 눈이 편안한 테마로 즉시 전환할 수 있어요."
           ]
         }
       ];
@@ -4008,6 +4157,73 @@
       });
       document.getElementById("tutorial-dialog").addEventListener("cancel", function () {
         saveTutorialDismissPreference();
+      });
+      document.getElementById("tutorial-dialog").addEventListener("click", function (event) {
+        if (event.target === event.currentTarget) closeTutorialDialog();
+      });
+      document.getElementById("tutorial-open-feedback").addEventListener("click", function () {
+        closeTutorialDialog();
+        switchFeedbackTab("write");
+        openFeedbackDialog();
+      });
+
+      // Changelog modal (accordion timeline)
+      const changelogDialog = document.getElementById("changelog-dialog");
+      const expandedChangelogVersions = new Set();
+
+      function renderChangelogList() {
+        const container = document.getElementById("changelog-list");
+        const foot = document.getElementById("changelog-current-foot");
+        if (foot) foot.textContent = "현재 버전 " + APP_VERSION;
+        if (!container) return;
+        container.innerHTML = CHANGELOG_ENTRIES.map(function (entry, index) {
+          const isOpen = expandedChangelogVersions.has(entry.version);
+          const isCurrent = index === 0 || entry.version === APP_VERSION;
+          return '<div class="changelog-item">' +
+            '<button class="changelog-row" type="button" data-changelog-ver="' + safe(entry.version) + '" aria-expanded="' + String(isOpen) + '">' +
+              '<span class="changelog-date"><strong>' + safe(entry.date) + '</strong><small>' + safe(entry.year) + '</small></span>' +
+              '<span class="changelog-ver-wrap">' +
+                '<span class="changelog-ver">' + safe(entry.version) + '</span>' +
+                '<span class="changelog-summary">' + safe(entry.summary) + '</span>' +
+              '</span>' +
+              '<span class="changelog-right">' +
+                (isCurrent ? '<span class="changelog-current-badge">현재 버전</span>' : '') +
+                '<span class="changelog-toggle-label">' + (isOpen ? '내역 접기 −' : '내역 펼치기 +') + '</span>' +
+              '</span>' +
+            '</button>' +
+            '<div class="changelog-details"' + (isOpen ? '' : ' hidden') + '>' +
+              '<ul class="changelog-notes">' +
+                entry.notes.map(function (n) {
+                  return '<li><span class="cl-tag ' + safe(n.tag) + '">' + safe(n.label) + '</span><span>' + safe(n.text) + '</span></li>';
+                }).join("") +
+              '</ul>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+      }
+
+      function openChangelogDialog() {
+        renderChangelogList();
+        if (changelogDialog && !changelogDialog.open) changelogDialog.showModal();
+      }
+      function closeChangelogDialog() {
+        if (changelogDialog && changelogDialog.open) changelogDialog.close();
+      }
+
+      document.getElementById("open-changelog").addEventListener("click", openChangelogDialog);
+      document.getElementById("foot-open-changelog").addEventListener("click", openChangelogDialog);
+      document.getElementById("close-changelog").addEventListener("click", closeChangelogDialog);
+      document.getElementById("cancel-changelog").addEventListener("click", closeChangelogDialog);
+      changelogDialog.addEventListener("click", function (event) {
+        if (event.target === changelogDialog) closeChangelogDialog();
+      });
+      document.getElementById("changelog-list").addEventListener("click", function (event) {
+        const row = event.target.closest("[data-changelog-ver]");
+        if (!row) return;
+        const ver = row.dataset.changelogVer;
+        if (expandedChangelogVersions.has(ver)) expandedChangelogVersions.delete(ver);
+        else expandedChangelogVersions.add(ver);
+        renderChangelogList();
       });
 
       // Support (Buy me a coffee) dialog
