@@ -202,12 +202,19 @@
     .dungeon-tab { min-width: 104px; padding: 9px 17px; border: 0; border-radius: 9px; background: transparent; color: #70796c; font-size: 13.5px; font-weight: 800; }
     .dungeon-tab:hover { background: #fff; color: var(--green-dark); }
     .dungeon-tab.active { background: var(--green); color: #fff; box-shadow: 0 4px 9px #46694c26; }
-    .section-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 16px; flex-wrap: wrap; }
+    .section-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; flex-wrap: wrap; }
     .section-description { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
     .power-floor { display: flex; align-items: center; gap: 7px; flex: 0 0 auto; color: #687164; font-size: 12.5px; font-weight: 750; }
     .power-floor input { width: 92px; height: 35px; padding: 0 9px; border: 1px solid #e3e8df; border-radius: 8px; outline: none; background: #fff; font-size: 13px; }
     .power-floor input:focus { border-color: #84a18a; box-shadow: 0 0 0 3px #edf4e9; }
     .power-floor small { color: #9aa196; font-size: 11.5px; font-weight: 600; }
+    .schedule-bar { display: grid; grid-template-columns: 164px minmax(0, 1fr) auto; align-items: end; gap: 10px; margin: 0 0 16px; padding: 12px 14px; border: 1px solid #e4ece1; border-radius: 13px; background: #f8fbf6; }
+    .schedule-field { display: grid; gap: 5px; min-width: 0; }
+    .schedule-field label { display: inline-flex; align-items: center; gap: 5px; color: #4d5a49; font-size: 12px; font-weight: 800; }
+    .schedule-field input { width: 100%; min-width: 0; height: 36px; padding: 0 10px; border: 1px solid #dfe7dc; border-radius: 8px; outline: none; background: #fff; color: var(--ink); font-size: 13px; transition: border-color .15s, box-shadow .15s; }
+    .schedule-field input:focus { border-color: #84a18a; box-shadow: 0 0 0 3px #edf4e9; }
+    .schedule-field input::placeholder { color: #aab2a7; }
+    .schedule-clear { height: 36px; min-height: 36px; }
     .planner-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
     .planner-title { margin: 0; font-size: 20px; font-weight: 850; letter-spacing: -.035em; }
     .planner-subtitle { margin: 5px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
@@ -368,6 +375,8 @@
       .section-toolbar { align-items: flex-start; flex-direction: column; }
       .power-floor { width: 100%; }
       .power-floor input { flex: 1; }
+      .schedule-bar { grid-template-columns: 1fr; align-items: stretch; }
+      .schedule-clear { width: 100%; }
       .role-guide { align-items: flex-start; }
       .target-control { width: 100%; margin: 4px 0 0; }
       .target-select { flex: 1; }
@@ -470,6 +479,17 @@
             <input id="power-floor" type="number" min="0" step="0.1" placeholder="@@@" aria-label="전투력 기준, 천 단위">
             <small>K 이상</small>
           </label>
+        </div>
+        <div class="schedule-bar" aria-label="출발 시간 및 비고 설정">
+          <div class="schedule-field">
+            <label for="departure-time">출발 시간</label>
+            <input id="departure-time" type="time" aria-label="파티 출발 시간">
+          </div>
+          <div class="schedule-field">
+            <label for="departure-note">출발 안내 · 비고 <small style="color:#8d9689;font-weight:600">(PNG 공유 카드에 함께 표시)</small></label>
+            <input id="departure-note" type="text" maxlength="80" placeholder="예: 10시 이후 아티팩트 점령전 끝난 후 출발" aria-label="출발 안내 및 비고">
+          </div>
+          <button class="button small schedule-clear" id="clear-schedule" type="button">일정 비우기</button>
         </div>
         <div class="planner-head">
           <div><h2 class="planner-title" id="planner-heading">그룹 편성</h2><p class="planner-subtitle">직접 배치해 고정한 캐릭터는 유지한 채 빈 자리를 자동 편성합니다. 편성 설정에서 역할 수와 본캐 목표를 조정하세요.</p></div>
@@ -803,14 +823,14 @@
             return {
               accounts: saved.accounts,
               sections: {
-                erosion: { powerFloorK: "", groups: legacyGroups },
-                tragedy: { powerFloorK: "", groups: Array.from({ length: desired }, emptyGroup) }
+                erosion: { powerFloorK: "", departureTime: "", departureNote: "", groups: legacyGroups },
+                tragedy: { powerFloorK: "", departureTime: "", departureNote: "", groups: Array.from({ length: desired }, emptyGroup) }
               },
               activeSection: "erosion"
             };
           }
         } catch (error) { /* Use a clean roster if saved browser data is unavailable. */ }
-        return { accounts: [], sections: { erosion: { powerFloorK: "", groups: [emptyGroup()] }, tragedy: { powerFloorK: "", groups: [emptyGroup()] } }, activeSection: "erosion" };
+        return { accounts: [], sections: { erosion: { powerFloorK: "", departureTime: "", departureNote: "", groups: [emptyGroup()] }, tragedy: { powerFloorK: "", departureTime: "", departureNote: "", groups: [emptyGroup()] } }, activeSection: "erosion" };
       }
 
       function loadLegacyGroups(saved, desired) {
@@ -872,6 +892,8 @@
         const source = section && typeof section === "object" ? section : {};
         return {
           powerFloorK: source.powerFloorK == null ? "" : String(source.powerFloorK),
+          departureTime: source.departureTime == null ? "" : String(source.departureTime).slice(0, 10),
+          departureNote: source.departureNote == null ? "" : String(source.departureNote).slice(0, 80),
           groups: Array.isArray(source.groups) ? source.groups.map(normalizeGroup) : fallbackGroups.map(normalizeGroup)
         };
       }
@@ -1262,6 +1284,8 @@
         document.getElementById("section-description").textContent = SECTION_LABELS[activeSectionKey] + " 편성은 " + otherSection + "과 별도로 저장됩니다. 전투력 기준은 비워 두면 적용하지 않습니다.";
         document.getElementById("planner-heading").textContent = SECTION_LABELS[activeSectionKey] + " 그룹 편성";
         document.getElementById("power-floor").value = currentSection().powerFloorK;
+        document.getElementById("departure-time").value = currentSection().departureTime || "";
+        document.getElementById("departure-note").value = currentSection().departureNote || "";
       }
 
       function renderGroupSelector() {
@@ -1494,6 +1518,30 @@
         saveState();
         render();
         showToast(event.target.value ? SECTION_LABELS[activeSectionKey] + " 자동 편성 기준을 " + event.target.value + "K로 저장했어요." : "전투력 기준을 해제했어요.");
+      });
+
+      document.getElementById("departure-time").addEventListener("change", function (event) {
+        currentSection().departureTime = event.target.value;
+        saveState();
+        showToast(event.target.value ? SECTION_LABELS[activeSectionKey] + " 출발 시간을 " + event.target.value + "로 저장했어요." : "출발 시간을 비웠어요.");
+      });
+
+      document.getElementById("departure-note").addEventListener("input", function (event) {
+        currentSection().departureNote = event.target.value.slice(0, 80);
+        saveState();
+      });
+
+      document.getElementById("clear-schedule").addEventListener("click", function () {
+        const sec = currentSection();
+        if (!sec.departureTime && !sec.departureNote) {
+          showToast("비울 출발 일정이 없어요.");
+          return;
+        }
+        sec.departureTime = "";
+        sec.departureNote = "";
+        saveState();
+        renderSectionControls();
+        showToast(SECTION_LABELS[activeSectionKey] + " 출발 시간과 비고를 비웠어요.");
       });
 
       document.getElementById("close-settings").addEventListener("click", function () { document.getElementById("group-settings-dialog").close(); });
@@ -1793,9 +1841,10 @@
       });
       document.getElementById("reset-all").addEventListener("click", function () {
         const hasAssignments = SECTION_KEYS.some(function (key) { return state.sections[key].groups.some(function (group) { return group.parties.some(function (party) { return party.some(Boolean); }); }); });
-        if (!state.accounts.length && !hasAssignments) { showToast("초기화할 데이터가 없어요."); return; }
+        const hasSchedule = SECTION_KEYS.some(function (key) { return Boolean(state.sections[key].departureTime || state.sections[key].departureNote); });
+        if (!state.accounts.length && !hasAssignments && !hasSchedule) { showToast("초기화할 데이터가 없어요."); return; }
         if (!window.confirm("등록한 캐릭터와 파티 배치를 모두 삭제할까요?")) return;
-        state = { accounts: [], sections: { erosion: { powerFloorK: "", groups: [emptyGroup()] }, tragedy: { powerFloorK: "", groups: [emptyGroup()] } }, activeSection: activeSectionKey };
+        state = { accounts: [], sections: { erosion: { powerFloorK: "", departureTime: "", departureNote: "", groups: [emptyGroup()] }, tragedy: { powerFloorK: "", departureTime: "", departureNote: "", groups: [emptyGroup()] } }, activeSection: activeSectionKey };
         saveState();
         render();
         showToast("모든 데이터를 초기화했어요.");
@@ -2369,7 +2418,9 @@
                 }),
                 group.flexibleRoles !== false ? 1 : 0
               ];
-            })
+            }),
+            normalized.departureTime || "",
+            normalized.departureNote || ""
           ];
         }
 
@@ -2430,9 +2481,11 @@
 
           function unpackSection(rawSection) {
             if (!Array.isArray(rawSection)) {
-              return { powerFloorK: "", groups: Array.from({ length: desired }, emptyGroup) };
+              return { powerFloorK: "", departureTime: "", departureNote: "", groups: Array.from({ length: desired }, emptyGroup) };
             }
             const powerFloorK = rawSection[0] == null ? "" : String(rawSection[0]);
+            const departureTime = rawSection[2] == null ? "" : String(rawSection[2]).slice(0, 10);
+            const departureNote = rawSection[3] == null ? "" : String(rawSection[3]).slice(0, 80);
             const rawGroups = Array.isArray(rawSection[1]) ? rawSection[1] : [];
             const groups = rawGroups.map(function (rawGroup) {
               if (!Array.isArray(rawGroup)) return emptyGroup();
@@ -2470,7 +2523,7 @@
                 partyRoles: partyRoles
               });
             });
-            const section = { powerFloorK: powerFloorK, groups: groups };
+            const section = { powerFloorK: powerFloorK, departureTime: departureTime, departureNote: departureNote, groups: groups };
             while (section.groups.length < desired) section.groups.push(emptyGroup());
             if (section.groups.length > desired) section.groups.length = desired;
             return section;
@@ -2668,8 +2721,8 @@
           state = {
             accounts: decoded.state.accounts,
             sections: {
-              erosion: { powerFloorK: "", groups: Array.from({ length: desired }, emptyGroup) },
-              tragedy: { powerFloorK: "", groups: Array.from({ length: desired }, emptyGroup) }
+              erosion: { powerFloorK: "", departureTime: "", departureNote: "", groups: Array.from({ length: desired }, emptyGroup) },
+              tragedy: { powerFloorK: "", departureTime: "", departureNote: "", groups: Array.from({ length: desired }, emptyGroup) }
             },
             activeSection: activeSectionKey
           };
@@ -2828,8 +2881,28 @@
         return { display: yyyy + "." + mm + "." + dd, file: yyyy + mm + dd };
       }
 
+      function drawClockIcon(ctx, cx, cy, r, color) {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.6;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - r * 0.55);
+        ctx.lineTo(cx, cy);
+        ctx.lineTo(cx + r * 0.45, cy + r * 0.2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
       function renderPartySummaryCanvas(scopeValue) {
         const groups = currentGroups();
+        const section = currentSection();
+        const departureTime = (section.departureTime || "").trim();
+        const departureNote = (section.departureNote || "").trim();
+        const hasSchedule = Boolean(departureTime || departureNote);
         const selectedIndices = scopeValue === "all"
           ? groups.map(function (_g, idx) { return idx; })
           : [Math.max(0, Math.min(groups.length - 1, Number(scopeValue) || 0))];
@@ -2844,10 +2917,12 @@
         const PAD = 36;
         const CW = W - PAD * 2;
         const HEADER_H = 98;
+        const SCHEDULE_H = hasSchedule ? 54 : 0;
+        const SCHEDULE_GAP = hasSchedule ? 14 : 0;
         const GROUP_H = 446;
         const GROUP_GAP = 20;
         const FOOTER_H = 34;
-        const totalH = PAD + HEADER_H + 18 + selectedIndices.length * GROUP_H + Math.max(0, selectedIndices.length - 1) * GROUP_GAP + 18 + FOOTER_H + 24;
+        const totalH = PAD + HEADER_H + SCHEDULE_GAP + SCHEDULE_H + 18 + selectedIndices.length * GROUP_H + Math.max(0, selectedIndices.length - 1) * GROUP_GAP + 18 + FOOTER_H + 24;
 
         const scale = 2;
         const canvas = document.createElement("canvas");
@@ -2932,8 +3007,41 @@
           ctx.fillText(truncateCanvasText(ctx, card.value, cardW - 24), cx + 13, cy + 50);
         });
 
-        // Draw each group card
+        // Optional departure time & note banner
         let cursorY = PAD + HEADER_H + 18;
+        if (hasSchedule) {
+          const sy = PAD + HEADER_H + SCHEDULE_GAP;
+          fillStrokeRoundedRect(ctx, PAD, sy, CW, SCHEDULE_H, 14, "#edf4e9", "#c7dcc5", 1);
+
+          const badgeLabel = departureTime ? departureTime + " 출발" : "출발 안내";
+          ctx.font = "800 13px " + fontFamily;
+          const badgeTextW = ctx.measureText(badgeLabel).width;
+          const badgeH = 30;
+          const badgeW = Math.ceil(badgeTextW + 38);
+          const badgeX = PAD + 14;
+          const badgeY = sy + (SCHEDULE_H - badgeH) / 2;
+          fillStrokeRoundedRect(ctx, badgeX, badgeY, badgeW, badgeH, 9, "#46694c", null);
+          drawClockIcon(ctx, badgeX + 16, badgeY + badgeH / 2, 6.5, "#ffffff");
+          ctx.fillStyle = "#ffffff";
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.fillText(badgeLabel, badgeX + 28, badgeY + badgeH / 2 + 0.5);
+
+          const noteX = badgeX + badgeW + 14;
+          const noteMaxW = PAD + CW - 18 - noteX;
+          if (departureNote) {
+            ctx.fillStyle = "#20271f";
+            ctx.font = "700 14px " + fontFamily;
+            ctx.fillText(truncateCanvasText(ctx, departureNote, noteMaxW), noteX, sy + SCHEDULE_H / 2 + 0.5);
+          } else {
+            ctx.fillStyle = "#4b5b47";
+            ctx.font = "600 13px " + fontFamily;
+            ctx.fillText("집합 및 출발 예정 시각", noteX, sy + SCHEDULE_H / 2 + 0.5);
+          }
+          cursorY = sy + SCHEDULE_H + 18;
+        }
+
+        // Draw each group card
         selectedIndices.forEach(function (groupIndex) {
           const group = groups[groupIndex];
           const gx = PAD;
@@ -3339,7 +3447,7 @@
               '<div class="tutorial-visual-row"><div class="tutorial-visual-left"><span>이미지 클립보드 복사</span><span class="job-tag">Ctrl + V</span></div><span class="assignment-tag">카톡 · 디스코드 즉시 붙여넣기</span></div>' +
             '</div>',
           points: [
-            "편집 버튼 없이 <b>던전명 · 그룹별 1·2파티 · 직업 · 본캐/부캐 · 역할 · 평균 전투력</b>만 한눈에 정리됩니다.",
+            "편집 버튼 없이 <b>출발 시간·비고 안내, 던전명, 그룹별 1·2파티, 직업·본캐/부캐·역할·평균 전투력</b>만 한눈에 정리됩니다.",
             "미리보기 창에서 <b>전체 그룹</b> 또는 <b>특정 그룹만</b> 골라 출력할 수 있어요.",
             "PC에서는 <b>이미지 클립보드 복사</b> 후 카카오톡·디스코드 채팅창에 바로 <b>Ctrl+V</b>로 붙여넣으면 가장 편합니다."
           ]
