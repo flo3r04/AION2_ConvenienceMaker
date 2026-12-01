@@ -1,7 +1,7 @@
-# Partymaker Workspace Rules
+# Convenience Maker (아이온2 편의 메이커) Workspace Rules
 
 ## 브랜치 전략 (개발 `dev` / 실서비스 `main` 분리 운영)
-- **`main` 브랜치 (운영 · 실서비스)**: 일반 이용자가 접속하는 공식 배포 버전(`https://partymaker-rho.vercel.app/`). **사용자가 명시적으로 정식 배포(릴리즈)를 요청하기 전에는 직접 푸시하지 않습니다.**
+- **`main` 브랜치 (운영 · 실서비스)**: 일반 이용자가 접속하는 공식 배포 버전(`https://conveniencemaker.vercel.app/`). **사용자가 명시적으로 정식 배포(릴리즈)를 요청하기 전에는 직접 푸시하지 않습니다.**
 - **`dev` 브랜치 (개발 · 검수용 프리뷰)**: 모든 일상적인 기능 개발·UI 수정·문서 업데이트는 **`dev` 브랜치**에서 진행합니다. `origin/dev`에 푸시하면 Vercel이 개발자 확인용 프리뷰 URL에 자동 배포하며, 실서비스(`main`)에는 영향을 주지 않습니다.
 
 ## 평소 개발 작업 완료 후 자동 커밋 및 푸시 (`dev`)
