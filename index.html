@@ -525,6 +525,15 @@
     .fb-admin-select { height: 34px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--paper); color: var(--ink); font-size: 12px; font-weight: 700; outline: none; }
     .fb-admin-input { flex: 1; min-width: 160px; height: 34px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--paper); color: var(--ink); font-size: 12.5px; outline: none; }
     .fb-admin-input:focus, .fb-admin-select:focus { border-color: var(--blue); }
+    .fb-admin-login { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 12px; padding: 11px 12px; border: 1px solid var(--blue-border); border-radius: 12px; background: var(--blue-soft); animation: softDrop .16s var(--ease) both; }
+    .fb-admin-login[hidden] { display: none; }
+    .fb-admin-login input { flex: 1; min-width: 150px; height: 36px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 9px; background: var(--paper); color: var(--ink); font-size: 13px; outline: none; }
+    .fb-admin-login input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-ring); }
+    .fb-admin-del-group { display: inline-flex; align-items: center; gap: 5px; }
+    .fb-del-btn { display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 10px; border: 1px solid transparent; border-radius: 8px; background: var(--red-soft); color: var(--red-fg); font-size: 12px; font-weight: 750; transition: background .14s, color .14s; }
+    .fb-del-btn:hover { background: var(--red); color: #ffffff; }
+    .fb-del-btn.confirm { background: var(--red); color: #ffffff; }
+    .fb-del-cancel { height: 30px; padding: 0 9px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--paper); color: var(--muted); font-size: 11.5px; font-weight: 700; }
     .fb-empty { padding: 32px 16px; text-align: center; color: var(--muted); font-size: 13px; border: 1px dashed var(--line-strong); border-radius: 16px; background: var(--surface); }
 
     .tutorial-steps-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 16px; }
@@ -1003,6 +1012,11 @@
             <button class="fb-admin-toggle" id="fb-admin-toggle" type="button" title="개발자 진행 현황 관리">개발자 관리</button>
           </div>
         </div>
+        <form class="fb-admin-login" id="fb-admin-login-form" hidden>
+          <input id="fb-admin-pin-input" type="password" placeholder="개발자 관리자 비밀번호 입력" autocomplete="off" aria-label="개발자 관리자 비밀번호">
+          <button class="button primary small" id="fb-admin-pin-submit" type="submit">관리자 인증</button>
+          <button class="button small" id="fb-admin-pin-cancel" type="button">취소</button>
+        </form>
         <div class="fb-sync-banner" id="fb-sync-banner"></div>
         <div class="feedback-board-list" id="fb-board-list"></div>
       </div>
@@ -4050,8 +4064,10 @@
       let activeFeedbackTab = "write";
       let activeFeedbackStatusFilter = "all";
       let feedbackItemsCache = [];
-      let feedbackAdminMode = false;
       let feedbackAdminPin = "";
+      try { feedbackAdminPin = sessionStorage.getItem("aion2-party-fb-admin-pin") || ""; } catch (e) {}
+      let feedbackAdminMode = Boolean(feedbackAdminPin);
+      let pendingDeleteFeedbackId = "";
 
       function formatNowShort() {
         const now = new Date();
@@ -4172,9 +4188,16 @@
                   '</select>' +
                   '<input class="fb-admin-input" type="text" data-fb-admin-reply="' + safe(item.id) + '" value="' + safe(item.reply || "") + '" placeholder="개발자 진행 안내 / 답변 입력">' +
                   '<button class="button primary small" type="button" data-fb-admin-save="' + safe(item.id) + '">저장</button>' +
-                  '<button class="button danger small" type="button" data-fb-admin-del="' + safe(item.id) + '">삭제</button>' +
                 '</div>' +
               '</div>'
+            : "";
+          const deleteHtml = feedbackAdminMode
+            ? (pendingDeleteFeedbackId === item.id
+                ? '<div class="fb-admin-del-group">' +
+                    '<button class="fb-del-btn confirm" type="button" data-fb-admin-del-confirm="' + safe(item.id) + '">정말 삭제</button>' +
+                    '<button class="fb-del-cancel" type="button" data-fb-admin-del-cancel="1">취소</button>' +
+                  '</div>'
+                : '<button class="fb-del-btn" type="button" data-fb-admin-del="' + safe(item.id) + '">게시글 삭제</button>')
             : "";
           return '<article class="fb-card" data-fb-id="' + safe(item.id) + '">' +
             '<div class="fb-card-head">' +
@@ -4189,6 +4212,7 @@
             replyHtml +
             '<div class="fb-card-foot">' +
               '<button class="fb-vote-btn' + (voted ? ' voted' : '') + '" type="button" data-fb-vote="' + safe(item.id) + '">👍 공감 ' + (Number(item.votes) || 0) + '</button>' +
+              deleteHtml +
             '</div>' +
             adminHtml +
           '</article>';
@@ -4256,28 +4280,58 @@
         await refreshFeedbackBoard();
         showToast("최신 의견 목록을 불러왔어요.");
       });
-      document.getElementById("fb-admin-toggle").addEventListener("click", async function () {
+      const adminLoginForm = document.getElementById("fb-admin-login-form");
+      const adminPinInput = document.getElementById("fb-admin-pin-input");
+      document.getElementById("fb-admin-toggle").addEventListener("click", function () {
         if (feedbackAdminMode) {
           feedbackAdminMode = false;
           feedbackAdminPin = "";
+          pendingDeleteFeedbackId = "";
+          try { sessionStorage.removeItem("aion2-party-fb-admin-pin"); } catch (e) {}
+          if (adminLoginForm) adminLoginForm.hidden = true;
           renderFeedbackBoard();
           showToast("개발자 관리 모드를 종료했어요.");
           return;
         }
         if (FEEDBACK_API_URL) {
-          const pin = window.prompt("개발자 관리자 비밀번호를 입력해 주세요:");
-          if (!pin) return;
-          try {
-            await postFeedbackAction({ action: "verify_admin", pin: pin });
-            feedbackAdminPin = pin;
-          } catch (e) {
-            showToast("관리자 비밀번호가 일치하지 않아요.");
-            return;
+          if (adminLoginForm) {
+            adminLoginForm.hidden = !adminLoginForm.hidden;
+            if (!adminLoginForm.hidden && adminPinInput) {
+              adminPinInput.value = "";
+              adminPinInput.focus();
+            }
           }
+          return;
         }
         feedbackAdminMode = true;
         renderFeedbackBoard();
         showToast("개발자 관리 모드가 활성화되었어요.");
+      });
+      document.getElementById("fb-admin-pin-cancel").addEventListener("click", function () {
+        if (adminLoginForm) adminLoginForm.hidden = true;
+        if (adminPinInput) adminPinInput.value = "";
+      });
+      adminLoginForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        const pin = adminPinInput ? adminPinInput.value.trim() : "";
+        if (!pin) { showToast("비밀번호를 입력해 주세요."); return; }
+        const btn = document.getElementById("fb-admin-pin-submit");
+        if (btn) { btn.disabled = true; btn.textContent = "확인 중..."; }
+        try {
+          await postFeedbackAction({ action: "verify_admin", pin: pin });
+          feedbackAdminPin = pin;
+          feedbackAdminMode = true;
+          try { sessionStorage.setItem("aion2-party-fb-admin-pin", pin); } catch (e) {}
+          adminLoginForm.hidden = true;
+          if (adminPinInput) adminPinInput.value = "";
+          renderFeedbackBoard();
+          showToast("개발자 관리 모드가 활성화되었어요. 게시글 수정·삭제가 가능합니다.");
+        } catch (e) {
+          showToast("관리자 비밀번호가 일치하지 않아요.");
+          if (adminPinInput) { adminPinInput.select(); adminPinInput.focus(); }
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = "관리자 인증"; }
+        }
       });
       document.getElementById("fb-board-list").addEventListener("click", async function (event) {
         const voteBtn = event.target.closest("[data-fb-vote]");
@@ -4336,16 +4390,28 @@
         }
         const delBtn = event.target.closest("[data-fb-admin-del]");
         if (delBtn) {
-          const id = delBtn.dataset.fbAdminDel;
-          if (!window.confirm("이 의견을 삭제할까요?")) return;
+          pendingDeleteFeedbackId = delBtn.dataset.fbAdminDel;
+          renderFeedbackBoard();
+          return;
+        }
+        if (event.target.closest("[data-fb-admin-del-cancel]")) {
+          pendingDeleteFeedbackId = "";
+          renderFeedbackBoard();
+          return;
+        }
+        const delConfirmBtn = event.target.closest("[data-fb-admin-del-confirm]");
+        if (delConfirmBtn) {
+          const id = delConfirmBtn.dataset.fbAdminDelConfirm;
           if (FEEDBACK_API_URL) {
-            delBtn.disabled = true;
+            delConfirmBtn.disabled = true;
+            delConfirmBtn.textContent = "삭제 중...";
             try {
               const res = await postFeedbackAction({ action: "delete", pin: feedbackAdminPin, id: id });
               if (Array.isArray(res.items)) feedbackItemsCache = res.items;
               else feedbackItemsCache = feedbackItemsCache.filter(function (x) { return x.id !== id; });
             } catch (e) {
-              delBtn.disabled = false;
+              delConfirmBtn.disabled = false;
+              delConfirmBtn.textContent = "정말 삭제";
               showToast("삭제에 실패했어요: " + (e.message || "오류"));
               return;
             }
@@ -4353,8 +4419,9 @@
             feedbackItemsCache = feedbackItemsCache.filter(function (x) { return x.id !== id; });
             saveLocalFeedbackBoard(feedbackItemsCache);
           }
+          pendingDeleteFeedbackId = "";
           renderFeedbackBoard();
-          showToast("의견을 삭제했어요.");
+          showToast("게시글을 삭제했어요.");
         }
       });
       document.getElementById("feedback-category-chips").addEventListener("click", function (event) {
