@@ -840,7 +840,7 @@
         </div>
         <div class="groups" id="groups"></div>
         <div class="planner-foot">
-          <span class="local-note">등록한 명단과 편성은 이 기기에 자동 저장됩니다. <button class="version-foot-btn" id="foot-open-changelog" type="button" title="업데이트 내역 보기">v1.5.1</button></span>
+          <span class="local-note">등록한 명단과 편성은 이 기기에 자동 저장됩니다. <button class="version-foot-btn" id="foot-open-changelog" type="button" title="업데이트 내역 보기">v1.5.2</button></span>
           <button class="button small danger" id="reset-all" type="button">전체 데이터 초기화</button>
         </div>
       </section>
@@ -985,7 +985,7 @@
       </div>
       <div class="changelog-list" id="changelog-list"></div>
       <div class="changelog-footer">
-        <span class="changelog-ver-foot" id="changelog-current-foot">현재 버전 v1.5.1</span>
+        <span class="changelog-ver-foot" id="changelog-current-foot">현재 버전 v1.5.2</span>
         <button class="button small" id="cancel-changelog" type="button">닫기</button>
       </div>
     </div>
@@ -3932,8 +3932,20 @@
         }
       });
 
-      const APP_VERSION = "v1.5.1";
+      const APP_VERSION = "v1.5.2";
       const CHANGELOG_ENTRIES = [
+        {
+          version: "v1.5.2",
+          date: "12.08",
+          year: "2026",
+          summary: "화면 정리 · 모바일 입력 편의 개선",
+          notes: [
+            { tag: "ui", label: "디자인", text: "겹겹이 쌓인 상자를 걷어내고 그룹은 구분선, 파티 슬롯은 줄 목록으로 바꿔 편성 화면을 더 가볍게 정리" },
+            { tag: "ui", label: "디자인", text: "상단 요약 카드를 편성 제목 아래 한 줄 현황으로 합치고, 정석 파티 구성(탱1·딜2·힐2)을 담은 새 로고 적용" },
+            { tag: "imp", label: "개선", text: "휴대폰에서 입력란을 누를 때 화면이 확대되지 않도록 입력 글자 크기 조정, 모바일 상단 메뉴가 화면 밖으로 넘치던 문제 수정" },
+            { tag: "imp", label: "개선", text: "링크 공유 시 사이트 설명이 표시되도록 페이지 설명·파비콘 추가" }
+          ]
+        },
         {
           version: "v1.5.1",
           date: "12.02",
