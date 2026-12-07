@@ -475,7 +475,6 @@
     #group-settings-dialog::backdrop, #transfer-dialog::backdrop, #image-export-dialog::backdrop, #tutorial-dialog::backdrop, #support-dialog::backdrop, #feedback-dialog::backdrop, #changelog-dialog::backdrop { background: var(--backdrop-bg); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); animation: softFade .18s ease both; }
 
     /* Support (Coffee) & Feedback Modals */
-    .support-hero { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
     .support-copy { margin: 0 0 18px; color: var(--ink-soft); font-size: 14px; line-height: 1.65; }
     .account-box { padding: 18px 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); display: grid; gap: 10px; margin-bottom: 16px; }
     .account-box-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -566,8 +565,6 @@
     .tutorial-step-tab.active { border-color: var(--cta); background: var(--cta); color: var(--cta-fg); font-weight: 750; }
 
     /* Changelog Modal (Accordion Timeline) */
-    .changelog-crumb { margin-bottom: 6px; color: var(--subtle); font-size: 12px; font-weight: 650; }
-    .changelog-crumb b { color: var(--ink-soft); }
     .changelog-list { display: grid; margin-top: 6px; border-top: 1px solid var(--line); }
     .changelog-item { border-bottom: 1px solid var(--line); }
     .changelog-row { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: 16px; width: 100%; padding: 16px 4px; border: 0; background: transparent; color: var(--ink); text-align: left; transition: background .14s var(--ease); border-radius: 10px; }
@@ -805,7 +802,7 @@
         <div class="section-toolbar">
           <p class="section-description" id="section-description">무스펠 편성은 비탄과 별도로 저장됩니다.</p>
           <label class="power-floor" for="power-floor">전투력 기준
-            <input id="power-floor" type="number" min="0" step="0.1" placeholder="@@@" aria-label="전투력 기준, 천 단위">
+            <input id="power-floor" type="number" min="0" step="0.1" placeholder="예: 45" aria-label="전투력 기준, 천 단위">
             <small>K 이상</small>
           </label>
         </div>
@@ -977,7 +974,6 @@
     <div class="settings-content">
       <div class="settings-head" style="margin-bottom:14px">
         <div>
-          <div class="changelog-crumb"><b>아이온2 편의 메이커</b> &nbsp;/&nbsp; 업데이트 내역</div>
           <h2 id="changelog-title">업데이트 내역</h2>
           <p>버전별 변경 내용을 시간순으로 확인하세요.</p>
         </div>
@@ -994,11 +990,9 @@
   <dialog id="support-dialog" aria-labelledby="support-title">
     <div class="settings-content">
       <div class="settings-head">
-        <div class="support-hero" style="margin-bottom:0">
-          <div>
-            <h2 id="support-title">개발자에게 커피 사주기</h2>
-            <p>무료로 운영되는 파티 편성 도구를 응원해 주세요.</p>
-          </div>
+        <div>
+          <h2 id="support-title">개발자에게 커피 사주기</h2>
+          <p>무료로 운영되는 파티 편성 도구를 응원해 주세요.</p>
         </div>
         <button class="settings-close" id="close-support" type="button" aria-label="후원 창 닫기">×</button>
       </div>
@@ -1041,10 +1035,10 @@
           <div class="feedback-group">
             <span class="feedback-label">1. 어떤 의견인가요?</span>
             <div class="feedback-chips" id="feedback-category-chips" role="radiogroup" aria-label="의견 유형">
-              <button class="feedback-chip solid active" type="button" data-fb-cat="기능 추가 요청">기능 추가 요청</button>
-              <button class="feedback-chip solid" type="button" data-fb-cat="불편 · UI 개선 건의">불편 · UI 개선 건의</button>
-              <button class="feedback-chip solid" type="button" data-fb-cat="버그 제보">버그 제보</button>
-              <button class="feedback-chip solid" type="button" data-fb-cat="기타 의견">기타 의견</button>
+              <button class="feedback-chip solid active" type="button" role="radio" aria-checked="true" data-fb-cat="기능 추가 요청">기능 추가 요청</button>
+              <button class="feedback-chip solid" type="button" role="radio" aria-checked="false" data-fb-cat="불편 · UI 개선 건의">불편 · UI 개선 건의</button>
+              <button class="feedback-chip solid" type="button" role="radio" aria-checked="false" data-fb-cat="버그 제보">버그 제보</button>
+              <button class="feedback-chip solid" type="button" role="radio" aria-checked="false" data-fb-cat="기타 의견">기타 의견</button>
             </div>
           </div>
 
@@ -1054,12 +1048,12 @@
               <span class="feedback-selected-count empty" id="fb-poll-count">선택 0개</span>
             </div>
             <div class="feedback-chips" id="feedback-poll-chips">
-              <button class="feedback-chip" type="button" data-fb-poll="신규 던전 탭 추가">신규 던전 탭 추가</button>
-              <button class="feedback-chip" type="button" data-fb-poll="카톡 텍스트 편성표 복사">카톡 텍스트 편성표 복사</button>
-              <button class="feedback-chip" type="button" data-fb-poll="조합 프리셋 저장">조합 프리셋 저장</button>
-              <button class="feedback-chip" type="button" data-fb-poll="파티원 참여·출석 체크">파티원 참여·출석 체크</button>
-              <button class="feedback-chip" type="button" data-fb-poll="전투력·직업 상세 정렬">전투력·직업 상세 정렬</button>
-              <button class="feedback-chip" type="button" data-fb-poll="모바일 화면 최적화">모바일 화면 최적화</button>
+              <button class="feedback-chip" type="button" aria-pressed="false" data-fb-poll="신규 던전 탭 추가">신규 던전 탭 추가</button>
+              <button class="feedback-chip" type="button" aria-pressed="false" data-fb-poll="카톡 텍스트 편성표 복사">카톡 텍스트 편성표 복사</button>
+              <button class="feedback-chip" type="button" aria-pressed="false" data-fb-poll="조합 프리셋 저장">조합 프리셋 저장</button>
+              <button class="feedback-chip" type="button" aria-pressed="false" data-fb-poll="파티원 참여·출석 체크">파티원 참여·출석 체크</button>
+              <button class="feedback-chip" type="button" aria-pressed="false" data-fb-poll="전투력·직업 상세 정렬">전투력·직업 상세 정렬</button>
+              <button class="feedback-chip" type="button" aria-pressed="false" data-fb-poll="모바일 화면 최적화">모바일 화면 최적화</button>
             </div>
           </div>
 
@@ -4689,6 +4683,7 @@
         selectedFeedbackCategory = btn.dataset.fbCat;
         document.querySelectorAll("#feedback-category-chips [data-fb-cat]").forEach(function (el) {
           el.classList.toggle("active", el === btn);
+          el.setAttribute("aria-checked", String(el === btn));
         });
       });
       document.getElementById("feedback-poll-chips").addEventListener("click", function (event) {
@@ -4699,6 +4694,7 @@
         if (idx === -1) selectedFeedbackPolls.push(val);
         else selectedFeedbackPolls.splice(idx, 1);
         btn.classList.toggle("active", idx === -1);
+        btn.setAttribute("aria-pressed", String(idx === -1));
         updatePollSelectedCount();
       });
       document.getElementById("copy-feedback-text").addEventListener("click", async function () {
@@ -4760,7 +4756,7 @@
         }
         document.getElementById("feedback-message").value = "";
         selectedFeedbackPolls = [];
-        document.querySelectorAll("#feedback-poll-chips [data-fb-poll]").forEach(function (el) { el.classList.remove("active"); });
+        document.querySelectorAll("#feedback-poll-chips [data-fb-poll]").forEach(function (el) { el.classList.remove("active"); el.setAttribute("aria-pressed", "false"); });
         updatePollSelectedCount();
         feedbackStatus.textContent = "";
         showToast("소중한 의견이 등록되었어요!");
