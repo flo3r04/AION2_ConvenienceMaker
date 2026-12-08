@@ -890,7 +890,7 @@
         </div>
         <div class="groups" id="groups"></div>
         <div class="planner-foot">
-          <span class="local-note">등록한 명단과 편성은 이 기기에 자동 저장됩니다. <button class="version-foot-btn" id="foot-open-changelog" type="button" title="업데이트 내역 보기">v1.6.0</button></span>
+          <span class="local-note">등록한 명단과 편성은 이 기기에 자동 저장됩니다. <button class="version-foot-btn" id="foot-open-changelog" type="button" title="업데이트 내역 보기">v1.7.0</button></span>
           <button class="button small danger" id="reset-all" type="button">전체 데이터 초기화</button>
         </div>
       </section>
@@ -1034,7 +1034,7 @@
       </div>
       <div class="changelog-list" id="changelog-list"></div>
       <div class="changelog-footer">
-        <span class="changelog-ver-foot" id="changelog-current-foot">현재 버전 v1.6.0</span>
+        <span class="changelog-ver-foot" id="changelog-current-foot">현재 버전 v1.7.0</span>
         <button class="button small" id="cancel-changelog" type="button">닫기</button>
       </div>
     </div>
@@ -3508,26 +3508,28 @@
           ? groups.map(function (_g, idx) { return idx; })
           : [Math.max(0, Math.min(groups.length - 1, Number(scopeValue) || 0))];
         const fontFamily = '"Pretendard Variable", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif';
-        // 사이트 라이트 테마와 같은 색: 흰 바탕 + 얇은 선 + 역할 색 점
+        // 사이트 라이트 테마와 같은 구성: 회색 바탕 + 흰 카드, 색은 직업 이름(과 본캐 배지)에만
         const C = {
-          paper: "#ffffff", ink: "#17181a", inkSoft: "#34363a", muted: "#585b62", subtle: "#6d7179",
-          placeholder: "#a1a4ab", line: "#e1e4e8", lineSoft: "#eceef1", lineStrong: "#cdd1d8",
-          blueText: "#1f42c4", brand: "#2952e3", mainBg: "#fcf1d8", mainFg: "#8f6200"
+          canvas: "#f2f4f6", paper: "#ffffff", surface: "#f9fafb", chip: "#f2f4f6",
+          ink: "#191f28", inkSoft: "#333d4b", muted: "#4e5968", subtle: "#6b7684",
+          placeholder: "#8b95a1", line: "#e5e8eb", lineStrong: "#d1d6db",
+          blueText: "#1f42c4", blueBorder: "#b9c8fa", brand: "#2952e3", mainBg: "#fff3d1", mainFg: "#8a5a00"
         };
-        const roleColor = { tank: "#6741d9", dps: "#c94b25", healer: "#17804f" };
-        const roleShort = { tank: "탱", dps: "딜", healer: "힐" };
+        const ROLE_SHORT_LABEL = { tank: "탱커", dps: "딜러", healer: "힐러" };
 
         const W = 1080;
-        const PAD = 48;
+        const PAD = 40;
         const CW = W - PAD * 2;
         const HEADER_H = 96;
-        const SCHEDULE_H = hasSchedule ? 50 : 0;
-        const GROUP_TOP_GAP = 30;
-        const GROUP_H = 362;
-        const GROUP_GAP = 40;
-        const FOOTER_H = 40;
-        const BOTTOM_PAD = 20;
-        const totalH = PAD + HEADER_H + SCHEDULE_H + GROUP_TOP_GAP + selectedIndices.length * GROUP_H + Math.max(0, selectedIndices.length - 1) * GROUP_GAP + 24 + FOOTER_H + BOTTOM_PAD;
+        const SECTION_GAP = 20;
+        const SCHEDULE_H = hasSchedule ? 52 : 0;
+        const GROUP_HEAD_H = 64;
+        const SLOT_H = 48;
+        const SLOT_GAP = 6;
+        const GROUP_H = GROUP_HEAD_H + 18 + 30 + 12 + (SLOT_H * 5 + SLOT_GAP * 4) + 12 + 28 + 12;
+        const FOOTER_H = 28;
+        const totalH = PAD + HEADER_H + SECTION_GAP + (hasSchedule ? SCHEDULE_H + SECTION_GAP : 0) +
+          selectedIndices.length * GROUP_H + Math.max(0, selectedIndices.length - 1) * SECTION_GAP + SECTION_GAP + FOOTER_H + 24;
 
         const scale = 2;
         const canvas = document.createElement("canvas");
@@ -3544,11 +3546,13 @@
           ctx.lineWidth = width || 1;
           ctx.stroke();
         }
-        function dot(cx, cy, r, color) {
+        function vLine(x, y1, y2, color) {
           ctx.beginPath();
-          ctx.arc(cx, cy, r, 0, Math.PI * 2);
-          ctx.fillStyle = color;
-          ctx.fill();
+          ctx.moveTo(x, y1);
+          ctx.lineTo(x, y2);
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1;
+          ctx.stroke();
         }
         function text(str, x, y, font, color, align, baseline) {
           ctx.font = font;
@@ -3562,11 +3566,16 @@
           ctx.font = font;
           return ctx.measureText(str).width;
         }
+        function pillWidth(str, font, padX) {
+          return Math.ceil(measure(str, font) + padX * 2);
+        }
+        function card(x, y, w, h) {
+          fillStrokeRoundedRect(ctx, x, y, w, h, 16, C.paper, C.line, 1);
+        }
 
-        ctx.fillStyle = C.paper;
+        ctx.fillStyle = C.canvas;
         ctx.fillRect(0, 0, W, totalH);
 
-        // Gather summary stats across selected groups
         const allSelectedMembers = [];
         selectedIndices.forEach(function (gIdx) {
           const group = groups[gIdx];
@@ -3591,63 +3600,58 @@
         const floorVal = currentSection().powerFloorK;
         const floorText = floorVal ? "전투력 기준 " + floorVal + "K 이상" : "전투력 기준 제한 없음";
 
-        // 머리글: 로고 막대(탱1·딜2·힐2) + 사이트명, 제목, 날짜·기준
-        fillStrokeRoundedRect(ctx, PAD, PAD - 4, 24, 24, 6, C.brand, null);
+        // 머리글: 로고(탱1·딜2·힐2 막대) + 사이트명, 제목, 날짜·기준
+        fillStrokeRoundedRect(ctx, PAD, PAD, 28, 28, 8, C.brand, null);
         ctx.fillStyle = "#ffffff";
-        [12, 9, 9, 6, 6].forEach(function (barH, idx) {
-          ctx.fillRect(PAD + 3 + idx * 4, PAD + 15 - barH, 2.5, barH);
+        [14, 10, 10, 7, 7].forEach(function (barH, idx) {
+          ctx.fillRect(PAD + 4.5 + idx * 4, PAD + 21 - barH, 3, barH);
         });
-        text("아이온2 편의 메이커", PAD + 34, PAD + 13, "600 12px " + fontFamily, C.muted);
-        ctx.font = "700 28px " + fontFamily;
-        text(truncateCanvasText(ctx, titleText, 560), PAD, PAD + 56, "700 28px " + fontFamily, C.ink);
-        text(dateInfo.display + "  ·  " + floorText + "  ·  한 그룹당 계정 1캐릭터", PAD, PAD + 80, "500 12.5px " + fontFamily, C.muted);
+        text("아이온2 편의 메이커", PAD + 38, PAD + 14, "800 15px " + fontFamily, C.ink, "left", "middle");
+        ctx.font = "800 30px " + fontFamily;
+        text(truncateCanvasText(ctx, titleText, 560), PAD, PAD + 66, "800 30px " + fontFamily, C.ink);
+        text(dateInfo.display + "  ·  " + floorText + "  ·  한 그룹당 계정 1캐릭터", PAD, PAD + 90, "500 13px " + fontFamily, C.muted);
 
-        // 오른쪽 요약: 카드 대신 세로선으로 나눈 숫자 3개
+        // 오른쪽 요약: 흰 카드 안 숫자 3개
         const stats = [
           { label: "대상 그룹", value: scopeValue === "all" ? selectedIndices.length + "개" : (selectedIndices[0] + 1) + "그룹" },
           { label: "편성 인원", value: allSelectedMembers.length + " / " + totalCapacity + "명" },
           { label: "평균 전투력", value: avgPowerAll ? formatPower(avgPowerAll) : "-" }
         ];
-        const statW = 124;
+        const statW = 128;
         const statsX = W - PAD - statW * stats.length;
+        const statsY = PAD + 12;
+        card(statsX, statsY, statW * stats.length, 80);
         stats.forEach(function (stat, idx) {
           const sx = statsX + idx * statW;
-          ctx.beginPath();
-          ctx.moveTo(sx, PAD + 14);
-          ctx.lineTo(sx, PAD + 72);
-          ctx.strokeStyle = C.line;
-          ctx.lineWidth = 1;
-          ctx.stroke();
-          text(stat.label, sx + 16, PAD + 32, "500 11.5px " + fontFamily, C.muted);
-          ctx.font = "700 20px " + fontFamily;
-          text(truncateCanvasText(ctx, stat.value, statW - 24), sx + 16, PAD + 62, "700 20px " + fontFamily, C.ink);
+          if (idx > 0) vLine(sx, statsY + 16, statsY + 64, C.line);
+          text(stat.label, sx + 18, statsY + 30, "600 12.5px " + fontFamily, C.muted);
+          ctx.font = "800 21px " + fontFamily;
+          text(truncateCanvasText(ctx, stat.value, statW - 30), sx + 18, statsY + 60, "800 21px " + fontFamily, idx === 1 ? C.blueText : C.ink);
         });
 
-        let cursorY = PAD + HEADER_H;
-        hLine(PAD, W - PAD, cursorY, C.ink, 1.5);
+        let cursorY = PAD + HEADER_H + SECTION_GAP;
 
-        // 출발 시간 · 비고: 머리글 아래 한 줄
+        // 출발 시간 · 비고 카드
         if (hasSchedule) {
+          card(PAD, cursorY, CW, SCHEDULE_H);
           const cy = cursorY + SCHEDULE_H / 2;
-          drawClockIcon(ctx, PAD + 7, cy, 7, C.ink);
+          drawClockIcon(ctx, PAD + 26, cy, 7.5, C.ink);
           const timeLabel = departureTime ? departureTime + " 출발" : "출발 안내";
-          const timeW = text(timeLabel, PAD + 22, cy + 0.5, "700 15px " + fontFamily, C.ink, "left", "middle");
-          const noteX = PAD + 22 + timeW + 18;
+          const timeW = text(timeLabel, PAD + 42, cy + 0.5, "800 16px " + fontFamily, C.ink, "left", "middle");
+          const noteX = PAD + 42 + timeW + 18;
+          vLine(noteX - 9, cy - 9, cy + 9, C.lineStrong);
           if (departureNote) {
-            ctx.font = "500 14px " + fontFamily;
-            text(truncateCanvasText(ctx, departureNote, W - PAD - noteX), noteX, cy + 0.5, "500 14px " + fontFamily, C.inkSoft, "left", "middle");
+            ctx.font = "500 14.5px " + fontFamily;
+            text(truncateCanvasText(ctx, departureNote, W - PAD - 20 - noteX), noteX, cy + 0.5, "500 14.5px " + fontFamily, C.inkSoft, "left", "middle");
           } else {
-            text("집합 및 출발 예정 시각", noteX, cy + 0.5, "500 13px " + fontFamily, C.muted, "left", "middle");
+            text("집합 및 출발 예정 시각", noteX, cy + 0.5, "500 13.5px " + fontFamily, C.muted, "left", "middle");
           }
-          cursorY += SCHEDULE_H;
-          hLine(PAD, W - PAD, cursorY, C.line, 1);
+          cursorY += SCHEDULE_H + SECTION_GAP;
         }
-        cursorY += GROUP_TOP_GAP;
 
-        selectedIndices.forEach(function (groupIndex, order) {
+        selectedIndices.forEach(function (groupIndex) {
           const group = groups[groupIndex];
           const gy = cursorY;
-          if (order > 0) hLine(PAD, W - PAD, gy - GROUP_GAP / 2, C.lineStrong, 1);
 
           const groupMembers = group.parties.reduce(function (all, party) { return all.concat(party.filter(Boolean)); }, []).map(getCharacter).filter(Boolean);
           const groupMains = groupMembers.filter(function (ch) { return ch.isMain; }).length;
@@ -3656,107 +3660,121 @@
             ? Math.round(groupMembers.reduce(function (sum, ch) { return sum + (Number(ch.power) || 0); }, 0) / groupMembers.length)
             : 0;
 
-          const titleW = text((groupIndex + 1) + "그룹", PAD, gy + 18, "700 19px " + fontFamily, C.ink);
+          // 그룹 카드 + 회색 머리 띠
+          card(PAD, gy, CW, GROUP_H);
+          ctx.save();
+          drawRoundedRect(ctx, PAD, gy, CW, GROUP_H, 16);
+          ctx.clip();
+          ctx.fillStyle = C.surface;
+          ctx.fillRect(PAD, gy, CW, GROUP_HEAD_H);
+          ctx.restore();
+          hLine(PAD, PAD + CW, gy + GROUP_HEAD_H, C.line, 1);
+          fillStrokeRoundedRect(ctx, PAD + 18, gy + 14, 36, 36, 10, C.ink, null);
+          text("G" + (groupIndex + 1), PAD + 36, gy + 32.5, "800 13px " + fontFamily, "#ffffff", "center", "middle");
+          text((groupIndex + 1) + "그룹", PAD + 66, gy + 30, "800 19px " + fontFamily, C.ink);
           const groupMeta = "본캐 " + groupMains + "명 · 부캐 " + groupAlts + "명 · 총 " + groupMembers.length + "/10명" + (groupAvgPower ? " · 평균 전투력 " + formatPower(groupAvgPower) : "");
-          text(groupMeta, PAD + titleW + 14, gy + 17, "500 12px " + fontFamily, C.muted);
+          text(groupMeta, PAD + 66, gy + 50, "500 12.5px " + fontFamily, C.muted);
 
-          const partyGap = 36;
-          const partyW = (CW - partyGap) / 2;
-          const partyY = gy + 44;
-          const slotH = 50;
-          const slotsStartY = partyY + 30;
+          const half = CW / 2;
+          const bodyY = gy + GROUP_HEAD_H;
+          vLine(PAD + half, bodyY, gy + GROUP_H, C.line);
 
           [0, 1].forEach(function (partyIndex) {
             const party = group.parties[partyIndex];
-            const px = PAD + partyIndex * (partyW + partyGap);
+            const px = PAD + partyIndex * half + 20;
+            const pw = half - 40;
             const partyMembers = party.map(function (id) { return id && getCharacter(id); }).filter(Boolean);
             const counts = roleCounts(party);
             const partyAvgPower = partyMembers.length
               ? Math.round(partyMembers.reduce(function (sum, ch) { return sum + (Number(ch.power) || 0); }, 0) / partyMembers.length)
               : 0;
 
-            // 파티 머리: 이름 / 역할 수(색 점) · 인원
-            text((partyIndex + 1) + "파티", px, partyY + 16, "700 15px " + fontFamily, C.ink);
-            let rightX = px + partyW;
-            const statusText = partyMembers.length + " / 5명";
-            rightX -= text(statusText, rightX, partyY + 16, "600 12px " + fontFamily, C.muted, "right") + 16;
+            // 파티 머리: 이름 / 역할 수(회색 배지) · 인원 배지
+            const headY = bodyY + 18;
+            text((partyIndex + 1) + "파티", px, headY + 15, "800 16px " + fontFamily, C.ink, "left", "middle");
+            const countText = partyMembers.length + " / 5명";
+            const countFont = "700 12.5px " + fontFamily;
+            const countW = pillWidth(countText, countFont, 10);
+            let chipX = px + pw - countW;
+            drawCanvasPill(ctx, chipX, headY + 3, countText, countFont, C.chip, C.ink, 10, 24, 12);
+            chipX -= 10;
             ["healer", "dps", "tank"].forEach(function (roleKey) {
-              const label = roleShort[roleKey] + " " + counts[roleKey];
-              const labelW = text(label, rightX, partyY + 16, "500 12px " + fontFamily, C.inkSoft, "right");
-              dot(rightX - labelW - 7, partyY + 12, 3, roleColor[roleKey]);
-              rightX -= labelW + 22;
+              const label = ROLE_SHORT_LABEL[roleKey] + " " + counts[roleKey];
+              const chipFont = "700 12px " + fontFamily;
+              const w = pillWidth(label, chipFont, 8);
+              chipX -= w;
+              drawCanvasPill(ctx, chipX, headY + 3, label, chipFont, C.chip, C.inkSoft, 8, 24, 6);
+              chipX -= 6;
             });
-            hLine(px, px + partyW, partyY + 28, C.ink, 1);
 
+            const slotsStartY = headY + 30 + 12;
             for (let slotIndex = 0; slotIndex < 5; slotIndex += 1) {
-              const sy = slotsStartY + slotIndex * slotH;
-              const cy = sy + slotH / 2;
+              const sy = slotsStartY + slotIndex * (SLOT_H + SLOT_GAP);
+              const cy = sy + SLOT_H / 2;
               const id = party[slotIndex];
               const character = id && getCharacter(id);
               const locked = Boolean(character && group.lockedSlots[partyIndex][slotIndex]);
-              if (slotIndex < 4) hLine(px, px + partyW, sy + slotH, C.lineSoft, 1);
-
-              text(String(slotIndex + 1), px + 10, cy + 0.5, (locked ? "700" : "600") + " 12px " + fontFamily, locked ? C.blueText : C.muted, "center", "middle");
 
               if (!character) {
-                text("빈 자리", px + 30, cy + 0.5, "500 13px " + fontFamily, C.placeholder, "left", "middle");
+                fillStrokeRoundedRect(ctx, px, sy, pw, SLOT_H, 10, C.surface, C.lineStrong, 1, true);
+                text(String(slotIndex + 1), px + 20, cy + 0.5, "700 13px " + fontFamily, C.subtle, "center", "middle");
+                text("빈 자리", px + 38, cy + 0.5, "500 13.5px " + fontFamily, C.placeholder, "left", "middle");
                 continue;
               }
+              fillStrokeRoundedRect(ctx, px, sy, pw, SLOT_H, 10, C.paper, locked ? C.blueBorder : C.line, 1);
+              text(String(slotIndex + 1), px + 20, cy + 0.5, "700 13px " + fontFamily, locked ? C.blueText : C.subtle, "center", "middle");
 
               const role = ROLE_BY_JOB[character.job];
               const owner = accountForCharacter(character.id);
               const layerIndex = owner ? owner.characters.findIndex(function (item) { return item.id === character.id; }) : 1;
               const typeLabel = characterTypeLabel(character, layerIndex);
 
-              // 오른쪽: 역할(색 점) + 전투력
-              const powerW = text(formatPower(character.power), px + partyW - 4, cy + 0.5, "600 13px " + fontFamily, C.inkSoft, "right", "middle");
+              // 오른쪽: 역할(회색 배지) + 전투력
+              const powerW = text(formatPower(character.power), px + pw - 14, cy + 0.5, "700 14px " + fontFamily, C.inkSoft, "right", "middle");
               const roleLabel = ROLE_LABEL[role];
-              const roleW = measure(roleLabel, "600 12px " + fontFamily);
-              const roleX = px + partyW - 4 - powerW - 16 - roleW;
-              text(roleLabel, roleX, cy + 0.5, "600 12px " + fontFamily, roleColor[role], "left", "middle");
-              dot(roleX - 9, cy, 3.5, roleColor[role]);
+              const roleFont = "700 11.5px " + fontFamily;
+              const roleW = pillWidth(roleLabel, roleFont, 7);
+              const roleX = px + pw - 14 - powerW - 12 - roleW;
+              drawCanvasPill(ctx, roleX, cy - 10, roleLabel, roleFont, C.chip, C.inkSoft, 7, 20, 6);
 
-              // 왼쪽: 이름 · 직업(아이콘) · 본캐/부캐 — 오른쪽과 겹치지 않게 이름을 줄임
-              const nameX = px + 30;
-              const rightBoundary = roleX - 20;
+              // 왼쪽: 이름 · 직업(아이콘 + 직업 색) · 본캐/부캐 — 오른쪽과 겹치지 않게 이름을 줄임
+              const nameX = px + 38;
+              const rightBoundary = roleX - 12;
               const jobIconImg = JOB_CANVAS_IMAGES[character.job];
-              const jobIconW = jobIconImg ? 20 : 0;
-              const jobW = jobIconW + measure(character.job, "500 12.5px " + fontFamily);
-              const typeFont = character.isMain ? "600 11px " + fontFamily : "500 11.5px " + fontFamily;
-              const typeW = measure(typeLabel, typeFont) + (character.isMain ? 10 : 0);
+              const jobIconW = jobIconImg ? 21 : 0;
+              const jobFont = "700 13px " + fontFamily;
+              const jobW = jobIconW + measure(character.job, jobFont);
+              const typeFont = "700 11.5px " + fontFamily;
+              const typeW = pillWidth(typeLabel, typeFont, 6);
               const maxNameW = Math.max(40, rightBoundary - nameX - 10 - jobW - 8 - typeW);
-              ctx.font = "600 14px " + fontFamily;
+              ctx.font = "800 15px " + fontFamily;
               const drawnName = truncateCanvasText(ctx, character.name, maxNameW);
-              const nameW = text(drawnName, nameX, cy + 0.5, "600 14px " + fontFamily, C.ink, "left", "middle");
+              const nameW = text(drawnName, nameX, cy + 0.5, "800 15px " + fontFamily, C.ink, "left", "middle");
 
               let jx = nameX + nameW + 10;
               if (jobIconImg) {
-                ctx.drawImage(jobIconImg, jx, cy - 8, 16, 16);
+                ctx.drawImage(jobIconImg, jx, cy - 9, 18, 18);
                 jx += jobIconW;
               }
-              jx += text(character.job, jx, cy + 0.5, "500 12.5px " + fontFamily, C.inkSoft, "left", "middle") + 8;
-              if (character.isMain) {
-                drawCanvasPill(ctx, jx, cy - 9, typeLabel, typeFont, C.mainBg, C.mainFg, 5, 18, 4);
-              } else {
-                text(typeLabel, jx, cy + 0.5, typeFont, C.muted, "left", "middle");
-              }
+              const jobColor = (JOB_COLORS[character.job] && JOB_COLORS[character.job].fg) || C.inkSoft;
+              jx += text(character.job, jx, cy + 0.5, jobFont, jobColor, "left", "middle") + 8;
+              drawCanvasPill(ctx, jx, cy - 10, typeLabel, typeFont, character.isMain ? C.mainBg : C.chip, character.isMain ? C.mainFg : C.muted, 6, 20, 6);
             }
 
             // 파티 평균 전투력
-            const footY = slotsStartY + 5 * slotH;
-            hLine(px, px + partyW, footY, C.line, 1);
-            text("파티 평균 전투력", px, footY + 22, "500 12px " + fontFamily, C.muted, "left", "middle");
-            text(partyAvgPower ? formatPower(partyAvgPower) : "-", px + partyW - 4, footY + 22, "700 13px " + fontFamily, partyAvgPower ? C.ink : C.subtle, "right", "middle");
+            const footY = slotsStartY + SLOT_H * 5 + SLOT_GAP * 4 + 12;
+            hLine(px, px + pw, footY, C.line, 1);
+            text("파티 평균 전투력", px + 2, footY + 16, "600 12.5px " + fontFamily, C.muted, "left", "middle");
+            text(partyAvgPower ? formatPower(partyAvgPower) : "-", px + pw - 14, footY + 16, "800 14px " + fontFamily, partyAvgPower ? C.ink : C.subtle, "right", "middle");
           });
 
-          cursorY += GROUP_H + GROUP_GAP;
+          cursorY += GROUP_H + SECTION_GAP;
         });
 
         // 바닥글
-        const bottomY = totalH - BOTTOM_PAD - FOOTER_H;
-        hLine(PAD, W - PAD, bottomY, C.line, 1);
-        text("아이온2 편의 메이커 · " + sectionName + " 편성 요약", PAD, bottomY + 21, "500 11.5px " + fontFamily, C.subtle, "left", "middle");
-        text("conveniencemaker.vercel.app · " + dateInfo.display, W - PAD, bottomY + 21, "500 11.5px " + fontFamily, C.subtle, "right", "middle");
+        const footTextY = cursorY + FOOTER_H / 2 - 4;
+        text("아이온2 편의 메이커 · " + sectionName + " 편성 요약", PAD + 4, footTextY, "600 12px " + fontFamily, C.subtle, "left", "middle");
+        text("conveniencemaker.vercel.app · " + dateInfo.display, W - PAD - 4, footTextY, "600 12px " + fontFamily, C.subtle, "right", "middle");
 
         const scopeSuffix = scopeValue === "all" ? "전체그룹" : (selectedIndices[0] + 1) + "그룹";
         return {
@@ -3869,8 +3887,21 @@
         }
       });
 
-      const APP_VERSION = "v1.6.0";
+      const APP_VERSION = "v1.7.0";
       const CHANGELOG_ENTRIES = [
+        {
+          version: "v1.7.0",
+          date: "12.09",
+          year: "2026",
+          summary: "가독성 개편 · 좌우 분할 화면",
+          notes: [
+            { tag: "ui", label: "디자인", text: "글자 크기·대비를 키우고 그룹·파티를 카드로 구분해 가독성 개선" },
+            { tag: "new", label: "신규", text: "PC에서 왼쪽(등록·명단)과 오른쪽(편성판)을 마우스 휠로 따로 스크롤" },
+            { tag: "ui", label: "디자인", text: "직업별 고유 색상 적용, 역할(탱·딜·힐) 색은 빼서 화면을 단순하게 정리" },
+            { tag: "imp", label: "개선", text: "캐릭터 명단의 직업·전투력·참여 상태를 고정 칸으로 정렬" },
+            { tag: "ui", label: "디자인", text: "PNG 공유 이미지를 새 화면 디자인에 맞춰 개편" }
+          ]
+        },
         {
           version: "v1.6.0",
           date: "12.09",
