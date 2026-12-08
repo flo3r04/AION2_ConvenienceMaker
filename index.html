@@ -383,6 +383,8 @@
     .role-chip.tank { background: var(--tank-bg); color: var(--tank-fg); }
     .role-chip.dps { background: var(--dps-bg); color: var(--dps-fg); }
     .role-chip.healer { background: var(--healer-bg); color: var(--healer-fg); }
+    /* 권장 구성 안내는 무채색: 역할 이름만 역할 색 글자 */
+    .role-guide .role-chip { padding: 0; background: transparent; }
     .role-job-item { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; color: var(--ink-soft); font-weight: 600; }
     .role-job-item .job-icon { width: 16px; height: 16px; }
     .role-job-sep { color: var(--subtle); opacity: .6; }
@@ -470,7 +472,7 @@
     html[data-theme="dark"] [data-job="치유성"] { --job: #eec04f; }
     html[data-theme="dark"] [data-job="호법성"] { --job: #f2a85a; }
     html[data-theme="dark"] [data-job="권성"] { --job: #ff8580; }
-    .job-tag[data-job], .role-job-item[data-job], .job-picker-value[data-job],
+    .job-tag[data-job], .job-picker-value[data-job],
     .job-picker-option[data-job]:not(.selected), .inline-job-btn[data-job]:not(.selected),
     .filter-job-btn[data-job]:not(.active) .filter-job-label, .filter-main-btn[data-job]:not(.active) { color: var(--job); font-weight: 700; }
 
