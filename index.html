@@ -28,7 +28,7 @@
     })();
   </script>
   <style>
-    /* 디자인 방향: 회색 바탕 위 흰 카드. 글자는 크고 진하게, 역할(탱·딜·힐)은 색 막대와 배지로 한눈에 */
+    /* 디자인 방향: 회색 바탕 위 흰 카드. 글자는 크고 진하게, 색은 직업과 주요 동작(파랑)에만 */
     :root {
       color-scheme: light;
       --ink: #191f28;
@@ -380,10 +380,7 @@
     .guide-label { color: var(--ink); font-size: 13px; font-weight: 700; }
     /* 역할 표시: 옅은 색 바탕 배지 */
     .role-chip { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 5px; min-height: 24px; padding: 2px 9px; border-radius: 6px; background: var(--surface-2); color: var(--ink-soft); font-size: 13px; font-weight: 700; }
-    .role-chip.tank { background: var(--tank-bg); color: var(--tank-fg); }
-    .role-chip.dps { background: var(--dps-bg); color: var(--dps-fg); }
-    .role-chip.healer { background: var(--healer-bg); color: var(--healer-fg); }
-    /* 권장 구성 안내는 무채색: 역할 이름만 역할 색 글자 */
+    /* 역할(탱·딜·힐)은 색 없이 회색 배지: 색은 직업에만 사용 */
     .role-guide .role-chip { padding: 0; background: transparent; }
     .role-job-item { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; color: var(--ink-soft); font-weight: 600; }
     .role-job-item .job-icon { width: 16px; height: 16px; }
@@ -417,15 +414,8 @@
     .party-composition { display: flex; gap: 6px; margin: 0 0 12px; flex-wrap: wrap; }
     .composition-part { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 9px; border-radius: 6px; background: var(--surface-2); color: var(--ink-soft); font-size: 13px; font-weight: 600; }
     .composition-part b { font-size: 13.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
-    .party-composition .composition-part:nth-child(1) { background: var(--tank-bg); color: var(--tank-fg); }
-    .party-composition .composition-part:nth-child(2) { background: var(--dps-bg); color: var(--dps-fg); }
-    .party-composition .composition-part:nth-child(3) { background: var(--healer-bg); color: var(--healer-fg); }
     .party-slots { display: grid; gap: 6px; }
-    /* 슬롯 왼쪽 색 막대 = 역할 */
-    .party-slot { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 60px; padding: 8px 8px 8px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); box-shadow: inset 4px 0 0 var(--line-strong); transition: background .14s var(--ease), border-color .14s var(--ease); }
-    .party-slot.role-tank { box-shadow: inset 4px 0 0 var(--tank-fg); }
-    .party-slot.role-dps { box-shadow: inset 4px 0 0 var(--dps-fg); }
-    .party-slot.role-healer { box-shadow: inset 4px 0 0 var(--healer-fg); }
+    .party-slot { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 60px; padding: 8px 8px 8px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); transition: background .14s var(--ease), border-color .14s var(--ease); }
     .party-slot.empty { border-style: dashed; border-color: var(--line-strong); background: var(--surface); box-shadow: none; }
     .party-slot:hover:not(.empty) { border-color: var(--line-strong); background: var(--surface); }
     .party-slot.locked { border-color: var(--blue-border); }
@@ -472,7 +462,7 @@
     html[data-theme="dark"] [data-job="치유성"] { --job: #eec04f; }
     html[data-theme="dark"] [data-job="호법성"] { --job: #f2a85a; }
     html[data-theme="dark"] [data-job="권성"] { --job: #ff8580; }
-    .job-tag[data-job], .job-picker-value[data-job],
+    .job-tag[data-job], .role-job-item[data-job], .job-picker-value[data-job],
     .job-picker-option[data-job]:not(.selected), .inline-job-btn[data-job]:not(.selected),
     .filter-job-btn[data-job]:not(.active) .filter-job-label, .filter-main-btn[data-job]:not(.active) { color: var(--job); font-weight: 700; }
 
