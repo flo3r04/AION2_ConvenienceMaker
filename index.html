@@ -28,118 +28,119 @@
     })();
   </script>
   <style>
-    /* 디자인 방향: 깨끗한 무채색 편성표. 그림자·둥근 카드·색 배지 대신 얇은 선과 글자 위계, 역할은 선명한 3색 */
+    /* 디자인 방향: 회색 바탕 위 흰 카드. 글자는 크고 진하게, 역할(탱·딜·힐)은 색 막대와 배지로 한눈에 */
     :root {
       color-scheme: light;
-      --ink: #14161a;
-      --ink-soft: #34363a;
-      --muted: #585b62;
-      --subtle: #6d7179;
-      --placeholder: #a1a4ab;
-      --canvas: #f5f6f8;
+      --ink: #191f28;
+      --ink-soft: #333d4b;
+      --muted: #4e5968;
+      --subtle: #6b7684;
+      --placeholder: #8b95a1;
+      --canvas: #f2f4f6;
       --paper: #ffffff;
-      --surface: #f8f9fb;
-      --surface-2: #eff1f5;
-      --surface-hover: #e5e8ee;
-      --topbar-bg: rgba(255, 255, 255, .9);
-      --line: #e3e6eb;
-      --line-soft: #edf0f3;
-      --line-strong: #cfd4dc;
+      --surface: #f9fafb;
+      --surface-2: #f2f4f6;
+      --surface-hover: #e5e8eb;
+      --topbar-bg: rgba(255, 255, 255, .92);
+      --line: #e5e8eb;
+      --line-soft: #f0f2f4;
+      --line-strong: #d1d6db;
       --cta: #2952e3;
       --cta-hover: #1f42c4;
       --cta-fg: #ffffff;
       --blue: #2952e3;
       --blue-hover: #1f42c4;
-      --blue-soft: #eef2ff;
-      --blue-soft-hover: #e0e7ff;
+      --blue-soft: #edf2ff;
+      --blue-soft-hover: #dfe7ff;
       --blue-text: #1f42c4;
-      --blue-border: #c4d0fb;
-      --blue-ring: rgba(41, 82, 227, .2);
-      --main-bg: #fcf1d8;
-      --main-fg: #8f6200;
-      --tank-bg: #f1edfd;
+      --blue-border: #b9c8fa;
+      --blue-ring: rgba(41, 82, 227, .22);
+      --main-bg: #fff3d1;
+      --main-fg: #8a5a00;
+      --tank-bg: #f0ebff;
       --tank-fg: #6741d9;
-      --dps-bg: #fdede7;
-      --dps-fg: #c94b25;
-      --healer-bg: #e4f4eb;
-      --healer-fg: #17804f;
+      --dps-bg: #fff0e8;
+      --dps-fg: #c2410c;
+      --healer-bg: #e3f6ec;
+      --healer-fg: #0b7a46;
       --status-open-bg: #eef0f2;
-      --status-open-fg: #4a4d54;
-      --status-review-bg: #fcf1d8;
-      --status-review-fg: #8f6200;
-      --status-progress-bg: #eef2ff;
+      --status-open-fg: #4e5968;
+      --status-review-bg: #fff3d1;
+      --status-review-fg: #8a5a00;
+      --status-progress-bg: #edf2ff;
       --status-progress-fg: #1f42c4;
-      --status-done-bg: #e4f4eb;
-      --status-done-fg: #17804f;
+      --status-done-bg: #e3f6ec;
+      --status-done-fg: #0b7a46;
       --status-hold-bg: #f2eff7;
       --status-hold-fg: #5f4a8c;
-      --red: #c93a34;
-      --red-soft: #fdeeed;
-      --red-fg: #a82d28;
-      --tab-pill-bg: var(--blue);
-      --tab-pill-shadow: none;
-      --shadow: none;
-      --shadow-pop: 0 14px 36px rgba(23, 24, 26, .14), 0 0 0 1px rgba(23, 24, 26, .06);
-      --backdrop-bg: rgba(23, 24, 26, .38);
-      --toast-bg: #17181a;
+      --red: #d92d20;
+      --red-soft: #feeceb;
+      --red-fg: #b42318;
+      --tab-pill-bg: var(--paper);
+      --shadow: 0 1px 2px rgba(25, 31, 40, .04);
+      --shadow-pop: 0 16px 40px rgba(25, 31, 40, .16), 0 0 0 1px rgba(25, 31, 40, .06);
+      --backdrop-bg: rgba(25, 31, 40, .45);
+      --toast-bg: #191f28;
       --toast-fg: #ffffff;
-      --radius: 12px;
-      --radius-sm: 8px;
+      --radius: 16px;
+      --radius-sm: 10px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Noto Sans KR", "Malgun Gothic", sans-serif;
       font-synthesis: none;
     }
     html[data-theme="dark"] {
       color-scheme: dark;
-      --ink: #eceef1;
-      --ink-soft: #cbced4;
-      --muted: #a2a6ad;
-      --subtle: #80848b;
-      --placeholder: #5f636a;
-      --canvas: #111214;
-      --paper: #18191c;
-      --surface: #1e2023;
-      --surface-2: #25272b;
-      --surface-hover: #2e3135;
-      --topbar-bg: rgba(17, 18, 20, .9);
-      --line: #2a2d31;
-      --line-soft: #222428;
-      --line-strong: #3a3e45;
-      --cta: #7d98ff;
-      --cta-hover: #97adff;
-      --cta-fg: #0c1022;
-      --blue: #7d98ff;
-      --blue-hover: #97adff;
-      --blue-soft: rgba(125, 152, 255, .15);
-      --blue-soft-hover: rgba(125, 152, 255, .24);
-      --blue-text: #b0c0ff;
-      --blue-border: rgba(125, 152, 255, .4);
-      --blue-ring: rgba(125, 152, 255, .32);
-      --main-bg: rgba(240, 192, 96, .15);
-      --main-fg: #f0c46a;
-      --tank-bg: rgba(173, 151, 255, .15);
-      --tank-fg: #ad97ff;
-      --dps-bg: rgba(255, 140, 100, .15);
-      --dps-fg: #ff9b76;
-      --healer-bg: rgba(90, 210, 150, .15);
-      --healer-fg: #63d69e;
-      --status-open-bg: #25272b;
-      --status-open-fg: #bfc2c8;
-      --status-review-bg: rgba(240, 192, 96, .15);
-      --status-review-fg: #f0c46a;
-      --status-progress-bg: rgba(125, 152, 255, .15);
-      --status-progress-fg: #b0c0ff;
-      --status-done-bg: rgba(90, 210, 150, .15);
-      --status-done-fg: #63d69e;
-      --status-hold-bg: rgba(154, 130, 204, .16);
-      --status-hold-fg: #bfaee6;
-      --red: #f08a84;
-      --red-soft: rgba(201, 58, 52, .18);
-      --red-fg: #f5a6a1;
+      --ink: #f2f4f6;
+      --ink-soft: #d6dae0;
+      --muted: #b0b8c1;
+      --subtle: #8b95a1;
+      --placeholder: #6b7684;
+      --canvas: #0e1014;
+      --paper: #181b21;
+      --surface: #1e2229;
+      --surface-2: #252a32;
+      --surface-hover: #2e343d;
+      --topbar-bg: rgba(14, 16, 20, .9);
+      --line: #2a2f37;
+      --line-soft: #22262d;
+      --line-strong: #3a414b;
+      --cta: #6f8cff;
+      --cta-hover: #89a1ff;
+      --cta-fg: #0b1026;
+      --blue: #6f8cff;
+      --blue-hover: #89a1ff;
+      --blue-soft: rgba(111, 140, 255, .16);
+      --blue-soft-hover: rgba(111, 140, 255, .26);
+      --blue-text: #a9bbff;
+      --blue-border: rgba(111, 140, 255, .45);
+      --blue-ring: rgba(111, 140, 255, .32);
+      --main-bg: rgba(245, 190, 80, .16);
+      --main-fg: #f5c56a;
+      --tank-bg: rgba(170, 145, 255, .17);
+      --tank-fg: #b5a0ff;
+      --dps-bg: rgba(255, 130, 80, .16);
+      --dps-fg: #ff9a6e;
+      --healer-bg: rgba(70, 200, 140, .16);
+      --healer-fg: #5fd69d;
+      --status-open-bg: #252a32;
+      --status-open-fg: #c4cad2;
+      --status-review-bg: rgba(245, 190, 80, .16);
+      --status-review-fg: #f5c56a;
+      --status-progress-bg: rgba(111, 140, 255, .16);
+      --status-progress-fg: #a9bbff;
+      --status-done-bg: rgba(70, 200, 140, .16);
+      --status-done-fg: #5fd69d;
+      --status-hold-bg: rgba(154, 130, 204, .18);
+      --status-hold-fg: #c4b3ea;
+      --red: #ff8a80;
+      --red-soft: rgba(217, 45, 32, .2);
+      --red-fg: #ffaba4;
+      --tab-pill-bg: var(--surface-hover);
+      --shadow: none;
       --shadow-pop: 0 18px 44px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .06);
-      --backdrop-bg: rgba(0, 0, 0, .6);
-      --toast-bg: #eceef1;
-      --toast-fg: #111214;
+      --backdrop-bg: rgba(0, 0, 0, .62);
+      --toast-bg: #f2f4f6;
+      --toast-fg: #0e1014;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -147,311 +148,331 @@
       transition: none !important;
       animation: none !important;
     }
-    body { margin: 0; min-width: 320px; background: var(--canvas); color: var(--ink); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    body { margin: 0; min-width: 320px; background: var(--canvas); color: var(--ink); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
     button, input, select, textarea { font: inherit; }
     button { cursor: pointer; }
     button:focus-visible, [role="tab"]:focus-visible, .group-heading:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-    @keyframes smoothReveal {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes softFade {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-    @keyframes softDrop {
-      from { opacity: 0; transform: translateY(-3px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes dialogReveal {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes ghostPop {
-      from { opacity: 0; scale: 0.96; }
-      to { opacity: 1; scale: 1; }
-    }
+    @keyframes smoothReveal { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes softFade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes softDrop { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes dialogReveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes ghostPop { from { opacity: 0; scale: 0.96; } to { opacity: 1; scale: 1; } }
     .anim-reveal { animation: smoothReveal .2s var(--ease) both; }
     .anim-fade { animation: softFade .16s var(--ease) both; }
 
     /* 상단 바 */
-    .topbar-wrap { position: sticky; top: 0; z-index: 40; width: 100%; background: var(--topbar-bg); backdrop-filter: saturate(1.2) blur(10px); -webkit-backdrop-filter: saturate(1.2) blur(10px); border-bottom: 1px solid var(--line); }
-    .topbar { max-width: 1480px; margin: 0 auto; padding: 0 28px; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-    .topbar-right { display: flex; align-items: center; gap: 2px; flex: 0 0 auto; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    /* 로고: 정석 파티 구성(탱1 · 딜2 · 힐2)을 역할 색 막대 다섯 개로 표시 */
-    .brand-mark { display: flex; align-items: flex-end; justify-content: center; gap: 2px; width: 30px; height: 30px; padding-bottom: 7px; border-radius: 8px; background: var(--blue); }
-    .brand-mark i { display: block; width: 3px; border-radius: 1px; background: var(--cta-fg); }
-    .brand-mark i:nth-child(1) { height: 15px; }
-    .brand-mark i:nth-child(2), .brand-mark i:nth-child(3) { height: 11px; }
-    .brand-mark i:nth-child(4), .brand-mark i:nth-child(5) { height: 7px; }
+    .topbar-wrap { position: sticky; top: 0; z-index: 40; width: 100%; background: var(--topbar-bg); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--line); }
+    .topbar { max-width: 1480px; margin: 0 auto; padding: 0 32px; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .topbar-right { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    /* 로고: 정석 파티 구성(탱1 · 딜2 · 힐2)을 막대 다섯 개로 표시 */
+    .brand-mark { display: flex; align-items: flex-end; justify-content: center; gap: 2px; width: 34px; height: 34px; padding-bottom: 8px; border-radius: 10px; background: var(--blue); }
+    .brand-mark i { display: block; width: 3.5px; border-radius: 1px; background: var(--cta-fg); }
+    .brand-mark i:nth-child(1) { height: 17px; }
+    .brand-mark i:nth-child(2), .brand-mark i:nth-child(3) { height: 12px; }
+    .brand-mark i:nth-child(4), .brand-mark i:nth-child(5) { height: 8px; }
     .brand-copy { display: flex; align-items: baseline; gap: 10px; }
-    .brand-name { font-size: 16px; font-weight: 800; letter-spacing: -.03em; color: var(--ink); line-height: 1.2; }
-    .brand-sub { color: var(--subtle); font-size: 12.5px; font-weight: 500; }
-    .nav-btn, .theme-toggle { display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 11px; border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; transition: background .15s var(--ease), color .15s var(--ease); }
+    .brand-name { font-size: 18px; font-weight: 800; letter-spacing: -.035em; color: var(--ink); line-height: 1.2; }
+    .brand-sub { padding-left: 10px; border-left: 1px solid var(--line-strong); color: var(--muted); font-size: 13px; font-weight: 600; }
+    .nav-btn, .theme-toggle { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 13px; border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--ink-soft); font-size: 14px; font-weight: 600; white-space: nowrap; transition: background .15s var(--ease), color .15s var(--ease); }
     .nav-btn:hover, .theme-toggle:hover { background: var(--surface-2); color: var(--ink); }
-    .nav-btn svg { width: 15px; height: 15px; flex: 0 0 auto; }
-    .nav-btn.emphasis { margin-left: 6px; border-color: var(--line-strong); background: var(--paper); color: var(--ink); }
-    .nav-btn.emphasis:hover { border-color: var(--subtle); }
-    .theme-toggle svg { width: 14px; height: 14px; flex: 0 0 auto; }
+    .nav-btn svg { width: 16px; height: 16px; flex: 0 0 auto; }
+    .nav-btn.emphasis { margin-left: 8px; background: var(--ink); color: var(--paper); }
+    .nav-btn.emphasis:hover { background: var(--ink-soft); color: var(--paper); }
+    .theme-toggle svg { width: 15px; height: 15px; flex: 0 0 auto; }
     .theme-toggle .icon-moon { display: inline-block; }
     .theme-toggle .icon-sun { display: none; }
     html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
     html[data-theme="dark"] .theme-toggle .icon-sun { display: inline-block; }
 
-    .app { max-width: 1480px; margin: 0 auto; padding: 24px 28px 64px; }
-    .domain-migrate-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; padding: 12px 16px; border: 1px solid var(--blue-border); border-radius: var(--radius); background: var(--blue-soft); color: var(--ink); font-size: 13.5px; line-height: 1.5; }
+    .app { max-width: 1480px; margin: 0 auto; padding: 28px 32px 72px; }
+    .domain-migrate-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; padding: 14px 18px; border: 1px solid var(--blue-border); border-radius: var(--radius); background: var(--blue-soft); color: var(--ink); font-size: 14px; line-height: 1.5; }
     .domain-migrate-banner[hidden] { display: none; }
     .domain-migrate-banner strong { color: var(--ink); font-weight: 700; }
-    .hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin: 12px 0 28px; }
-    .hero-title { margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -.04em; line-height: 1.2; color: var(--ink); }
-    .hero-sub { max-width: 620px; margin: 10px 0 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
-    .hero-facts { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0; padding: 0; list-style: none; color: var(--ink-soft); font-size: 13px; font-weight: 600; }
-    .hero-facts li { display: inline-flex; align-items: center; gap: 6px; }
-    .hero-facts li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
-    .planner-stats { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 10px 0 0; color: var(--muted); font-size: 12.5px; font-weight: 500; }
-    .summary-value { margin-left: 5px; color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
-    .summary-value small { margin-left: 1px; color: var(--muted); font-size: 12px; font-weight: 500; }
-    .layout { display: grid; grid-template-columns: minmax(340px, 400px) minmax(0, 1fr); align-items: stretch; gap: 20px; }
+
+    /* 소개 + 현황 숫자 */
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 28px; margin: 8px 0 28px; }
+    .hero-eyebrow { margin: 0 0 10px; color: var(--blue-text); font-size: 14px; font-weight: 700; letter-spacing: -.01em; }
+    .hero-title { margin: 0; font-size: 36px; font-weight: 800; letter-spacing: -.045em; line-height: 1.22; color: var(--ink); }
+    .hero-sub { max-width: 600px; margin: 12px 0 0; color: var(--muted); font-size: 16px; line-height: 1.65; }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(132px, auto)); margin: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow); }
+    .hero-stat { display: grid; gap: 4px; margin: 0; padding: 16px 22px; }
+    .hero-stat + .hero-stat { border-left: 1px solid var(--line); }
+    .hero-stat dt { color: var(--muted); font-size: 13px; font-weight: 600; }
+    .hero-stat dd { margin: 0; }
+    .summary-value { color: var(--ink); font-size: 28px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .summary-value small { margin-left: 3px; color: var(--subtle); font-size: 15px; font-weight: 600; letter-spacing: 0; }
+    .hero-stat.accent .summary-value { color: var(--blue-text); }
+
+    .layout { display: grid; grid-template-columns: minmax(340px, 400px) minmax(0, 1fr); align-items: start; gap: 20px; }
     .left-column { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
-    .panel { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
-    .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 20px 20px 14px; }
-    .panel-title { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -.015em; color: var(--ink); }
-    .panel-subtitle { margin: 3px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
-    .form-body { padding: 0 20px 20px; }
-    .section-label { display: flex; align-items: baseline; gap: 6px; margin: 4px 0 10px; color: var(--muted); font-size: 12px; font-weight: 600; }
-    .field-grid { display: grid; grid-template-columns: minmax(0, 1fr) 144px; gap: 10px; }
+    .panel { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow); }
+    .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 22px 22px 16px; }
+    .panel-title { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.025em; color: var(--ink); }
+    .panel-subtitle { margin: 4px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .form-body { padding: 0 22px 22px; }
+    .section-label { display: flex; align-items: baseline; gap: 6px; margin: 4px 0 10px; color: var(--ink); font-size: 14px; font-weight: 700; }
+    .field-grid { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 10px; }
     .field-grid.three { grid-template-columns: minmax(0, 1fr) minmax(112px, 1fr); }
-    .field { display: grid; gap: 5px; min-width: 0; margin-bottom: 12px; }
-    .field label { color: var(--ink-soft); font-size: 12px; font-weight: 600; }
-    .field input, .field select, .target-select { width: 100%; min-width: 0; height: 38px; padding: 0 11px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); outline: none; background: var(--paper); color: var(--ink); font-size: 13.5px; transition: border-color .14s var(--ease), box-shadow .14s var(--ease); }
+    .field { display: grid; gap: 6px; min-width: 0; margin-bottom: 12px; }
+    .field label { color: var(--ink-soft); font-size: 13px; font-weight: 600; }
+    .field input, .field select, .target-select { width: 100%; min-width: 0; height: 44px; padding: 0 13px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); outline: none; background: var(--paper); color: var(--ink); font-size: 15px; transition: border-color .14s var(--ease), box-shadow .14s var(--ease); }
     .field input:hover, .field select:hover, .target-select:hover { border-color: var(--subtle); }
     .field input:focus, .field select:focus, .target-select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-ring); }
     .field input::placeholder { color: var(--placeholder); }
     .job-picker { position: relative; width: 100%; }
     .job-picker-native { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); border: 0; pointer-events: none; }
-    .job-picker-trigger { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; height: 38px; padding: 0 10px 0 11px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); outline: none; background: var(--paper); color: var(--ink); font-size: 13.5px; text-align: left; transition: border-color .14s var(--ease), box-shadow .14s var(--ease); }
+    .job-picker-trigger { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; height: 44px; padding: 0 12px 0 13px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); outline: none; background: var(--paper); color: var(--ink); font-size: 15px; text-align: left; transition: border-color .14s var(--ease), box-shadow .14s var(--ease); }
     .job-picker-trigger:hover { border-color: var(--subtle); }
     .job-picker-trigger:focus, .job-picker.open .job-picker-trigger { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-ring); }
-    .job-picker-value { display: inline-flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .job-picker-value { display: inline-flex; align-items: center; gap: 7px; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
     .job-picker-value.placeholder { color: var(--placeholder); }
-    .job-picker-value .job-icon { width: 18px; height: 18px; }
-    .job-picker-caret { flex: 0 0 auto; width: 11px; height: 11px; color: var(--muted); transition: transform .18s var(--ease); }
+    .job-picker-value .job-icon { width: 20px; height: 20px; }
+    .job-picker-caret { flex: 0 0 auto; width: 12px; height: 12px; color: var(--muted); transition: transform .18s var(--ease); }
     .job-picker.open .job-picker-caret { transform: rotate(180deg); }
-    .job-picker-menu { display: none; position: absolute; z-index: 30; top: calc(100% + 4px); right: 0; min-width: 100%; width: 188px; padding: 4px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow-pop); max-height: 316px; overflow-y: auto; }
-    .job-picker.open .job-picker-menu { display: grid; gap: 1px; animation: softDrop .14s var(--ease) both; }
-    .job-picker-option { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 9px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--ink-soft); font-size: 13px; font-weight: 500; text-align: left; transition: background .12s var(--ease), color .12s var(--ease); }
+    .job-picker-menu { display: none; position: absolute; z-index: 30; top: calc(100% + 6px); right: 0; min-width: 100%; width: 200px; padding: 6px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); box-shadow: var(--shadow-pop); max-height: 340px; overflow-y: auto; }
+    .job-picker.open .job-picker-menu { display: grid; gap: 2px; animation: softDrop .14s var(--ease) both; }
+    .job-picker-option { display: flex; align-items: center; gap: 9px; width: 100%; padding: 9px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--ink-soft); font-size: 14px; font-weight: 600; text-align: left; transition: background .12s var(--ease), color .12s var(--ease); }
     .job-picker-option:hover { background: var(--surface-2); color: var(--ink); }
-    .job-picker-option.selected { background: var(--blue-soft); color: var(--blue-text); font-weight: 600; }
-    .job-picker-option .job-icon { width: 19px; height: 19px; }
-    .job-picker-option small { margin-left: auto; color: var(--subtle); font-size: 11px; font-weight: 500; }
+    .job-picker-option.selected { background: var(--blue-soft); color: var(--blue-text); font-weight: 700; }
+    .job-picker-option .job-icon { width: 20px; height: 20px; }
+    .job-picker-option small { margin-left: auto; color: var(--subtle); font-size: 12px; font-weight: 600; }
     .alt-list { display: grid; gap: 8px; }
-    .alt-entry { position: relative; padding: 12px 12px 2px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); animation: softDrop .16s var(--ease) both; }
-    .alt-entry-head { display: flex; align-items: center; justify-content: space-between; margin: -1px 0 8px; color: var(--muted); font-size: 12px; font-weight: 600; }
-    .mini-remove { width: 26px; height: 26px; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--subtle); font-size: 17px; line-height: 1; transition: background .14s, color .14s; }
+    .alt-entry { position: relative; padding: 14px 14px 2px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); animation: softDrop .16s var(--ease) both; }
+    .alt-entry-head { display: flex; align-items: center; justify-content: space-between; margin: -2px 0 8px; color: var(--ink-soft); font-size: 13px; font-weight: 700; }
+    .mini-remove { width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--subtle); font-size: 18px; line-height: 1; transition: background .14s, color .14s; }
     .mini-remove:hover { background: var(--red-soft); color: var(--red); }
-    .form-actions { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; margin-top: 16px; }
+    .form-actions { display: grid; grid-template-columns: 1fr 1.8fr; gap: 8px; margin-top: 18px; }
 
-    /* 버튼: 기본은 얇은 테두리, 주요 동작만 진하게 */
-    .button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--paper); color: var(--ink); font-size: 13px; font-weight: 600; white-space: nowrap; transition: background .14s var(--ease), border-color .14s var(--ease), color .14s var(--ease); }
+    /* 버튼 */
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 700; white-space: nowrap; transition: background .14s var(--ease), border-color .14s var(--ease), color .14s var(--ease); }
     .button:hover { background: var(--surface-2); border-color: var(--subtle); }
     .button:active { background: var(--surface-hover); }
-    .button svg { width: 15px; height: 15px; flex: 0 0 auto; }
+    .button svg { width: 16px; height: 16px; flex: 0 0 auto; }
     .button.primary { border-color: var(--cta); background: var(--cta); color: var(--cta-fg); }
     .button.primary:hover { border-color: var(--cta-hover); background: var(--cta-hover); color: var(--cta-fg); }
-    .button.ghost-green { border-color: var(--line-strong); background: var(--paper); color: var(--ink); }
-    .button.ghost-green:hover { border-color: var(--subtle); background: var(--surface-2); }
-    .button.small { min-height: 32px; padding: 0 11px; font-size: 12.5px; }
+    .button.ghost-green { border-color: var(--blue-border); background: var(--blue-soft); color: var(--blue-text); }
+    .button.ghost-green:hover { border-color: var(--blue); background: var(--blue-soft-hover); }
+    .button.small { min-height: 36px; padding: 0 12px; font-size: 13.5px; }
     .button.danger { border-color: transparent; background: transparent; color: var(--red); }
     .button.danger:hover { border-color: transparent; background: var(--red-soft); color: var(--red-fg); }
-    .button:disabled { cursor: default; }
-    #add-alt { border-style: dashed; background: transparent; color: var(--muted); }
-    #add-alt:hover { border-style: solid; color: var(--ink); background: var(--surface); }
+    .button:disabled { cursor: default; opacity: .5; }
+    #add-alt { border-style: dashed; border-color: var(--line-strong); background: transparent; color: var(--ink-soft); }
+    #add-alt:hover { border-style: solid; border-color: var(--blue); color: var(--blue-text); background: var(--blue-soft); }
 
     /* 명단 */
-    .roster-panel { position: sticky; top: 76px; max-height: calc(100vh - 96px); display: flex; flex-direction: column; overflow: hidden; }
+    .roster-panel { position: sticky; top: 84px; max-height: calc(100vh - 104px); display: flex; flex-direction: column; overflow: hidden; }
     .roster-head { align-items: center; padding-bottom: 10px; flex: 0 0 auto; }
-    .count-pill { display: inline-flex; align-items: center; color: var(--muted); font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
-    .roster-hint { flex: 0 0 auto; margin: -2px 20px 12px; color: var(--muted); font-size: 12px; line-height: 1.55; }
-    .roster-filter { flex: 0 0 auto; margin: 0 20px 12px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
+    .count-pill { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 999px; background: var(--surface-2); color: var(--ink); font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .roster-hint { flex: 0 0 auto; margin: -4px 22px 14px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .roster-filter { flex: 0 0 auto; margin: 0 22px 14px; padding: 12px; border-radius: var(--radius-sm); background: var(--surface-2); display: grid; gap: 8px; }
     #roster-group-banner-slot { flex: 0 0 auto; }
     .roster-filter-groups, .roster-filter-roles, .roster-filter-mains { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-    .filter-group-label { min-width: 48px; color: var(--muted); font-size: 11.5px; font-weight: 600; margin-right: 2px; }
-    .filter-group-btn, .filter-role-btn, .filter-main-btn, .filter-job-btn { display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 9px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); color: var(--ink-soft); font-size: 12px; font-weight: 500; transition: background .14s var(--ease), border-color .14s var(--ease), color .14s var(--ease); }
-    .filter-group-btn:hover, .filter-role-btn:hover, .filter-main-btn:hover, .filter-job-btn:hover { background: var(--surface-2); border-color: var(--line-strong); color: var(--ink); }
-    .filter-group-btn.active, .filter-role-btn.active, .filter-main-btn.active, .filter-job-btn.active { border-color: var(--blue-border); background: var(--blue-soft); color: var(--blue-text); font-weight: 600; }
-    .roster-group-banner { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 20px 10px; padding: 8px 12px; border-left: 2px solid var(--blue); background: var(--blue-soft); color: var(--ink); font-size: 12.5px; font-weight: 600; animation: softDrop .16s var(--ease) both; }
-    .roster-group-banner small { color: var(--muted); font-size: 11.5px; font-weight: 500; margin-left: 6px; }
-    .roster-group-banner button { border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--blue-text); font-size: 12px; font-weight: 600; padding: 4px 8px; transition: background .14s; }
+    .filter-group-label { min-width: 52px; color: var(--ink-soft); font-size: 12.5px; font-weight: 700; margin-right: 2px; }
+    .filter-group-btn, .filter-role-btn, .filter-main-btn, .filter-job-btn { display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink-soft); font-size: 13px; font-weight: 600; transition: background .14s var(--ease), border-color .14s var(--ease), color .14s var(--ease); }
+    .filter-group-btn:hover, .filter-role-btn:hover, .filter-main-btn:hover, .filter-job-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+    .filter-group-btn.active, .filter-role-btn.active, .filter-main-btn.active, .filter-job-btn.active { border-color: var(--ink); background: var(--ink); color: var(--paper); font-weight: 700; }
+    .roster-group-banner { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 22px 12px; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--blue-soft); color: var(--ink); font-size: 13.5px; font-weight: 700; animation: softDrop .16s var(--ease) both; }
+    .roster-group-banner small { color: var(--muted); font-size: 12.5px; font-weight: 500; margin-left: 6px; }
+    .roster-group-banner button { border: 0; border-radius: 8px; background: transparent; color: var(--blue-text); font-size: 13px; font-weight: 700; padding: 4px 8px; transition: background .14s; }
     .roster-group-banner button:hover { background: var(--blue-soft-hover); }
-    .filter-reset-btn { margin-left: auto; border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: var(--radius-sm); transition: color .14s, background .14s; }
-    .filter-reset-btn:hover { color: var(--ink); background: var(--surface-2); }
+    .filter-reset-btn { margin-left: auto; border: 0; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 700; padding: 3px 8px; border-radius: 8px; transition: color .14s, background .14s; }
+    .filter-reset-btn:hover { color: var(--ink); background: var(--paper); }
     .roster-filter-jobs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
-    .filter-job-btn { justify-content: space-between; height: 30px; padding: 0 8px; min-width: 0; }
+    .filter-job-btn { justify-content: space-between; height: 32px; padding: 0 9px; min-width: 0; }
     .filter-job-btn.zero, .filter-main-btn.zero { opacity: .45; }
     .filter-job-btn.zero.active, .filter-main-btn.zero.active { opacity: 1; }
     .filter-job-label { display: inline-flex; align-items: center; gap: 5px; min-width: 0; overflow: hidden; white-space: nowrap; }
-    .filter-job-btn .job-icon { width: 15px; height: 15px; }
-    .filter-job-count { flex: 0 0 auto; color: var(--subtle); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
-    .filter-job-btn.active .filter-job-count { color: var(--blue-text); opacity: .8; }
-    .roster-filter-mains { padding-top: 8px; border-top: 1px dashed var(--line); max-height: 76px; overflow-y: auto; }
-    .filter-main-btn { max-width: 124px; padding: 0 8px; font-size: 11.5px; }
+    .filter-job-btn .job-icon { width: 16px; height: 16px; }
+    .filter-job-count { flex: 0 0 auto; color: var(--subtle); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .filter-job-btn.active .filter-job-count { color: inherit; opacity: .75; }
+    .roster-filter-mains { padding-top: 8px; border-top: 1px solid var(--line-strong); max-height: 80px; overflow-y: auto; }
+    .filter-main-btn { max-width: 128px; padding: 0 8px; font-size: 12.5px; }
     .filter-main-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .filter-main-btn .job-icon { width: 13px; height: 13px; }
-    .roster-items { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; padding: 0 20px 20px; }
-    .account-group { flex: 0 0 auto; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); transition: border-color .15s var(--ease); }
-    .account-group.eligible-account { border-color: var(--blue-border); }
-    .account-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 8px 8px 12px; border-bottom: 1px solid var(--line-soft); background: var(--surface); }
-    .account-name { display: flex; align-items: baseline; gap: 6px; min-width: 0; font-size: 13px; font-weight: 600; color: var(--ink); }
+    .filter-main-btn .job-icon { width: 14px; height: 14px; }
+    .roster-items { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; padding: 0 22px 22px; }
+    .account-group { flex: 0 0 auto; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); transition: border-color .15s var(--ease); }
+    .account-group.eligible-account { border-color: var(--blue-border); box-shadow: 0 0 0 1px var(--blue-border); }
+    .account-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 8px 9px 14px; border-bottom: 1px solid var(--line); background: var(--surface); }
+    .account-name { display: flex; align-items: baseline; gap: 6px; min-width: 0; font-size: 14px; font-weight: 700; color: var(--ink); }
     .account-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .account-name small { flex: 0 0 auto; color: var(--subtle); font-size: 11.5px; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .account-name small { flex: 0 0 auto; color: var(--muted); font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
     .account-actions { display: inline-flex; align-items: center; gap: 2px; flex: 0 0 auto; }
-    .account-add-alt, .account-delete { height: 26px; padding: 0 8px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 600; transition: background .14s, color .14s; }
-    .account-add-alt:hover, .account-add-alt.active { background: var(--surface-2); color: var(--ink); }
+    .account-add-alt, .account-delete { height: 28px; padding: 0 9px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 700; transition: background .14s, color .14s; }
+    .account-add-alt:hover, .account-add-alt.active { background: var(--surface-hover); color: var(--ink); }
     .account-delete:hover { color: var(--red); background: var(--red-soft); }
-    .character-row { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: center; gap: 9px; padding: 9px 8px 9px 12px; border-bottom: 1px solid var(--line-soft); cursor: grab; transition: background .14s var(--ease); }
+    .character-row { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px 8px 10px 14px; border-bottom: 1px solid var(--line-soft); cursor: grab; transition: background .14s var(--ease); }
     .character-row:last-child { border-bottom: 0; }
     .character-row:hover { background: var(--surface); }
     .character-row.participating { background: var(--surface); }
-    .character-row.participating .character-name { color: var(--ink-soft); }
+    .character-row.participating .character-name { color: var(--muted); }
     .character-row.eligible-for-group { background: var(--paper); }
-    .eligible-tag, .assignment-tag { display: inline-flex; align-items: center; min-height: 20px; padding: 0 6px; border-radius: 4px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .eligible-tag, .assignment-tag { display: inline-flex; align-items: center; min-height: 22px; padding: 0 7px; border-radius: 6px; font-size: 12px; font-weight: 700; white-space: nowrap; }
     .eligible-tag { background: var(--healer-bg); color: var(--healer-fg); }
-    .assignment-tag { background: var(--surface-2); color: var(--muted); }
+    .assignment-tag { background: var(--surface-2); color: var(--ink-soft); }
     .assignment-tag.locked { background: var(--blue-soft); color: var(--blue-text); }
     .character-row.dragging, .party-slot.dragging { opacity: .4; }
     body.is-dragging-char, body.is-dragging-char * { user-select: none !important; cursor: grabbing !important; }
     .party-slot[data-drag-char] { cursor: grab; }
-    .drag-ghost { position: fixed; z-index: 9999; left: 0; top: 0; pointer-events: none; display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--paper); box-shadow: var(--shadow-pop); color: var(--ink); font-size: 13px; font-weight: 600; white-space: nowrap; will-change: transform; animation: ghostPop .14s var(--ease) both; }
-    .candidate-check { width: 15px; height: 15px; margin: 0; accent-color: var(--blue); cursor: pointer; }
-    .character-main { display: flex; align-items: center; gap: 4px 7px; min-width: 0; flex-wrap: wrap; }
-    .character-name { max-width: 136px; overflow: hidden; font-size: 13.5px; font-weight: 600; color: var(--ink); text-overflow: ellipsis; white-space: nowrap; }
-    /* 직업·본캐 표시: 배경 배지 대신 아이콘과 글자만 */
-    .job-tag, .type-tag { display: inline-flex; align-items: center; gap: 4px; min-height: 20px; padding: 0; border-radius: 0; background: transparent; color: var(--ink-soft); font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+    .drag-ghost { position: fixed; z-index: 9999; left: 0; top: 0; pointer-events: none; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--blue); border-radius: var(--radius-sm); background: var(--paper); box-shadow: var(--shadow-pop); color: var(--ink); font-size: 14px; font-weight: 700; white-space: nowrap; will-change: transform; animation: ghostPop .14s var(--ease) both; }
+    .candidate-check { width: 17px; height: 17px; margin: 0; accent-color: var(--blue); cursor: pointer; }
+    .character-main { display: flex; align-items: center; gap: 4px 8px; min-width: 0; flex-wrap: wrap; }
+    .character-name { max-width: 140px; overflow: hidden; font-size: 15px; font-weight: 700; color: var(--ink); text-overflow: ellipsis; white-space: nowrap; }
+    .job-tag, .type-tag { display: inline-flex; align-items: center; gap: 4px; min-height: 22px; padding: 0; border-radius: 0; background: transparent; color: var(--ink-soft); font-size: 13.5px; font-weight: 600; white-space: nowrap; }
     .job-tag.has-icon { padding: 0; }
-    .type-tag { color: var(--muted); font-size: 12px; }
-    .type-tag.main { padding: 0 5px; border-radius: 4px; background: var(--main-bg); color: var(--main-fg); font-weight: 600; }
-    .job-icon { width: 16px; height: 16px; object-fit: contain; flex: 0 0 auto; display: inline-block; vertical-align: middle; pointer-events: none; -webkit-user-drag: none; user-select: none; }
-    .group-index { display: inline-flex; align-items: center; min-height: 20px; padding: 0 6px; border-radius: 4px; background: var(--surface-2); color: var(--muted); font-size: 10.5px; font-weight: 600; white-space: nowrap; }
-    .power { flex: 0 0 auto; color: var(--ink-soft); font-size: 12.5px; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .type-tag { padding: 0 7px; border-radius: 6px; background: var(--surface-2); color: var(--muted); font-size: 12px; font-weight: 700; }
+    .type-tag.main { background: var(--main-bg); color: var(--main-fg); }
+    .job-icon { width: 18px; height: 18px; object-fit: contain; flex: 0 0 auto; display: inline-block; vertical-align: middle; pointer-events: none; -webkit-user-drag: none; user-select: none; }
+    .group-index { display: inline-flex; align-items: center; min-height: 22px; padding: 0 7px; border-radius: 6px; background: var(--surface-2); color: var(--ink-soft); font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .power { flex: 0 0 auto; color: var(--ink-soft); font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
     .roster-row-actions { display: inline-flex; align-items: center; gap: 2px; flex: 0 0 auto; }
-    .roster-edit, .roster-place { width: 28px; height: 28px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--subtle); font-size: 13px; line-height: 1; transition: background .14s, color .14s; }
-    .roster-place { font-size: 16px; color: var(--ink-soft); }
-    .roster-edit:hover, .roster-edit.active, .roster-place:hover { background: var(--surface-2); color: var(--ink); }
-    .inline-char-form { padding: 12px; border-top: 1px solid var(--line); background: var(--surface); display: grid; gap: 8px; animation: softDrop .16s var(--ease) both; }
+    .roster-edit, .roster-place { width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 14px; line-height: 1; transition: background .14s, color .14s; }
+    .roster-place { font-size: 18px; color: var(--blue-text); }
+    .roster-edit:hover, .roster-edit.active { background: var(--surface-2); color: var(--ink); }
+    .roster-place:hover { background: var(--blue-soft); }
+    .inline-char-form { padding: 14px; border-top: 1px solid var(--line); background: var(--surface); display: grid; gap: 8px; animation: softDrop .16s var(--ease) both; }
     .inline-form-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .inline-form-head strong { color: var(--ink); font-size: 12.5px; font-weight: 600; }
-    .inline-form-inputs { display: grid; grid-template-columns: minmax(0, 1fr) 114px; gap: 6px; }
-    .inline-form-inputs input { width: 100%; min-width: 0; height: 34px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); outline: none; background: var(--paper); color: var(--ink); font-size: 12.5px; transition: border-color .15s, box-shadow .15s; }
+    .inline-form-head strong { color: var(--ink); font-size: 13.5px; font-weight: 700; }
+    .inline-form-inputs { display: grid; grid-template-columns: minmax(0, 1fr) 118px; gap: 6px; }
+    .inline-form-inputs input { width: 100%; min-width: 0; height: 38px; padding: 0 11px; border: 1px solid var(--line-strong); border-radius: 8px; outline: none; background: var(--paper); color: var(--ink); font-size: 14px; transition: border-color .15s, box-shadow .15s; }
     .inline-form-inputs input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-ring); }
     .inline-job-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
-    .inline-job-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 32px; padding: 0 6px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); color: var(--ink-soft); font-size: 12px; font-weight: 500; transition: background .14s, border-color .14s, color .14s; }
+    .inline-job-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 34px; padding: 0 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink-soft); font-size: 13px; font-weight: 600; transition: background .14s, border-color .14s, color .14s; }
     .inline-job-btn:hover { background: var(--surface-2); border-color: var(--line-strong); color: var(--ink); }
-    .inline-job-btn.selected { border-color: var(--blue-border); background: var(--blue-soft); color: var(--blue-text); font-weight: 600; }
-    .inline-job-btn .job-icon { width: 15px; height: 15px; }
+    .inline-job-btn.selected { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-text); font-weight: 700; }
+    .inline-job-btn .job-icon { width: 16px; height: 16px; }
     .inline-form-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
     .inline-form-actions .button.danger { margin-right: auto; }
-    .empty-roster { padding: 36px 16px 40px; color: var(--muted); text-align: center; }
-    .empty-roster strong { display: block; margin-bottom: 5px; color: var(--ink); font-size: 13.5px; font-weight: 600; }
-    .empty-roster span { font-size: 12.5px; line-height: 1.6; }
+    .empty-roster { padding: 40px 16px 44px; color: var(--muted); text-align: center; border: 1px dashed var(--line-strong); border-radius: var(--radius-sm); }
+    .empty-roster strong { display: block; margin-bottom: 6px; color: var(--ink); font-size: 15px; font-weight: 700; }
+    .empty-roster span { font-size: 13.5px; line-height: 1.6; }
 
-    /* 편성판 */
-    .planner { min-width: 0; padding: 4px 28px 24px; }
-    .dungeon-tabs { position: relative; display: flex; gap: 22px; margin: 0 0 18px; padding: 0; border-bottom: 1px solid var(--line); }
-    /* JS가 활성 탭 위치로 옮겨 주는 요소: 탭 아래 밑줄로 사용 */
-    .dungeon-tab-pill { position: absolute; z-index: 0; bottom: -1px; left: 0; height: 2px; background: var(--tab-pill-bg); pointer-events: none; transition: transform .26s var(--ease), width .26s var(--ease); opacity: 0; }
+    /* 편성판: 상단 조작 카드 + 그룹별 카드 */
+    .planner { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+    .planner-top { padding: 22px 24px 20px; }
+    .dungeon-tabs { position: relative; display: inline-flex; gap: 0; margin: 0 0 18px; padding: 4px; border-radius: 12px; background: var(--surface-2); }
+    /* JS가 활성 탭 위치로 옮겨 주는 요소: 흰 바탕 선택 표시 */
+    .dungeon-tab-pill { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; border-radius: 9px; background: var(--tab-pill-bg); box-shadow: 0 1px 3px rgba(25, 31, 40, .12); pointer-events: none; transition: transform .26s var(--ease), width .26s var(--ease); opacity: 0; }
     .dungeon-tab-pill.ready { opacity: 1; }
-    .dungeon-tab { position: relative; z-index: 1; padding: 16px 0 13px; border: 0; background: transparent; color: var(--muted); font-size: 15px; font-weight: 600; transition: color .18s var(--ease); }
-    .dungeon-tab:hover { color: var(--ink-soft); }
-    .dungeon-tab.active { color: var(--ink); font-weight: 700; }
-    .dungeon-tabs:not(.has-pill) .dungeon-tab.active { box-shadow: inset 0 -2px 0 var(--blue); }
+    .dungeon-tab { position: relative; z-index: 1; min-width: 104px; padding: 9px 20px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-size: 16px; font-weight: 700; transition: color .18s var(--ease); }
+    .dungeon-tab:hover { color: var(--ink); }
+    .dungeon-tab.active { color: var(--ink); font-weight: 800; }
+    .dungeon-tabs:not(.has-pill) .dungeon-tab.active { background: var(--tab-pill-bg); }
     .section-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 14px; flex-wrap: wrap; }
-    .section-description { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
-    .power-floor { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; color: var(--ink-soft); font-size: 12.5px; font-weight: 600; }
-    .power-floor input { width: 88px; height: 34px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); outline: none; background: var(--paper); color: var(--ink); font-size: 13px; font-variant-numeric: tabular-nums; transition: border-color .15s, box-shadow .15s; }
+    .section-description { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .power-floor { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; color: var(--ink); font-size: 14px; font-weight: 700; }
+    .power-floor input { width: 96px; height: 38px; padding: 0 11px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); outline: none; background: var(--paper); color: var(--ink); font-size: 14.5px; font-variant-numeric: tabular-nums; transition: border-color .15s, box-shadow .15s; }
     .power-floor input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-ring); }
-    .power-floor small { color: var(--muted); font-size: 12px; font-weight: 500; }
-    .schedule-bar { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; align-items: end; gap: 10px; margin: 0 0 24px; padding: 0 0 20px; border-bottom: 1px solid var(--line); }
-    .schedule-field { display: grid; gap: 5px; min-width: 0; }
-    .schedule-field label { display: inline-flex; align-items: center; gap: 5px; color: var(--ink-soft); font-size: 12px; font-weight: 600; }
-    .schedule-field input { width: 100%; min-width: 0; height: 36px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); outline: none; background: var(--paper); color: var(--ink); font-size: 13px; transition: border-color .15s, box-shadow .15s; }
+    .power-floor small { color: var(--muted); font-size: 13px; font-weight: 600; }
+    .schedule-bar { display: grid; grid-template-columns: 160px minmax(0, 1fr) auto; align-items: end; gap: 10px; margin: 0 0 22px; padding: 14px; border-radius: var(--radius-sm); background: var(--surface-2); }
+    .schedule-field { display: grid; gap: 6px; min-width: 0; }
+    .schedule-field label { display: inline-flex; align-items: center; gap: 5px; color: var(--ink-soft); font-size: 13px; font-weight: 700; }
+    .schedule-field input { width: 100%; min-width: 0; height: 40px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); outline: none; background: var(--paper); color: var(--ink); font-size: 14.5px; transition: border-color .15s, box-shadow .15s; }
     .schedule-field input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-ring); }
     .schedule-field input::placeholder { color: var(--placeholder); }
-    .schedule-clear { height: 36px; min-height: 36px; }
-    .planner-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
-    .planner-title { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.035em; color: var(--ink); }
-    .planner-subtitle { max-width: 640px; margin: 5px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
-    .planner-actions { display: flex; flex: 0 0 auto; gap: 6px; flex-wrap: wrap; }
-    .role-guide { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 0 0 4px; padding: 0 0 20px; }
-    .guide-label { color: var(--muted); font-size: 12px; font-weight: 600; }
-    /* 역할 표시: 색 점 + 글자 */
-    .role-chip { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 5px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--ink-soft); font-size: 12px; font-weight: 600; }
-    .role-chip::before { content: ""; width: 8px; height: 8px; flex: 0 0 auto; border-radius: 50%; background: currentColor; }
-    .role-chip.tank { color: var(--tank-fg); }
-    .role-chip.dps { color: var(--dps-fg); }
-    .role-chip.healer { color: var(--healer-fg); }
-    .role-job-item { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; color: var(--ink-soft); font-weight: 500; }
-    .role-job-item .job-icon { width: 15px; height: 15px; }
-    .role-job-sep { color: var(--line-strong); }
-    .target-control { display: flex; align-items: center; gap: 6px; margin-left: auto; color: var(--muted); font-size: 12px; font-weight: 600; }
-    .target-select { width: 92px; height: 32px; padding: 0 9px; font-size: 12.5px; }
-    .groups { display: grid; gap: 0; }
-    .group-section { padding: 22px 0 26px; border-top: 1px solid var(--line-strong); }
-    .group-section.selected-group .group-heading { box-shadow: inset 2px 0 0 var(--blue); background: var(--blue-soft); }
-    .group-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 16px; flex-wrap: wrap; }
-    .group-heading { display: flex; align-items: center; gap: 10px; min-width: 0; cursor: pointer; border-radius: var(--radius-sm); padding: 4px 10px; margin: -4px 0 -4px -10px; transition: background .14s var(--ease); }
+    .schedule-clear { height: 40px; min-height: 40px; }
+    .planner-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    .planner-title { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.04em; color: var(--ink); }
+    .planner-subtitle { max-width: 600px; margin: 6px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .planner-actions { display: flex; flex: 0 0 auto; gap: 8px; flex-wrap: wrap; }
+    .planner-actions .button { min-height: 44px; }
+    .role-guide { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0; padding: 16px 0 0; border-top: 1px solid var(--line); }
+    .guide-label { color: var(--ink); font-size: 13px; font-weight: 700; }
+    /* 역할 표시: 옅은 색 바탕 배지 */
+    .role-chip { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 5px; min-height: 24px; padding: 2px 9px; border-radius: 6px; background: var(--surface-2); color: var(--ink-soft); font-size: 13px; font-weight: 700; }
+    .role-chip.tank { background: var(--tank-bg); color: var(--tank-fg); }
+    .role-chip.dps { background: var(--dps-bg); color: var(--dps-fg); }
+    .role-chip.healer { background: var(--healer-bg); color: var(--healer-fg); }
+    .role-job-item { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; color: var(--ink-soft); font-weight: 600; }
+    .role-job-item .job-icon { width: 16px; height: 16px; }
+    .role-job-sep { color: var(--subtle); opacity: .6; }
+    .target-control { display: flex; align-items: center; gap: 6px; margin-left: auto; color: var(--ink-soft); font-size: 13px; font-weight: 700; }
+    .target-select { width: 96px; height: 36px; padding: 0 10px; font-size: 13.5px; }
+    .groups { display: grid; gap: 20px; }
+    .group-section { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow); }
+    .group-section.selected-group { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+    .group-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; padding: 14px 18px 14px 14px; border-bottom: 1px solid var(--line); background: var(--surface); flex-wrap: wrap; }
+    .group-heading { display: flex; align-items: center; gap: 12px; min-width: 0; cursor: pointer; border-radius: var(--radius-sm); padding: 6px 10px; transition: background .14s var(--ease); }
     .group-heading:hover { background: var(--surface-2); }
-    .group-mark { display: none; }
-    .group-title { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
-    .group-description { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
-    .group-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 2px; flex-wrap: wrap; }
-    /* 그룹 보조 동작은 글자 버튼으로, 자동 편성만 강조 */
-    .group-actions .button:not(.primary) { border-color: transparent; background: transparent; color: var(--muted); }
-    .group-actions .button:not(.primary):hover { background: var(--surface-2); color: var(--ink); }
+    .group-section.selected-group .group-heading { background: var(--blue-soft); }
+    .group-mark { display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 auto; border-radius: 10px; background: var(--ink); color: var(--paper); font-size: 13px; font-weight: 800; letter-spacing: -.02em; }
+    .group-section.selected-group .group-mark { background: var(--blue); color: var(--cta-fg); }
+    .group-title { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -.03em; color: var(--ink); }
+    .group-description { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+    .group-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .group-actions .button:not(.primary) { border-color: transparent; background: transparent; color: var(--ink-soft); }
+    .group-actions .button:not(.primary):hover { background: var(--surface-hover); color: var(--ink); }
     .group-actions .button.primary { margin-left: 6px; }
     .group-actions .group-select-btn.active { border-color: transparent; background: var(--blue-soft); color: var(--blue-text); }
-    .parties { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
-    .party-card { min-width: 0; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; transition: background .15s var(--ease), box-shadow .15s var(--ease); }
-    .party-card.drag-over { background: var(--blue-soft); box-shadow: 0 0 0 8px var(--blue-soft), 0 0 0 9px var(--blue-border); }
-    .party-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 4px; padding-bottom: 8px; border-bottom: 1px solid var(--ink); }
-    .party-name { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; letter-spacing: -.01em; color: var(--ink); }
+    .parties { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+    .party-card { min-width: 0; padding: 18px 20px 16px; border: 0; background: transparent; transition: background .15s var(--ease), box-shadow .15s var(--ease); }
+    .party-card + .party-card { border-left: 1px solid var(--line); }
+    .party-card.drag-over { background: var(--blue-soft); box-shadow: inset 0 0 0 2px var(--blue); }
+    .party-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .party-name { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
     .party-number { display: none; }
-    .party-status { color: var(--muted); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
-    .party-composition { display: flex; gap: 14px; margin: 8px 0 4px; flex-wrap: wrap; }
-    .composition-part { display: inline-flex; align-items: center; gap: 5px; padding: 0; border-radius: 0; background: transparent; color: var(--ink-soft); font-size: 12.5px; font-weight: 500; }
-    .composition-part::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--line-strong); }
-    .composition-part b { color: var(--ink); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .party-composition .composition-part:nth-child(1)::before { background: var(--tank-fg); }
-    .party-composition .composition-part:nth-child(2)::before { background: var(--dps-fg); }
-    .party-composition .composition-part:nth-child(3)::before { background: var(--healer-fg); }
-    .party-slots { display: grid; gap: 0 28px; }
-    .party-slot { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 54px; padding: 7px 4px; border-bottom: 1px solid var(--line-soft); border-radius: 0; background: transparent; transition: background .14s var(--ease); }
-    .party-slot:last-child { border-bottom: 0; }
-    .party-slot:hover:not(.empty) { background: var(--surface); }
+    .party-status { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; background: var(--surface-2); color: var(--ink); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .party-composition { display: flex; gap: 6px; margin: 0 0 12px; flex-wrap: wrap; }
+    .composition-part { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 9px; border-radius: 6px; background: var(--surface-2); color: var(--ink-soft); font-size: 13px; font-weight: 600; }
+    .composition-part b { font-size: 13.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .party-composition .composition-part:nth-child(1) { background: var(--tank-bg); color: var(--tank-fg); }
+    .party-composition .composition-part:nth-child(2) { background: var(--dps-bg); color: var(--dps-fg); }
+    .party-composition .composition-part:nth-child(3) { background: var(--healer-bg); color: var(--healer-fg); }
+    .party-slots { display: grid; gap: 6px; }
+    /* 슬롯 왼쪽 색 막대 = 역할 */
+    .party-slot { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 60px; padding: 8px 8px 8px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); box-shadow: inset 4px 0 0 var(--line-strong); transition: background .14s var(--ease), border-color .14s var(--ease); }
+    .party-slot.role-tank { box-shadow: inset 4px 0 0 var(--tank-fg); }
+    .party-slot.role-dps { box-shadow: inset 4px 0 0 var(--dps-fg); }
+    .party-slot.role-healer { box-shadow: inset 4px 0 0 var(--healer-fg); }
+    .party-slot.empty { border-style: dashed; border-color: var(--line-strong); background: var(--surface); box-shadow: none; }
+    .party-slot:hover:not(.empty) { border-color: var(--line-strong); background: var(--surface); }
+    .party-slot.locked { border-color: var(--blue-border); }
     .party-slot.locked .slot-num { color: var(--blue-text); }
-    .party-slot.drop-target { border-radius: var(--radius-sm); background: var(--blue-soft); box-shadow: inset 0 0 0 1px var(--blue); }
-    .slot-num { display: block; width: 20px; color: var(--muted); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: center; }
+    .party-slot.drop-target { border-color: var(--blue); background: var(--blue-soft); }
+    .slot-num { display: block; width: 22px; color: var(--subtle); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; text-align: center; }
     .slot-copy { min-width: 0; }
-    .slot-empty-copy { color: var(--placeholder); font-size: 12.5px; }
+    .slot-empty-copy { color: var(--subtle); font-size: 13.5px; font-weight: 500; }
     .slot-filled { display: flex; align-items: center; gap: 4px 8px; min-width: 0; flex-wrap: wrap; }
-    .slot-filled .character-name { max-width: 150px; font-size: 14px; font-weight: 600; }
-    .party-slot .job-icon { width: 16px; height: 16px; }
-    .slot-details { display: flex; align-items: center; gap: 10px; min-width: 0; flex-wrap: wrap; margin-top: 2px; }
-    .slot-details .role-chip { font-size: 12px; }
-    .slot-details .role-chip::before { width: 7px; height: 7px; }
-    .slot-details .power { font-size: 12.5px; color: var(--ink-soft); }
+    .slot-filled .character-name { max-width: 160px; font-size: 15.5px; font-weight: 800; }
+    .party-slot .job-icon { width: 18px; height: 18px; }
+    .slot-details { display: flex; align-items: center; gap: 10px; min-width: 0; flex-wrap: wrap; margin-top: 3px; }
+    .slot-details .role-chip { min-height: 20px; padding: 0 7px; font-size: 12px; }
+    .slot-details .power { font-size: 13.5px; color: var(--ink-soft); }
     .slot-actions { display: inline-flex; align-items: center; gap: 2px; flex: 0 0 auto; }
-    .slot-lock { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 28px; height: 28px; padding: 0 7px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--subtle); font-size: 11.5px; font-weight: 600; transition: background .14s, color .14s; }
+    .slot-lock { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 32px; height: 32px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: var(--subtle); font-size: 12.5px; font-weight: 700; transition: background .14s, color .14s; }
     .slot-lock:hover { background: var(--surface-2); color: var(--ink); }
     .slot-lock.active { background: var(--blue-soft); color: var(--blue-text); }
     .slot-lock.active:hover { background: var(--blue-soft-hover); }
-    .slot-lock svg { width: 13px; height: 13px; flex: 0 0 auto; }
-    .slot-x { width: 28px; height: 28px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--subtle); font-size: 17px; transition: background .14s, color .14s; }
+    .slot-lock svg { width: 14px; height: 14px; flex: 0 0 auto; }
+    .slot-x { width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--subtle); font-size: 19px; transition: background .14s, color .14s; }
     .slot-x:hover { background: var(--red-soft); color: var(--red); }
-    .planner-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--subtle); font-size: 12px; }
+    .planner-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 4px 0; color: var(--muted); font-size: 13px; }
     .local-note { display: flex; align-items: center; gap: 6px; }
-    .toast { position: fixed; z-index: 50; left: 50%; bottom: 24px; max-width: min(440px, calc(100vw - 32px)); padding: 11px 16px; transform: translate(-50%, 10px); border-radius: var(--radius); background: var(--toast-bg); box-shadow: var(--shadow-pop); color: var(--toast-fg); font-size: 13px; font-weight: 500; opacity: 0; pointer-events: none; transition: transform .2s var(--ease), opacity .18s var(--ease); }
+    .toast { position: fixed; z-index: 50; left: 50%; bottom: 24px; max-width: min(460px, calc(100vw - 32px)); padding: 13px 18px; transform: translate(-50%, 10px); border-radius: 12px; background: var(--toast-bg); box-shadow: var(--shadow-pop); color: var(--toast-fg); font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: transform .2s var(--ease), opacity .18s var(--ease); }
     .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+    /* 직업별 색상 (게임 직업 아이콘 색 기준) */
+    [data-job="검성"] { --job: #0e7d8f; }
+    [data-job="수호성"] { --job: #2f5fd0; }
+    [data-job="궁성"] { --job: #12805c; }
+    [data-job="살성"] { --job: #4b8a12; }
+    [data-job="마도성"] { --job: #7a4fe0; }
+    [data-job="정령성"] { --job: #b02fb8; }
+    [data-job="치유성"] { --job: #946700; }
+    [data-job="호법성"] { --job: #b45a09; }
+    [data-job="권성"] { --job: #c7372f; }
+    html[data-theme="dark"] [data-job="검성"] { --job: #5fd0e0; }
+    html[data-theme="dark"] [data-job="수호성"] { --job: #86a6ff; }
+    html[data-theme="dark"] [data-job="궁성"] { --job: #4fcf9f; }
+    html[data-theme="dark"] [data-job="살성"] { --job: #9ad45a; }
+    html[data-theme="dark"] [data-job="마도성"] { --job: #b89aff; }
+    html[data-theme="dark"] [data-job="정령성"] { --job: #e683ea; }
+    html[data-theme="dark"] [data-job="치유성"] { --job: #eec04f; }
+    html[data-theme="dark"] [data-job="호법성"] { --job: #f2a85a; }
+    html[data-theme="dark"] [data-job="권성"] { --job: #ff8580; }
+    .job-tag[data-job], .role-job-item[data-job], .job-picker-value[data-job],
+    .job-picker-option[data-job]:not(.selected), .inline-job-btn[data-job]:not(.selected),
+    .filter-job-btn[data-job]:not(.active) .filter-job-label, .filter-main-btn[data-job]:not(.active) { color: var(--job); font-weight: 700; }
 
     /* 대화상자 */
     #group-settings-dialog, #transfer-dialog, #image-export-dialog, #tutorial-dialog, #support-dialog, #feedback-dialog, #changelog-dialog { width: min(760px, calc(100vw - 28px)); max-height: min(88vh, 840px); overflow: auto; padding: 0; border: 0; border-radius: 12px; background: var(--paper); color: var(--ink); box-shadow: var(--shadow-pop); }
@@ -656,28 +677,36 @@
     }
     @media (max-width: 1200px) {
       .topbar { padding: 0 20px; }
-      .app { padding: 20px 20px 40px; }
+      .app { padding: 22px 20px 48px; }
+      .hero { grid-template-columns: 1fr; align-items: start; gap: 20px; }
+      .hero-stats { justify-self: start; }
       .layout { grid-template-columns: minmax(320px, 370px) minmax(0, 1fr); gap: 16px; }
-      .planner { padding: 4px 22px 22px; }
-      .parties { grid-template-columns: 1fr; gap: 22px; }
+      .planner-top { padding: 20px; }
+      .parties { grid-template-columns: 1fr; }
+      .party-card + .party-card { border-left: 0; border-top: 1px solid var(--line); }
       .party-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .party-slot:last-child { grid-column: 1 / -1; }
       .planner-head { flex-wrap: wrap; align-items: flex-start; }
     }
     @media (max-width: 840px) {
-      .topbar { padding: 8px 14px; gap: 6px; }
+      .topbar { padding: 8px 14px; gap: 6px; min-height: 56px; }
       .brand-sub { display: none; }
       .topbar-right { flex: 1 1 100%; margin: 0 -8px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-      .nav-btn, .theme-toggle { height: 32px; padding: 0 8px; font-size: 12.5px; }
+      .nav-btn, .theme-toggle { height: 36px; padding: 0 10px; font-size: 13.5px; }
       .nav-btn.emphasis { margin-left: 0; }
-      .app { padding: 14px 14px 36px; }
-      .hero { gap: 12px; margin: 6px 0 18px; }
-      .hero-title { font-size: 24px; }
-      .hero-sub { font-size: 14px; }
+      .app { padding: 16px 14px 40px; }
+      .hero { margin: 4px 0 18px; gap: 16px; }
+      .hero-title { font-size: 27px; }
+      .hero-sub { font-size: 15px; }
+      .hero-stats { justify-self: stretch; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .hero-stat { padding: 12px 14px; }
+      .summary-value { font-size: 22px; }
       .layout { grid-template-columns: 1fr; }
       .roster-panel { position: static; max-height: none; }
-      .roster-items { max-height: 460px; }
-      .planner { padding: 0 16px 18px; }
+      .roster-items { max-height: 480px; }
+      .planner-top { padding: 16px; }
+      .dungeon-tabs { display: flex; }
+      .dungeon-tab { flex: 1; min-width: 0; }
       .planner-actions { width: 100%; }
       .planner-actions .button { flex: 1; }
       .section-toolbar { align-items: flex-start; flex-direction: column; }
@@ -688,10 +717,10 @@
       .role-guide { align-items: flex-start; }
       .target-control { width: 100%; margin: 4px 0 0; }
       .target-select { flex: 1; }
-      .parties { grid-template-columns: 1fr; }
-      .group-head { align-items: flex-start; flex-direction: column; }
+      .group-head { align-items: stretch; flex-direction: column; padding: 12px; }
       .group-actions { width: 100%; }
       .group-actions .button.primary { order: -1; flex: 1 1 100%; margin: 0 0 4px; }
+      .party-card { padding: 16px 14px 14px; }
       .party-slots { grid-template-columns: 1fr; }
       .party-slot:last-child { grid-column: auto; }
       .planner-foot { align-items: flex-start; flex-direction: column; }
@@ -710,13 +739,14 @@
       .tutorial-nav-actions .button { flex: 1; }
     }
     @media (max-width: 400px) {
-      .field-grid { grid-template-columns: minmax(0, 1fr) 126px; }
+      .field-grid { grid-template-columns: minmax(0, 1fr) 130px; }
       .field-grid.three { grid-template-columns: 1fr; gap: 0; }
       .inline-form-inputs { grid-template-columns: 1fr; }
       .inline-job-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .character-row { grid-template-columns: 18px minmax(0, 1fr) auto; gap: 6px; }
-      .character-name { max-width: 96px; }
-      .power { font-size: 11px; }
+      .character-name { max-width: 100px; }
+      .hero-stat dt { font-size: 12px; }
+      .summary-value { font-size: 20px; }
     }
   </style>
 </head>
@@ -753,10 +783,15 @@
 
     <section class="hero" aria-labelledby="hero-title">
       <div>
-        <h1 class="hero-title" id="hero-title">파티 편성, 명단만 넣으면 끝.</h1>
-        <p class="hero-sub">본캐·부캐를 등록하면 무스펠·비탄 파티를 역할에 맞춰 자동으로 짜고, 편성표를 이미지로 바로 공유해요.</p>
+        <p class="hero-eyebrow">아이온2 무스펠 · 비탄 파티 편성</p>
+        <h1 class="hero-title" id="hero-title">명단만 넣으면, 파티는 알아서.</h1>
+        <p class="hero-sub">본캐·부캐를 등록하면 역할 조합에 맞춰 자동으로 짜고, 편성표를 이미지로 바로 공유해요. 로그인 없이 이 기기에 저장됩니다.</p>
       </div>
-      <ul class="hero-facts"><li>무료</li><li>로그인 없이 사용</li><li>이 기기에 자동 저장</li></ul>
+      <dl class="hero-stats" aria-live="polite" aria-label="편성 현황 요약">
+        <div class="hero-stat"><dt>등록 캐릭터</dt><dd><span class="summary-value" id="summary-characters">0<small>명</small></span></dd></div>
+        <div class="hero-stat"><dt>자동 편성 후보</dt><dd><span class="summary-value" id="summary-candidates">0<small>명</small></span></dd></div>
+        <div class="hero-stat accent"><dt>현재 탭 편성</dt><dd><span class="summary-value" id="summary-assigned">0<small>/ 10</small></span></dd></div>
+      </dl>
     </section>
 
     <main class="layout">
@@ -794,7 +829,8 @@
         </section>
       </div>
 
-      <section class="panel planner" aria-labelledby="planner-heading">
+      <section class="planner" aria-labelledby="planner-heading">
+        <div class="panel planner-top">
         <nav class="dungeon-tabs" id="dungeon-tabs" role="tablist" aria-label="던전 선택">
           <span class="dungeon-tab-pill" id="dungeon-tab-pill" aria-hidden="true"></span>
           <button class="dungeon-tab active" type="button" role="tab" data-section="erosion" aria-selected="true">무스펠</button>
@@ -819,7 +855,7 @@
           <button class="button small schedule-clear" id="clear-schedule" type="button">일정 비우기</button>
         </div>
         <div class="planner-head">
-          <div><h2 class="planner-title" id="planner-heading">그룹 편성</h2><p class="planner-subtitle">직접 배치해 고정한 캐릭터는 유지한 채 빈 자리를 자동 편성합니다. 편성 설정에서 역할 수와 본캐 목표를 조정하세요.</p><p class="planner-stats" aria-live="polite" aria-label="편성 현황 요약"><span>전체<span class="summary-value" id="summary-characters">0<small>명</small></span></span><span>자동 편성 후보<span class="summary-value" id="summary-candidates">0<small>명</small></span></span><span>현재 편성<span class="summary-value" id="summary-assigned">0<small>/ 10</small></span></span></p></div>
+          <div><h2 class="planner-title" id="planner-heading">그룹 편성</h2><p class="planner-subtitle">직접 배치해 고정한 캐릭터는 유지한 채 빈 자리를 자동 편성합니다. 편성 설정에서 역할 수와 본캐 목표를 조정하세요.</p></div>
           <div class="planner-actions">
             <button class="button primary" id="auto-arrange" type="button">전체 자동 편성</button>
             <button class="button ghost-green" id="open-image-export" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>PNG 공유</button>
@@ -835,6 +871,7 @@
             <select class="target-select" id="target-group"><option value="0">1그룹</option></select>
             <select class="target-select" id="target-party"><option value="0">1파티</option><option value="1">2파티</option></select>
           </label>
+        </div>
         </div>
         <div class="groups" id="groups"></div>
         <div class="planner-foot">
@@ -1107,16 +1144,17 @@
     (function () {
       const JOBS = ["검성", "수호성", "마도성", "궁성", "정령성", "권성", "살성", "치유성", "호법성"];
       const ROLE_BY_JOB = { "검성": "tank", "수호성": "tank", "마도성": "dps", "궁성": "dps", "정령성": "dps", "권성": "dps", "살성": "dps", "치유성": "healer", "호법성": "healer" };
+      // 직업 색 실제 표시는 CSS [data-job] (--job) 이 담당. 여기 값은 캔버스 등 JS용 기준색
       const JOB_COLORS = {
-        "검성": { accent: "#4d95a6", bg: "#ebf5f7", border: "#b8dce4", fg: "#2b6979" },
-        "수호성": { accent: "#5470a8", bg: "#ecf1fa", border: "#bccbe8", fg: "#344e85" },
-        "궁성": { accent: "#4e967b", bg: "#ebf6f1", border: "#b6dfce", fg: "#2b6d55" },
-        "살성": { accent: "#6f9a55", bg: "#f0f6ec", border: "#c7deb9", fg: "#446a2d" },
-        "마도성": { accent: "#755da8", bg: "#f2eff9", border: "#cec3e6", fg: "#4e3a82" },
-        "정령성": { accent: "#93559c", bg: "#f7eef8", border: "#dec0e3", fg: "#6d3675" },
-        "치유성": { accent: "#b59445", bg: "#fbf6e6", border: "#e7d49b", fg: "#7e621e" },
-        "호법성": { accent: "#a87b49", bg: "#f8f0e7", border: "#dfc3a4", fg: "#7b5227" },
-        "권성": { accent: "#bd7672", bg: "#faf0ef", border: "#e5bebc", fg: "#8b4643" }
+        "검성": { fg: "#0e7d8f" },
+        "수호성": { fg: "#2f5fd0" },
+        "궁성": { fg: "#12805c" },
+        "살성": { fg: "#4b8a12" },
+        "마도성": { fg: "#7a4fe0" },
+        "정령성": { fg: "#b02fb8" },
+        "치유성": { fg: "#946700" },
+        "호법성": { fg: "#b45a09" },
+        "권성": { fg: "#c7372f" }
       };
       const JOB_ICON_PATHS = {
         "검성": "assets/jobs/gladiator.webp",
@@ -1200,8 +1238,6 @@
         if (job && JOBS.indexOf(job) !== -1) {
           valueEl.classList.remove("placeholder");
           valueEl.setAttribute("data-job", job);
-          valueEl.style.color = (JOB_COLORS[job] && JOB_COLORS[job].fg) || "";
-          valueEl.style.fontWeight = "750";
           valueEl.innerHTML = renderJobIcon(job) + '<span>' + safe(job) + '</span>';
         } else {
           valueEl.classList.add("placeholder");
@@ -1692,7 +1728,7 @@
         const type = characterTypeLabel(character, layerIndex);
         const locked = isSlotLocked(groupIndex, partyIndex, slotIndex);
         const lockTitle = locked ? "수동 고정됨 · 클릭하면 자동 편성 시 재배치 허용" : "클릭하면 자동 편성 시 이 자리에 고정";
-        return '<div class="party-slot' + (locked ? ' locked' : '') + '" data-group="' + groupIndex + '" data-party="' + partyIndex + '" data-slot="' + slotIndex + '" data-drag-char="true" data-id="' + safe(character.id) + '"><span class="slot-num">' + (slotIndex + 1) + '</span><div class="slot-copy"><div class="slot-filled"><span class="character-name" title="' + safe(character.name) + '">' + safe(character.name) + '</span>' + renderJobTag(character.job) + '<span class="type-tag ' + (character.isMain ? "main" : "") + '">' + type + '</span></div><div class="slot-details"><span class="role-chip ' + role + '">' + ROLE_LABEL[role] + '</span><span class="power">전투력 ' + formatPower(character.power) + '</span></div></div><div class="slot-actions"><button class="slot-lock' + (locked ? ' active' : '') + '" type="button" data-action="toggle-lock" data-group="' + groupIndex + '" data-party="' + partyIndex + '" data-slot="' + slotIndex + '" title="' + lockTitle + '" aria-label="' + safe(character.name) + (locked ? ' 배치 고정 해제' : ' 배치 고정') + '" aria-pressed="' + String(locked) + '">' + (locked ? LOCKED_ICON + '고정' : UNLOCKED_ICON) + '</button><button class="slot-x" type="button" data-action="remove" data-id="' + safe(character.id) + '" aria-label="파티에서 빼기">×</button></div></div>';
+        return '<div class="party-slot role-' + role + (locked ? ' locked' : '') + '" data-group="' + groupIndex + '" data-party="' + partyIndex + '" data-slot="' + slotIndex + '" data-drag-char="true" data-id="' + safe(character.id) + '"><span class="slot-num">' + (slotIndex + 1) + '</span><div class="slot-copy"><div class="slot-filled"><span class="character-name" title="' + safe(character.name) + '">' + safe(character.name) + '</span>' + renderJobTag(character.job) + '<span class="type-tag ' + (character.isMain ? "main" : "") + '">' + type + '</span></div><div class="slot-details"><span class="role-chip ' + role + '">' + ROLE_LABEL[role] + '</span><span class="power">전투력 ' + formatPower(character.power) + '</span></div></div><div class="slot-actions"><button class="slot-lock' + (locked ? ' active' : '') + '" type="button" data-action="toggle-lock" data-group="' + groupIndex + '" data-party="' + partyIndex + '" data-slot="' + slotIndex + '" title="' + lockTitle + '" aria-label="' + safe(character.name) + (locked ? ' 배치 고정 해제' : ' 배치 고정') + '" aria-pressed="' + String(locked) + '">' + (locked ? LOCKED_ICON + '고정' : UNLOCKED_ICON) + '</button><button class="slot-x" type="button" data-action="remove" data-id="' + safe(character.id) + '" aria-label="파티에서 빼기">×</button></div></div>';
       }
 
       function renderParty(party, groupIndex, partyIndex) {
