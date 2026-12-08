@@ -37,6 +37,7 @@
       --subtle: #6b7684;
       --placeholder: #8b95a1;
       --canvas: #f2f4f6;
+      --sidebar: #e6e9ed;
       --paper: #ffffff;
       --surface: #f9fafb;
       --surface-2: #f2f4f6;
@@ -96,6 +97,7 @@
       --subtle: #8b95a1;
       --placeholder: #6b7684;
       --canvas: #0e1014;
+      --sidebar: #14171c;
       --paper: #181b21;
       --surface: #1e2229;
       --surface-2: #252a32;
@@ -191,21 +193,23 @@
     .domain-migrate-banner strong { color: var(--ink); font-weight: 700; }
 
     /* 소개 + 현황 숫자 */
-    .hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 28px; margin: 8px 0 28px; }
+    .hero { display: grid; gap: 16px; margin: 0; padding: 8px 6px 2px; }
     .hero-eyebrow { margin: 0 0 10px; color: var(--blue-text); font-size: 14px; font-weight: 700; letter-spacing: -.01em; }
-    .hero-title { margin: 0; font-size: 36px; font-weight: 800; letter-spacing: -.045em; line-height: 1.22; color: var(--ink); }
-    .hero-sub { max-width: 600px; margin: 12px 0 0; color: var(--muted); font-size: 16px; line-height: 1.65; }
-    .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(132px, auto)); margin: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow); }
-    .hero-stat { display: grid; gap: 4px; margin: 0; padding: 16px 22px; }
+    .hero-title { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -.045em; line-height: 1.25; color: var(--ink); }
+    .hero-sub { margin: 8px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow); }
+    .hero-stat { display: grid; gap: 2px; margin: 0; padding: 12px 14px; }
     .hero-stat + .hero-stat { border-left: 1px solid var(--line); }
     .hero-stat dt { color: var(--muted); font-size: 13px; font-weight: 600; }
     .hero-stat dd { margin: 0; }
-    .summary-value { color: var(--ink); font-size: 28px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .summary-value { color: var(--ink); font-size: 24px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; font-variant-numeric: tabular-nums; }
     .summary-value small { margin-left: 3px; color: var(--subtle); font-size: 15px; font-weight: 600; letter-spacing: 0; }
     .hero-stat.accent .summary-value { color: var(--blue-text); }
 
     .layout { display: grid; grid-template-columns: minmax(340px, 400px) minmax(0, 1fr); align-items: stretch; gap: 20px; }
-    .left-column { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+    /* 왼쪽 = 등록·명단 작업대(어두운 바탕), 오른쪽 = 편성판 */
+    .left-column { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 14px; border-radius: 20px; background: var(--sidebar); }
+    .left-column > *, .planner > * { flex-shrink: 0; }
     .panel { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow); }
     .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 22px 22px 16px; }
     .panel-title { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.025em; color: var(--ink); }
@@ -667,11 +671,18 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
     }
+    /* 데스크톱: 페이지는 고정, 왼쪽·오른쪽이 마우스 휠로 각자 스크롤 */
+    @media (min-width: 841px) {
+      .app { padding-top: 16px; padding-bottom: 16px; }
+      .layout { height: calc(100vh - 64px - 32px); height: calc(100dvh - 64px - 32px); min-height: 560px; }
+      .left-column, .planner { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+      .planner { padding-right: 4px; }
+      .roster-panel { position: static; max-height: none; overflow: visible; }
+      .roster-items { overflow: visible; }
+    }
     @media (max-width: 1200px) {
       .topbar { padding: 0 20px; }
       .app { padding: 22px 20px 48px; }
-      .hero { grid-template-columns: 1fr; align-items: start; gap: 20px; }
-      .hero-stats { justify-self: start; }
       .layout { grid-template-columns: minmax(320px, 370px) minmax(0, 1fr); gap: 16px; }
       .planner-top { padding: 20px; }
       .parties { grid-template-columns: 1fr; }
@@ -687,7 +698,7 @@
       .nav-btn, .theme-toggle { height: 36px; padding: 0 10px; font-size: 13.5px; }
       .nav-btn.emphasis { margin-left: 0; }
       .app { padding: 16px 14px 40px; }
-      .hero { margin: 4px 0 18px; gap: 16px; }
+      .hero { gap: 14px; }
       .hero-title { font-size: 27px; }
       .hero-sub { font-size: 15px; }
       .hero-stats { justify-self: stretch; grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -773,21 +784,21 @@
       <button class="button primary small" id="domain-migrate-btn" type="button">내 데이터 그대로 새 주소로 이동</button>
     </div>
 
-    <section class="hero" aria-labelledby="hero-title">
-      <div>
-        <p class="hero-eyebrow">아이온2 무스펠 · 비탄 파티 편성</p>
-        <h1 class="hero-title" id="hero-title">명단만 넣으면, 파티는 알아서.</h1>
-        <p class="hero-sub">본캐·부캐를 등록하면 역할 조합에 맞춰 자동으로 짜고, 편성표를 이미지로 바로 공유해요. 로그인 없이 이 기기에 저장됩니다.</p>
-      </div>
-      <dl class="hero-stats" aria-live="polite" aria-label="편성 현황 요약">
-        <div class="hero-stat"><dt>등록 캐릭터</dt><dd><span class="summary-value" id="summary-characters">0<small>명</small></span></dd></div>
-        <div class="hero-stat"><dt>자동 편성 후보</dt><dd><span class="summary-value" id="summary-candidates">0<small>명</small></span></dd></div>
-        <div class="hero-stat accent"><dt>현재 탭 편성</dt><dd><span class="summary-value" id="summary-assigned">0<small>/ 10</small></span></dd></div>
-      </dl>
-    </section>
 
     <main class="layout">
       <div class="left-column">
+        <section class="hero" aria-labelledby="hero-title">
+          <div>
+            <p class="hero-eyebrow">아이온2 무스펠 · 비탄 파티 편성</p>
+            <h1 class="hero-title" id="hero-title">명단만 넣으면, 파티는 알아서.</h1>
+            <p class="hero-sub">본캐·부캐를 등록하면 역할 조합에 맞춰 자동으로 짜고, 편성표를 이미지로 바로 공유해요. 로그인 없이 이 기기에 저장됩니다.</p>
+          </div>
+          <dl class="hero-stats" aria-live="polite" aria-label="편성 현황 요약">
+            <div class="hero-stat"><dt>등록 캐릭터</dt><dd><span class="summary-value" id="summary-characters">0<small>명</small></span></dd></div>
+            <div class="hero-stat"><dt>자동 편성 후보</dt><dd><span class="summary-value" id="summary-candidates">0<small>명</small></span></dd></div>
+            <div class="hero-stat accent"><dt>현재 탭 편성</dt><dd><span class="summary-value" id="summary-assigned">0<small>/ 10</small></span></dd></div>
+          </dl>
+        </section>
         <section class="panel" aria-labelledby="add-heading">
           <div class="panel-head">
             <div><h2 class="panel-title" id="add-heading">캐릭터 등록</h2><p class="panel-subtitle">본캐를 등록한 뒤 부캐를 원하는 만큼 추가하세요.</p></div>
@@ -855,7 +866,6 @@
           </div>
         </div>
         <div class="role-guide">
-          <span class="guide-label">권장 구성</span>
           <span class="role-chip tank">탱커 · <span class="role-job-item" data-job="검성"><img class="job-icon" src="assets/jobs/gladiator.webp" alt="" aria-hidden="true">검성</span> <span class="role-job-sep">/</span> <span class="role-job-item" data-job="수호성"><img class="job-icon" src="assets/jobs/templar.webp" alt="" aria-hidden="true">수호성</span></span>
           <span class="role-chip dps">딜러 · <span class="role-job-item" data-job="마도성"><img class="job-icon" src="assets/jobs/sorcerer.webp" alt="" aria-hidden="true">마도성</span> <span class="role-job-sep">/</span> <span class="role-job-item" data-job="궁성"><img class="job-icon" src="assets/jobs/ranger.webp" alt="" aria-hidden="true">궁성</span> <span class="role-job-sep">/</span> <span class="role-job-item" data-job="정령성"><img class="job-icon" src="assets/jobs/spiritmaster.webp" alt="" aria-hidden="true">정령성</span> <span class="role-job-sep">/</span> <span class="role-job-item" data-job="권성"><img class="job-icon" src="assets/jobs/brawler.webp" alt="" aria-hidden="true">권성</span> <span class="role-job-sep">/</span> <span class="role-job-item" data-job="살성"><img class="job-icon" src="assets/jobs/assassin.webp" alt="" aria-hidden="true">살성</span></span>
           <span class="role-chip healer">힐러 · <span class="role-job-item" data-job="치유성"><img class="job-icon" src="assets/jobs/cleric.webp" alt="" aria-hidden="true">치유성</span> <span class="role-job-sep">/</span> <span class="role-job-item" data-job="호법성"><img class="job-icon" src="assets/jobs/chanter.webp" alt="" aria-hidden="true">호법성</span></span>
@@ -2806,12 +2816,19 @@
         }
       }
 
+      // 데스크톱에선 좌우 패널이 각자 스크롤되므로, 포인터 아래 패널을 스크롤(없으면 창)
+      function dragScroller() {
+        const el = activeDrag && document.elementFromPoint(activeDrag.lastX, activeDrag.lastY);
+        const pane = el && el.closest(".left-column, .planner");
+        return pane && pane.scrollHeight > pane.clientHeight ? pane : window;
+      }
+
       function stepDragAutoScroll() {
         if (!activeDrag || !activeDrag.started || !dragScrollVelocity) {
           dragScrollRaf = 0;
           return;
         }
-        window.scrollBy(0, dragScrollVelocity);
+        dragScroller().scrollBy(0, dragScrollVelocity);
         updateDropTargetAt(activeDrag.lastX, activeDrag.lastY);
         dragScrollRaf = window.requestAnimationFrame(stepDragAutoScroll);
       }
@@ -2901,7 +2918,7 @@
         const deltaY = event.deltaMode === 1 ? event.deltaY * 32 : (event.deltaMode === 2 ? event.deltaY * window.innerHeight : event.deltaY);
         if (!deltaY) return;
         event.preventDefault();
-        window.scrollBy(0, deltaY);
+        dragScroller().scrollBy(0, deltaY);
         updateDropTargetAt(activeDrag.lastX, activeDrag.lastY);
       }, { passive: false });
 
