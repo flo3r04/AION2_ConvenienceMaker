@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" id="meta-theme-color" content="#f5f4f0">
+  <meta name="theme-color" id="meta-theme-color" content="#f3f4f5">
   <title>아이온2 편의 메이커</title>
   <meta name="description" content="아이온2 무스펠·비탄 파티를 본캐·부캐 명단으로 자동 편성하고, 편성표를 PNG로 공유하는 무료 편의 도구.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23222933'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' transform='translate(4 4)'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M22 21v-2a4 4 0 0 0-3-3.87'/%3E%3Cpath d='M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/g%3E%3C/svg%3E">
@@ -22,66 +22,66 @@
         if (saved === "dark") {
           document.documentElement.dataset.theme = "dark";
           var meta = document.getElementById("meta-theme-color");
-          if (meta) meta.setAttribute("content", "#141413");
+          if (meta) meta.setAttribute("content", "#111214");
         }
       } catch (e) {}
     })();
   </script>
   <style>
-    /* 디자인 방향: 종이 위 편성표. 그림자·둥근 카드·색 배지를 걷어내고 얇은 선과 글자 위계로 정리 */
+    /* 디자인 방향: 깨끗한 무채색 편성표. 그림자·둥근 카드·색 배지 대신 얇은 선과 글자 위계, 역할은 선명한 3색 */
     :root {
       color-scheme: light;
-      --ink: #1d1c1a;
-      --ink-soft: #3b3936;
-      --muted: #6e6a64;
-      --subtle: #96928a;
-      --placeholder: #a8a49c;
-      --canvas: #f5f4f0;
+      --ink: #17181a;
+      --ink-soft: #34363a;
+      --muted: #585b62;
+      --subtle: #6d7179;
+      --placeholder: #a1a4ab;
+      --canvas: #f3f4f5;
       --paper: #ffffff;
-      --surface: #faf9f6;
-      --surface-2: #f0eee9;
-      --surface-hover: #e8e5de;
-      --topbar-bg: rgba(245, 244, 240, .9);
-      --line: #e4e1da;
-      --line-soft: #eeece7;
-      --line-strong: #d3cfc6;
-      --cta: #1d1c1a;
+      --surface: #f8f9fa;
+      --surface-2: #eef0f2;
+      --surface-hover: #e4e7ea;
+      --topbar-bg: rgba(243, 244, 245, .9);
+      --line: #e1e4e8;
+      --line-soft: #eceef1;
+      --line-strong: #cdd1d8;
+      --cta: #17181a;
       --cta-hover: #000000;
       --cta-fg: #ffffff;
-      --blue: #2f5d8a;
-      --blue-hover: #244a6f;
-      --blue-soft: #edf2f7;
-      --blue-soft-hover: #e1e9f2;
-      --blue-text: #254a6e;
-      --blue-border: #bfcfe0;
-      --blue-ring: rgba(47, 93, 138, .18);
-      --main-bg: #f6eee0;
-      --main-fg: #8a5a1c;
-      --tank-bg: #eef1f7;
-      --tank-fg: #3f5b92;
-      --dps-bg: #f8eee8;
-      --dps-fg: #a4522b;
-      --healer-bg: #ebf4ee;
-      --healer-fg: #2c714d;
-      --status-open-bg: #f0eee9;
-      --status-open-fg: #55524c;
-      --status-review-bg: #f7f0e2;
-      --status-review-fg: #8f5d16;
-      --status-progress-bg: #edf2f7;
-      --status-progress-fg: #254a6e;
-      --status-done-bg: #ebf4ee;
-      --status-done-fg: #2c714d;
+      --blue: #3b4a64;
+      --blue-hover: #2c3a52;
+      --blue-soft: #eef1f6;
+      --blue-soft-hover: #e2e7f0;
+      --blue-text: #2c3a52;
+      --blue-border: #c3cbd9;
+      --blue-ring: rgba(59, 74, 100, .22);
+      --main-bg: #fcf1d8;
+      --main-fg: #8f6200;
+      --tank-bg: #e9f0fd;
+      --tank-fg: #2b63c8;
+      --dps-bg: #fdede7;
+      --dps-fg: #c94b25;
+      --healer-bg: #e4f4eb;
+      --healer-fg: #17804f;
+      --status-open-bg: #eef0f2;
+      --status-open-fg: #4a4d54;
+      --status-review-bg: #fcf1d8;
+      --status-review-fg: #8f6200;
+      --status-progress-bg: #e9f0fd;
+      --status-progress-fg: #2b63c8;
+      --status-done-bg: #e4f4eb;
+      --status-done-fg: #17804f;
       --status-hold-bg: #f2eff7;
       --status-hold-fg: #5f4a8c;
-      --red: #c0403a;
-      --red-soft: #fbefee;
-      --red-fg: #a5312c;
+      --red: #c93a34;
+      --red-soft: #fdeeed;
+      --red-fg: #a82d28;
       --tab-pill-bg: var(--ink);
       --tab-pill-shadow: none;
       --shadow: none;
-      --shadow-pop: 0 14px 36px rgba(29, 28, 26, .14), 0 0 0 1px rgba(29, 28, 26, .06);
-      --backdrop-bg: rgba(29, 28, 26, .36);
-      --toast-bg: #1d1c1a;
+      --shadow-pop: 0 14px 36px rgba(23, 24, 26, .14), 0 0 0 1px rgba(23, 24, 26, .06);
+      --backdrop-bg: rgba(23, 24, 26, .38);
+      --toast-bg: #17181a;
       --toast-fg: #ffffff;
       --radius: 8px;
       --radius-sm: 6px;
@@ -91,55 +91,55 @@
     }
     html[data-theme="dark"] {
       color-scheme: dark;
-      --ink: #ecebe7;
-      --ink-soft: #cdcac3;
-      --muted: #9a968e;
-      --subtle: #75716a;
-      --placeholder: #615e58;
-      --canvas: #141413;
-      --paper: #1b1b19;
-      --surface: #201f1d;
-      --surface-2: #272624;
-      --surface-hover: #302f2c;
-      --topbar-bg: rgba(20, 20, 19, .9);
-      --line: #2d2c29;
-      --line-soft: #252422;
-      --line-strong: #3c3b37;
-      --cta: #ecebe7;
+      --ink: #eceef1;
+      --ink-soft: #cbced4;
+      --muted: #a2a6ad;
+      --subtle: #80848b;
+      --placeholder: #5f636a;
+      --canvas: #111214;
+      --paper: #18191c;
+      --surface: #1e2023;
+      --surface-2: #25272b;
+      --surface-hover: #2e3135;
+      --topbar-bg: rgba(17, 18, 20, .9);
+      --line: #2a2d31;
+      --line-soft: #222428;
+      --line-strong: #3a3e45;
+      --cta: #eceef1;
       --cta-hover: #ffffff;
       --cta-fg: #141413;
-      --blue: #7fa6cc;
-      --blue-hover: #96b8da;
-      --blue-soft: rgba(127, 166, 204, .14);
-      --blue-soft-hover: rgba(127, 166, 204, .22);
-      --blue-text: #a9c6e3;
-      --blue-border: rgba(127, 166, 204, .36);
-      --blue-ring: rgba(127, 166, 204, .26);
-      --main-bg: rgba(214, 170, 96, .14);
-      --main-fg: #dcb877;
-      --tank-bg: rgba(130, 152, 204, .14);
-      --tank-fg: #a9bbe4;
-      --dps-bg: rgba(214, 142, 98, .14);
-      --dps-fg: #e2ae8a;
-      --healer-bg: rgba(92, 176, 128, .14);
-      --healer-fg: #8ccfa9;
-      --status-open-bg: #2a2927;
-      --status-open-fg: #bdb9b1;
-      --status-review-bg: rgba(214, 170, 96, .14);
-      --status-review-fg: #dcb877;
-      --status-progress-bg: rgba(127, 166, 204, .16);
-      --status-progress-fg: #a9c6e3;
-      --status-done-bg: rgba(92, 176, 128, .16);
-      --status-done-fg: #8ccfa9;
+      --blue: #aab6cb;
+      --blue-hover: #c2cddf;
+      --blue-soft: rgba(170, 182, 203, .14);
+      --blue-soft-hover: rgba(170, 182, 203, .22);
+      --blue-text: #c6d0e1;
+      --blue-border: rgba(170, 182, 203, .36);
+      --blue-ring: rgba(170, 182, 203, .28);
+      --main-bg: rgba(240, 192, 96, .15);
+      --main-fg: #f0c46a;
+      --tank-bg: rgba(122, 167, 255, .15);
+      --tank-fg: #86afff;
+      --dps-bg: rgba(255, 140, 100, .15);
+      --dps-fg: #ff9b76;
+      --healer-bg: rgba(90, 210, 150, .15);
+      --healer-fg: #63d69e;
+      --status-open-bg: #25272b;
+      --status-open-fg: #bfc2c8;
+      --status-review-bg: rgba(240, 192, 96, .15);
+      --status-review-fg: #f0c46a;
+      --status-progress-bg: rgba(122, 167, 255, .15);
+      --status-progress-fg: #86afff;
+      --status-done-bg: rgba(90, 210, 150, .15);
+      --status-done-fg: #63d69e;
       --status-hold-bg: rgba(154, 130, 204, .16);
       --status-hold-fg: #bfaee6;
-      --red: #e8807a;
-      --red-soft: rgba(192, 64, 58, .16);
-      --red-fg: #f0a19c;
+      --red: #f08a84;
+      --red-soft: rgba(201, 58, 52, .18);
+      --red-fg: #f5a6a1;
       --shadow-pop: 0 18px 44px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .06);
       --backdrop-bg: rgba(0, 0, 0, .6);
-      --toast-bg: #ecebe7;
-      --toast-fg: #141413;
+      --toast-bg: #eceef1;
+      --toast-fg: #111214;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -270,7 +270,7 @@
     .roster-filter { flex: 0 0 auto; margin: 0 20px 12px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
     #roster-group-banner-slot { flex: 0 0 auto; }
     .roster-filter-groups, .roster-filter-roles, .roster-filter-mains { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-    .filter-group-label { min-width: 48px; color: var(--subtle); font-size: 11.5px; font-weight: 600; margin-right: 2px; }
+    .filter-group-label { min-width: 48px; color: var(--muted); font-size: 11.5px; font-weight: 600; margin-right: 2px; }
     .filter-group-btn, .filter-role-btn, .filter-main-btn, .filter-job-btn { display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 9px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); color: var(--ink-soft); font-size: 12px; font-weight: 500; transition: background .14s var(--ease), border-color .14s var(--ease), color .14s var(--ease); }
     .filter-group-btn:hover, .filter-role-btn:hover, .filter-main-btn:hover, .filter-job-btn:hover { background: var(--surface-2); border-color: var(--line-strong); color: var(--ink); }
     .filter-group-btn.active, .filter-role-btn.active, .filter-main-btn.active, .filter-job-btn.active { border-color: var(--cta); background: var(--cta); color: var(--cta-fg); font-weight: 600; }
@@ -307,7 +307,7 @@
     .character-row:last-child { border-bottom: 0; }
     .character-row:hover { background: var(--surface); }
     .character-row.participating { background: var(--surface); }
-    .character-row.participating .character-name { color: var(--muted); }
+    .character-row.participating .character-name { color: var(--ink-soft); }
     .character-row.eligible-for-group { background: var(--paper); }
     .eligible-tag, .assignment-tag { display: inline-flex; align-items: center; min-height: 20px; padding: 0 6px; border-radius: 4px; font-size: 11px; font-weight: 600; white-space: nowrap; }
     .eligible-tag { background: var(--healer-bg); color: var(--healer-fg); }
@@ -321,13 +321,13 @@
     .character-main { display: flex; align-items: center; gap: 4px 7px; min-width: 0; flex-wrap: wrap; }
     .character-name { max-width: 136px; overflow: hidden; font-size: 13.5px; font-weight: 600; color: var(--ink); text-overflow: ellipsis; white-space: nowrap; }
     /* 직업·본캐 표시: 배경 배지 대신 아이콘과 글자만 */
-    .job-tag, .type-tag { display: inline-flex; align-items: center; gap: 4px; min-height: 20px; padding: 0; border-radius: 0; background: transparent; color: var(--ink-soft); font-size: 12px; font-weight: 500; white-space: nowrap; }
+    .job-tag, .type-tag { display: inline-flex; align-items: center; gap: 4px; min-height: 20px; padding: 0; border-radius: 0; background: transparent; color: var(--ink-soft); font-size: 12.5px; font-weight: 500; white-space: nowrap; }
     .job-tag.has-icon { padding: 0; }
-    .type-tag { color: var(--subtle); font-size: 11.5px; }
+    .type-tag { color: var(--muted); font-size: 12px; }
     .type-tag.main { padding: 0 5px; border-radius: 4px; background: var(--main-bg); color: var(--main-fg); font-weight: 600; }
     .job-icon { width: 16px; height: 16px; object-fit: contain; flex: 0 0 auto; display: inline-block; vertical-align: middle; pointer-events: none; -webkit-user-drag: none; user-select: none; }
     .group-index { display: inline-flex; align-items: center; min-height: 20px; padding: 0 6px; border-radius: 4px; background: var(--surface-2); color: var(--muted); font-size: 10.5px; font-weight: 600; white-space: nowrap; }
-    .power { flex: 0 0 auto; color: var(--muted); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .power { flex: 0 0 auto; color: var(--ink-soft); font-size: 12.5px; font-weight: 500; font-variant-numeric: tabular-nums; }
     .roster-row-actions { display: inline-flex; align-items: center; gap: 2px; flex: 0 0 auto; }
     .roster-edit, .roster-place { width: 28px; height: 28px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--subtle); font-size: 13px; line-height: 1; transition: background .14s, color .14s; }
     .roster-place { font-size: 16px; color: var(--ink-soft); }
@@ -355,7 +355,7 @@
     /* JS가 활성 탭 위치로 옮겨 주는 요소: 탭 아래 밑줄로 사용 */
     .dungeon-tab-pill { position: absolute; z-index: 0; bottom: -1px; left: 0; height: 2px; background: var(--tab-pill-bg); pointer-events: none; transition: transform .26s var(--ease), width .26s var(--ease); opacity: 0; }
     .dungeon-tab-pill.ready { opacity: 1; }
-    .dungeon-tab { position: relative; z-index: 1; padding: 16px 0 13px; border: 0; background: transparent; color: var(--subtle); font-size: 15px; font-weight: 600; transition: color .18s var(--ease); }
+    .dungeon-tab { position: relative; z-index: 1; padding: 16px 0 13px; border: 0; background: transparent; color: var(--muted); font-size: 15px; font-weight: 600; transition: color .18s var(--ease); }
     .dungeon-tab:hover { color: var(--ink-soft); }
     .dungeon-tab.active { color: var(--ink); font-weight: 700; }
     .dungeon-tabs:not(.has-pill) .dungeon-tab.active { box-shadow: inset 0 -2px 0 var(--ink); }
@@ -377,10 +377,10 @@
     .planner-subtitle { max-width: 640px; margin: 5px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
     .planner-actions { display: flex; flex: 0 0 auto; gap: 6px; flex-wrap: wrap; }
     .role-guide { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 0 0 4px; padding: 0 0 20px; }
-    .guide-label { color: var(--subtle); font-size: 12px; font-weight: 600; }
+    .guide-label { color: var(--muted); font-size: 12px; font-weight: 600; }
     /* 역할 표시: 색 점 + 글자 */
     .role-chip { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 5px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--ink-soft); font-size: 12px; font-weight: 600; }
-    .role-chip::before { content: ""; width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%; background: currentColor; }
+    .role-chip::before { content: ""; width: 8px; height: 8px; flex: 0 0 auto; border-radius: 50%; background: currentColor; }
     .role-chip.tank { color: var(--tank-fg); }
     .role-chip.dps { color: var(--dps-fg); }
     .role-chip.healer { color: var(--healer-fg); }
@@ -412,8 +412,8 @@
     .party-number { display: none; }
     .party-status { color: var(--muted); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
     .party-composition { display: flex; gap: 14px; margin: 8px 0 4px; flex-wrap: wrap; }
-    .composition-part { display: inline-flex; align-items: center; gap: 5px; padding: 0; border-radius: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 500; }
-    .composition-part::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); }
+    .composition-part { display: inline-flex; align-items: center; gap: 5px; padding: 0; border-radius: 0; background: transparent; color: var(--ink-soft); font-size: 12.5px; font-weight: 500; }
+    .composition-part::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--line-strong); }
     .composition-part b { color: var(--ink); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
     .party-composition .composition-part:nth-child(1)::before { background: var(--tank-fg); }
     .party-composition .composition-part:nth-child(2)::before { background: var(--dps-fg); }
@@ -424,16 +424,16 @@
     .party-slot:hover:not(.empty) { background: var(--surface); }
     .party-slot.locked .slot-num { color: var(--blue-text); }
     .party-slot.drop-target { border-radius: var(--radius-sm); background: var(--blue-soft); box-shadow: inset 0 0 0 1px var(--blue); }
-    .slot-num { display: block; width: 20px; color: var(--subtle); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: center; }
+    .slot-num { display: block; width: 20px; color: var(--muted); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: center; }
     .slot-copy { min-width: 0; }
     .slot-empty-copy { color: var(--placeholder); font-size: 12.5px; }
     .slot-filled { display: flex; align-items: center; gap: 4px 8px; min-width: 0; flex-wrap: wrap; }
     .slot-filled .character-name { max-width: 150px; font-size: 14px; font-weight: 600; }
     .party-slot .job-icon { width: 16px; height: 16px; }
     .slot-details { display: flex; align-items: center; gap: 10px; min-width: 0; flex-wrap: wrap; margin-top: 2px; }
-    .slot-details .role-chip { font-size: 11.5px; }
-    .slot-details .role-chip::before { width: 6px; height: 6px; }
-    .slot-details .power { font-size: 12px; color: var(--muted); }
+    .slot-details .role-chip { font-size: 12px; }
+    .slot-details .role-chip::before { width: 7px; height: 7px; }
+    .slot-details .power { font-size: 12.5px; color: var(--ink-soft); }
     .slot-actions { display: inline-flex; align-items: center; gap: 2px; flex: 0 0 auto; }
     .slot-lock { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 28px; height: 28px; padding: 0 7px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--subtle); font-size: 11.5px; font-weight: 600; transition: background .14s, color .14s; }
     .slot-lock:hover { background: var(--surface-2); color: var(--ink); }
@@ -1766,7 +1766,7 @@
         }
         root.dataset.theme = next;
         const meta = document.getElementById("meta-theme-color");
-        if (meta) meta.setAttribute("content", next === "dark" ? "#141413" : "#f5f4f0");
+        if (meta) meta.setAttribute("content", next === "dark" ? "#111214" : "#f3f4f5");
         const toggleBtn = document.getElementById("theme-toggle");
         const toggleLabel = document.getElementById("theme-toggle-label");
         if (toggleBtn) toggleBtn.setAttribute("aria-pressed", String(next === "dark"));
@@ -3432,23 +3432,27 @@
         const selectedIndices = scopeValue === "all"
           ? groups.map(function (_g, idx) { return idx; })
           : [Math.max(0, Math.min(groups.length - 1, Number(scopeValue) || 0))];
-        const fontFamily = 'Inter, "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif';
-        const rolePalette = {
-          tank: { bg: "#f6f0ed", fg: "#a85d41", short: "탱" },
-          dps: { bg: "#f7f3e6", fg: "#8f6d24", short: "딜" },
-          healer: { bg: "#edf5f0", fg: "#2e7552", short: "힐" }
+        const fontFamily = '"Pretendard Variable", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif';
+        // 사이트 라이트 테마와 같은 색: 흰 바탕 + 얇은 선 + 역할 색 점
+        const C = {
+          paper: "#ffffff", ink: "#17181a", inkSoft: "#34363a", muted: "#585b62", subtle: "#6d7179",
+          placeholder: "#a1a4ab", line: "#e1e4e8", lineSoft: "#eceef1", lineStrong: "#cdd1d8",
+          blueText: "#2c3a52", mainBg: "#fcf1d8", mainFg: "#8f6200"
         };
+        const roleColor = { tank: "#2b63c8", dps: "#c94b25", healer: "#17804f" };
+        const roleShort = { tank: "탱", dps: "딜", healer: "힐" };
 
         const W = 1080;
-        const PAD = 36;
+        const PAD = 48;
         const CW = W - PAD * 2;
-        const HEADER_H = 98;
-        const SCHEDULE_H = hasSchedule ? 54 : 0;
-        const SCHEDULE_GAP = hasSchedule ? 14 : 0;
-        const GROUP_H = 446;
-        const GROUP_GAP = 20;
-        const FOOTER_H = 34;
-        const totalH = PAD + HEADER_H + SCHEDULE_GAP + SCHEDULE_H + 18 + selectedIndices.length * GROUP_H + Math.max(0, selectedIndices.length - 1) * GROUP_GAP + 18 + FOOTER_H + 24;
+        const HEADER_H = 96;
+        const SCHEDULE_H = hasSchedule ? 50 : 0;
+        const GROUP_TOP_GAP = 30;
+        const GROUP_H = 362;
+        const GROUP_GAP = 40;
+        const FOOTER_H = 40;
+        const BOTTOM_PAD = 20;
+        const totalH = PAD + HEADER_H + SCHEDULE_H + GROUP_TOP_GAP + selectedIndices.length * GROUP_H + Math.max(0, selectedIndices.length - 1) * GROUP_GAP + 24 + FOOTER_H + BOTTOM_PAD;
 
         const scale = 2;
         const canvas = document.createElement("canvas");
@@ -3457,8 +3461,34 @@
         const ctx = canvas.getContext("2d");
         ctx.scale(scale, scale);
 
-        // Background
-        ctx.fillStyle = "#f2f4f6";
+        function hLine(x1, x2, y, color, width) {
+          ctx.beginPath();
+          ctx.moveTo(x1, y);
+          ctx.lineTo(x2, y);
+          ctx.strokeStyle = color;
+          ctx.lineWidth = width || 1;
+          ctx.stroke();
+        }
+        function dot(cx, cy, r, color) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.fillStyle = color;
+          ctx.fill();
+        }
+        function text(str, x, y, font, color, align, baseline) {
+          ctx.font = font;
+          ctx.fillStyle = color;
+          ctx.textAlign = align || "left";
+          ctx.textBaseline = baseline || "alphabetic";
+          ctx.fillText(str, x, y);
+          return ctx.measureText(str).width;
+        }
+        function measure(str, font) {
+          ctx.font = font;
+          return ctx.measureText(str).width;
+        }
+
+        ctx.fillStyle = C.paper;
         ctx.fillRect(0, 0, W, totalH);
 
         // Gather summary stats across selected groups
@@ -3486,95 +3516,63 @@
         const floorVal = currentSection().powerFloorK;
         const floorText = floorVal ? "전투력 기준 " + floorVal + "K 이상" : "전투력 기준 제한 없음";
 
-        // Brand mark
-        fillStrokeRoundedRect(ctx, PAD, PAD + 6, 44, 44, 13, "#222933", null);
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "800 18px " + fontFamily;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText("A2", PAD + 22, PAD + 29);
+        // 머리글: 로고 막대(탱1·딜2·힐2) + 사이트명, 제목, 날짜·기준
+        const markBase = PAD + 16;
+        [[18, roleColor.tank], [13, roleColor.dps], [13, roleColor.dps], [9, roleColor.healer], [9, roleColor.healer]].forEach(function (bar, idx) {
+          ctx.fillStyle = bar[1];
+          ctx.fillRect(PAD + idx * 6, markBase - bar[0], 4, bar[0]);
+        });
+        text("아이온2 편의 메이커", PAD + 38, PAD + 15, "600 12px " + fontFamily, C.muted);
+        ctx.font = "700 28px " + fontFamily;
+        text(truncateCanvasText(ctx, titleText, 560), PAD, PAD + 56, "700 28px " + fontFamily, C.ink);
+        text(dateInfo.display + "  ·  " + floorText + "  ·  한 그룹당 계정 1캐릭터", PAD, PAD + 80, "500 12.5px " + fontFamily, C.muted);
 
-        // Title block
-        ctx.textAlign = "left";
-        ctx.textBaseline = "alphabetic";
-        ctx.fillStyle = "#6b7684";
-        ctx.font = "700 11.5px " + fontFamily;
-        ctx.fillText("아이온2 편의 메이커", PAD + 58, PAD + 19);
-
-        ctx.fillStyle = "#191f28";
-        ctx.font = "800 26px " + fontFamily;
-        ctx.fillText(truncateCanvasText(ctx, titleText, 530), PAD + 58, PAD + 52);
-
-        ctx.fillStyle = "#6b7684";
-        ctx.font = "600 12px " + fontFamily;
-        ctx.fillText(dateInfo.display + "  ·  " + floorText + "  ·  한 그룹당 계정 1캐릭터", PAD + 58, PAD + 78);
-
-        // Header summary cards (right aligned)
-        const summaryCards = [
+        // 오른쪽 요약: 카드 대신 세로선으로 나눈 숫자 3개
+        const stats = [
           { label: "대상 그룹", value: scopeValue === "all" ? selectedIndices.length + "개" : (selectedIndices[0] + 1) + "그룹" },
           { label: "편성 인원", value: allSelectedMembers.length + " / " + totalCapacity + "명" },
           { label: "평균 전투력", value: avgPowerAll ? formatPower(avgPowerAll) : "-" }
         ];
-        const cardW = 114;
-        const cardH = 66;
-        const cardGap = 10;
-        const cardsStartX = W - PAD - (cardW * summaryCards.length + cardGap * (summaryCards.length - 1));
-        summaryCards.forEach(function (card, idx) {
-          const cx = cardsStartX + idx * (cardW + cardGap);
-          const cy = PAD + 12;
-          fillStrokeRoundedRect(ctx, cx, cy, cardW, cardH, 16, "#ffffff", "#eaecef", 1);
-          ctx.fillStyle = "#6b7684";
-          ctx.font = "600 11px " + fontFamily;
-          ctx.textAlign = "left";
-          ctx.textBaseline = "alphabetic";
-          ctx.fillText(card.label, cx + 13, cy + 25);
-          ctx.fillStyle = "#191f28";
-          ctx.font = "800 17px " + fontFamily;
-          ctx.fillText(truncateCanvasText(ctx, card.value, cardW - 24), cx + 13, cy + 50);
+        const statW = 124;
+        const statsX = W - PAD - statW * stats.length;
+        stats.forEach(function (stat, idx) {
+          const sx = statsX + idx * statW;
+          ctx.beginPath();
+          ctx.moveTo(sx, PAD + 14);
+          ctx.lineTo(sx, PAD + 72);
+          ctx.strokeStyle = C.line;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          text(stat.label, sx + 16, PAD + 32, "500 11.5px " + fontFamily, C.muted);
+          ctx.font = "700 20px " + fontFamily;
+          text(truncateCanvasText(ctx, stat.value, statW - 24), sx + 16, PAD + 62, "700 20px " + fontFamily, C.ink);
         });
 
-        // Optional departure time & note banner
-        let cursorY = PAD + HEADER_H + 18;
+        let cursorY = PAD + HEADER_H;
+        hLine(PAD, W - PAD, cursorY, C.ink, 1.5);
+
+        // 출발 시간 · 비고: 머리글 아래 한 줄
         if (hasSchedule) {
-          const sy = PAD + HEADER_H + SCHEDULE_GAP;
-          fillStrokeRoundedRect(ctx, PAD, sy, CW, SCHEDULE_H, 16, "#ffffff", "#d8dde3", 1);
-
-          const badgeLabel = departureTime ? departureTime + " 출발" : "출발 안내";
-          ctx.font = "800 13px " + fontFamily;
-          const badgeTextW = ctx.measureText(badgeLabel).width;
-          const badgeH = 30;
-          const badgeW = Math.ceil(badgeTextW + 38);
-          const badgeX = PAD + 14;
-          const badgeY = sy + (SCHEDULE_H - badgeH) / 2;
-          fillStrokeRoundedRect(ctx, badgeX, badgeY, badgeW, badgeH, 10, "#222933", null);
-          drawClockIcon(ctx, badgeX + 16, badgeY + badgeH / 2, 6.5, "#ffffff");
-          ctx.fillStyle = "#ffffff";
-          ctx.textAlign = "left";
-          ctx.textBaseline = "middle";
-          ctx.fillText(badgeLabel, badgeX + 28, badgeY + badgeH / 2 + 0.5);
-
-          const noteX = badgeX + badgeW + 14;
-          const noteMaxW = PAD + CW - 18 - noteX;
+          const cy = cursorY + SCHEDULE_H / 2;
+          drawClockIcon(ctx, PAD + 7, cy, 7, C.ink);
+          const timeLabel = departureTime ? departureTime + " 출발" : "출발 안내";
+          const timeW = text(timeLabel, PAD + 22, cy + 0.5, "700 15px " + fontFamily, C.ink, "left", "middle");
+          const noteX = PAD + 22 + timeW + 18;
           if (departureNote) {
-            ctx.fillStyle = "#191f28";
-            ctx.font = "700 14px " + fontFamily;
-            ctx.fillText(truncateCanvasText(ctx, departureNote, noteMaxW), noteX, sy + SCHEDULE_H / 2 + 0.5);
+            ctx.font = "500 14px " + fontFamily;
+            text(truncateCanvasText(ctx, departureNote, W - PAD - noteX), noteX, cy + 0.5, "500 14px " + fontFamily, C.inkSoft, "left", "middle");
           } else {
-            ctx.fillStyle = "#4e5968";
-            ctx.font = "600 13px " + fontFamily;
-            ctx.fillText("집합 및 출발 예정 시각", noteX, sy + SCHEDULE_H / 2 + 0.5);
+            text("집합 및 출발 예정 시각", noteX, cy + 0.5, "500 13px " + fontFamily, C.muted, "left", "middle");
           }
-          cursorY = sy + SCHEDULE_H + 18;
+          cursorY += SCHEDULE_H;
+          hLine(PAD, W - PAD, cursorY, C.line, 1);
         }
+        cursorY += GROUP_TOP_GAP;
 
-        // Draw each group card
-        selectedIndices.forEach(function (groupIndex) {
+        selectedIndices.forEach(function (groupIndex, order) {
           const group = groups[groupIndex];
-          const gx = PAD;
           const gy = cursorY;
-
-          // Group container card
-          fillStrokeRoundedRect(ctx, gx, gy, CW, GROUP_H, 20, "#ffffff", "#eaecef", 1);
+          if (order > 0) hLine(PAD, W - PAD, gy - GROUP_GAP / 2, C.lineStrong, 1);
 
           const groupMembers = group.parties.reduce(function (all, party) { return all.concat(party.filter(Boolean)); }, []).map(getCharacter).filter(Boolean);
           const groupMains = groupMembers.filter(function (ch) { return ch.isMain; }).length;
@@ -3583,103 +3581,50 @@
             ? Math.round(groupMembers.reduce(function (sum, ch) { return sum + (Number(ch.power) || 0); }, 0) / groupMembers.length)
             : 0;
 
-          // Group header
-          fillStrokeRoundedRect(ctx, gx + 20, gy + 18, 32, 32, 10, "#eff1f4", "#d8dde3", 1);
-          ctx.fillStyle = "#222933";
-          ctx.font = "800 12px " + fontFamily;
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText("G" + (groupIndex + 1), gx + 36, gy + 34.5);
-
-          ctx.textAlign = "left";
-          ctx.textBaseline = "alphabetic";
-          ctx.fillStyle = "#191f28";
-          ctx.font = "800 17px " + fontFamily;
-          ctx.fillText((groupIndex + 1) + "그룹", gx + 64, gy + 34);
-
-          ctx.fillStyle = "#6b7684";
-          ctx.font = "600 11.5px " + fontFamily;
+          const titleW = text((groupIndex + 1) + "그룹", PAD, gy + 18, "700 19px " + fontFamily, C.ink);
           const groupMeta = "본캐 " + groupMains + "명 · 부캐 " + groupAlts + "명 · 총 " + groupMembers.length + "/10명" + (groupAvgPower ? " · 평균 전투력 " + formatPower(groupAvgPower) : "");
-          ctx.fillText(groupMeta, gx + 64, gy + 53);
+          text(groupMeta, PAD + titleW + 14, gy + 17, "500 12px " + fontFamily, C.muted);
 
-          // Two party cards side by side
-          const partyGap = 16;
-          const partyW = (CW - 40 - partyGap) / 2;
-          const partyY = gy + 68;
-          const partyH = 358;
+          const partyGap = 36;
+          const partyW = (CW - partyGap) / 2;
+          const partyY = gy + 44;
+          const slotH = 50;
+          const slotsStartY = partyY + 30;
 
           [0, 1].forEach(function (partyIndex) {
             const party = group.parties[partyIndex];
-            const px = gx + 20 + partyIndex * (partyW + partyGap);
-            fillStrokeRoundedRect(ctx, px, partyY, partyW, partyH, 16, "#f9fafb", "#eaecef", 1);
-
+            const px = PAD + partyIndex * (partyW + partyGap);
             const partyMembers = party.map(function (id) { return id && getCharacter(id); }).filter(Boolean);
             const counts = roleCounts(party);
             const partyAvgPower = partyMembers.length
               ? Math.round(partyMembers.reduce(function (sum, ch) { return sum + (Number(ch.power) || 0); }, 0) / partyMembers.length)
               : 0;
 
-            // Party header
-            fillStrokeRoundedRect(ctx, px + 16, partyY + 14, 26, 26, 8, "#f2f4f6", null);
-            ctx.fillStyle = "#4e5968";
-            ctx.font = "800 11px " + fontFamily;
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.fillText("0" + (partyIndex + 1), px + 29, partyY + 27.5);
-
-            ctx.textAlign = "left";
-            ctx.textBaseline = "middle";
-            ctx.fillStyle = "#191f28";
-            ctx.font = "800 15px " + fontFamily;
-            ctx.fillText((partyIndex + 1) + "파티", px + 50, partyY + 27.5);
-
-            // Right-aligned member count & role pills
-            let rightX = px + partyW - 16;
-            ctx.font = "700 11px " + fontFamily;
-            const statusText = partyMembers.length + " / 5";
-            const statusW = ctx.measureText(statusText).width;
-            ctx.fillStyle = "#6b7684";
-            ctx.textAlign = "right";
-            ctx.textBaseline = "middle";
-            ctx.fillText(statusText, rightX, partyY + 27.5);
-            rightX -= statusW + 10;
-
+            // 파티 머리: 이름 / 역할 수(색 점) · 인원
+            text((partyIndex + 1) + "파티", px, partyY + 16, "700 15px " + fontFamily, C.ink);
+            let rightX = px + partyW;
+            const statusText = partyMembers.length + " / 5명";
+            rightX -= text(statusText, rightX, partyY + 16, "600 12px " + fontFamily, C.muted, "right") + 16;
             ["healer", "dps", "tank"].forEach(function (roleKey) {
-              const pal = rolePalette[roleKey];
-              const label = pal.short + " " + counts[roleKey];
-              ctx.font = "700 10.5px " + fontFamily;
-              const pillW = Math.ceil(ctx.measureText(label).width + 14);
-              rightX -= pillW;
-              drawCanvasPill(ctx, rightX, partyY + 17, label, "700 10.5px " + fontFamily, "#f2f4f6", "#4e5968", 7, 21, 7);
-              rightX -= 5;
+              const label = roleShort[roleKey] + " " + counts[roleKey];
+              const labelW = text(label, rightX, partyY + 16, "500 12px " + fontFamily, C.inkSoft, "right");
+              dot(rightX - labelW - 7, partyY + 12, 3, roleColor[roleKey]);
+              rightX -= labelW + 22;
             });
-
-            // 5 Slots
-            const slotX = px + 16;
-            const slotW = partyW - 32;
-            const slotH = 46;
-            const slotGap = 7;
-            const slotsStartY = partyY + 52;
+            hLine(px, px + partyW, partyY + 28, C.ink, 1);
 
             for (let slotIndex = 0; slotIndex < 5; slotIndex += 1) {
-              const sy = slotsStartY + slotIndex * (slotH + slotGap);
+              const sy = slotsStartY + slotIndex * slotH;
+              const cy = sy + slotH / 2;
               const id = party[slotIndex];
               const character = id && getCharacter(id);
               const locked = Boolean(character && group.lockedSlots[partyIndex][slotIndex]);
+              if (slotIndex < 4) hLine(px, px + partyW, sy + slotH, C.lineSoft, 1);
+
+              text(String(slotIndex + 1), px + 10, cy + 0.5, (locked ? "700" : "600") + " 12px " + fontFamily, locked ? C.blueText : C.muted, "center", "middle");
 
               if (!character) {
-                fillStrokeRoundedRect(ctx, slotX, sy, slotW, slotH, 12, "#f9fafb", "#d1d6db", 1, true);
-                fillStrokeRoundedRect(ctx, slotX + 10, sy + 11, 24, 24, 8, "#f2f4f6", null);
-                ctx.fillStyle = "#8b95a1";
-                ctx.font = "800 10.5px " + fontFamily;
-                ctx.textAlign = "center";
-                ctx.textBaseline = "middle";
-                ctx.fillText(String(slotIndex + 1), slotX + 22, sy + 23.5);
-
-                ctx.fillStyle = "#adb5bd";
-                ctx.font = "600 11.5px " + fontFamily;
-                ctx.textAlign = "left";
-                ctx.fillText("빈 자리", slotX + 44, sy + 23.5);
+                text("빈 자리", px + 30, cy + 0.5, "500 13px " + fontFamily, C.placeholder, "left", "middle");
                 continue;
               }
 
@@ -3688,117 +3633,55 @@
               const layerIndex = owner ? owner.characters.findIndex(function (item) { return item.id === character.id; }) : 1;
               const typeLabel = characterTypeLabel(character, layerIndex);
 
-              fillStrokeRoundedRect(ctx, slotX, sy, slotW, slotH, 12, "#ffffff", "#eaecef", 1);
+              // 오른쪽: 역할(색 점) + 전투력
+              const powerW = text(formatPower(character.power), px + partyW - 4, cy + 0.5, "600 13px " + fontFamily, C.inkSoft, "right", "middle");
+              const roleLabel = ROLE_LABEL[role];
+              const roleW = measure(roleLabel, "600 12px " + fontFamily);
+              const roleX = px + partyW - 4 - powerW - 16 - roleW;
+              text(roleLabel, roleX, cy + 0.5, "600 12px " + fontFamily, roleColor[role], "left", "middle");
+              dot(roleX - 9, cy, 3.5, roleColor[role]);
 
-              // Slot number badge
-              fillStrokeRoundedRect(ctx, slotX + 10, sy + 11, 24, 24, 8, locked ? "#222933" : "#f2f4f6", null);
-              ctx.fillStyle = locked ? "#ffffff" : "#6b7684";
-              ctx.font = "800 10.5px " + fontFamily;
-              ctx.textAlign = "center";
-              ctx.textBaseline = "middle";
-              ctx.fillText(String(slotIndex + 1), slotX + 22, sy + 23.5);
-
-              // Right side: Combat power + Role tag
-              const powerText = formatPower(character.power);
-              ctx.font = "700 12.5px " + fontFamily;
-              const powerW = ctx.measureText(powerText).width;
-              ctx.fillStyle = "#333d4b";
-              ctx.textAlign = "right";
-              ctx.textBaseline = "middle";
-              ctx.fillText(powerText, slotX + slotW - 12, sy + 23.5);
-
-              const roleText = ROLE_LABEL[role];
-              ctx.font = "700 10px " + fontFamily;
-              const rolePillW = Math.ceil(ctx.measureText(roleText).width + 12);
-              const rolePillX = slotX + slotW - 12 - powerW - 9 - rolePillW;
-              drawCanvasPill(ctx, rolePillX, sy + 13, roleText, "700 10px " + fontFamily, "#f2f4f6", "#6b7684", 6, 20, 6);
-
-              // Left side: Name + Job tag (with icon) + Main/Alt tag (guaranteed no collision with right side)
-              const nameStartX = slotX + 43;
-              const rightBoundary = rolePillX - 8;
+              // 왼쪽: 이름 · 직업(아이콘) · 본캐/부캐 — 오른쪽과 겹치지 않게 이름을 줄임
+              const nameX = px + 30;
+              const rightBoundary = roleX - 20;
               const jobIconImg = JOB_CANVAS_IMAGES[character.job];
-              const jobIconSize = jobIconImg ? 15 : 0;
-              const jobIconGap = jobIconImg ? 4 : 0;
-              const jobPadL = jobIconImg ? 5 : 6;
-              const jobPadR = 6;
-              ctx.font = "700 10.5px " + fontFamily;
-              const jobPillW = Math.ceil(jobPadL + jobIconSize + jobIconGap + ctx.measureText(character.job).width + jobPadR);
-              ctx.font = "700 10px " + fontFamily;
-              const typePillW = Math.ceil(ctx.measureText(typeLabel).width + 12);
-              const maxNameW = Math.max(40, rightBoundary - nameStartX - jobPillW - typePillW - 12);
-
-              ctx.font = "800 13.5px " + fontFamily;
+              const jobIconW = jobIconImg ? 20 : 0;
+              const jobW = jobIconW + measure(character.job, "500 12.5px " + fontFamily);
+              const typeFont = character.isMain ? "600 11px " + fontFamily : "500 11.5px " + fontFamily;
+              const typeW = measure(typeLabel, typeFont) + (character.isMain ? 10 : 0);
+              const maxNameW = Math.max(40, rightBoundary - nameX - 10 - jobW - 8 - typeW);
+              ctx.font = "600 14px " + fontFamily;
               const drawnName = truncateCanvasText(ctx, character.name, maxNameW);
-              const drawnNameW = ctx.measureText(drawnName).width;
-              ctx.fillStyle = "#191f28";
-              ctx.textAlign = "left";
-              ctx.textBaseline = "middle";
-              ctx.fillText(drawnName, nameStartX, sy + 23.5);
+              const nameW = text(drawnName, nameX, cy + 0.5, "600 14px " + fontFamily, C.ink, "left", "middle");
 
-              const jobX = nameStartX + drawnNameW + 7;
-              fillStrokeRoundedRect(ctx, jobX, sy + 13, jobPillW, 20, 7, "#f2f4f6", null, 0);
+              let jx = nameX + nameW + 10;
               if (jobIconImg) {
-                ctx.drawImage(jobIconImg, jobX + jobPadL, sy + 13 + (20 - jobIconSize) / 2, jobIconSize, jobIconSize);
+                ctx.drawImage(jobIconImg, jx, cy - 8, 16, 16);
+                jx += jobIconW;
               }
-              ctx.fillStyle = "#333d4b";
-              ctx.font = "700 10.5px " + fontFamily;
-              ctx.textAlign = "left";
-              ctx.textBaseline = "middle";
-              ctx.fillText(character.job, jobX + jobPadL + jobIconSize + jobIconGap, sy + 23.5);
-              drawCanvasPill(
-                ctx,
-                jobX + jobPillW + 5,
-                sy + 13,
-                typeLabel,
-                "700 10px " + fontFamily,
-                character.isMain ? "#f6f1e6" : "#f2f4f6",
-                character.isMain ? "#855d24" : "#6b7684",
-                6,
-                20,
-                7
-              );
+              jx += text(character.job, jx, cy + 0.5, "500 12.5px " + fontFamily, C.inkSoft, "left", "middle") + 8;
+              if (character.isMain) {
+                drawCanvasPill(ctx, jx, cy - 9, typeLabel, typeFont, C.mainBg, C.mainFg, 5, 18, 4);
+              } else {
+                text(typeLabel, jx, cy + 0.5, typeFont, C.muted, "left", "middle");
+              }
             }
 
-            // Party footer (avg combat power)
-            const footY = slotsStartY + 5 * slotH + 4 * slotGap + 11;
-            ctx.beginPath();
-            ctx.moveTo(px + 16, footY);
-            ctx.lineTo(px + partyW - 16, footY);
-            ctx.strokeStyle = "#eaecef";
-            ctx.lineWidth = 1;
-            ctx.stroke();
-
-            ctx.textBaseline = "middle";
-            ctx.textAlign = "left";
-            ctx.fillStyle = "#6b7684";
-            ctx.font = "600 11px " + fontFamily;
-            ctx.fillText("파티 평균 전투력", px + 16, footY + 17);
-
-            ctx.textAlign = "right";
-            ctx.fillStyle = partyAvgPower ? "#191f28" : "#8b95a1";
-            ctx.font = "800 12px " + fontFamily;
-            ctx.fillText(partyAvgPower ? formatPower(partyAvgPower) : "-", px + partyW - 16, footY + 17);
+            // 파티 평균 전투력
+            const footY = slotsStartY + 5 * slotH;
+            hLine(px, px + partyW, footY, C.line, 1);
+            text("파티 평균 전투력", px, footY + 22, "500 12px " + fontFamily, C.muted, "left", "middle");
+            text(partyAvgPower ? formatPower(partyAvgPower) : "-", px + partyW - 4, footY + 22, "700 13px " + fontFamily, partyAvgPower ? C.ink : C.subtle, "right", "middle");
           });
 
           cursorY += GROUP_H + GROUP_GAP;
         });
 
-        // Footer
-        const bottomY = totalH - 24 - FOOTER_H;
-        ctx.beginPath();
-        ctx.moveTo(PAD, bottomY);
-        ctx.lineTo(W - PAD, bottomY);
-        ctx.strokeStyle = "#e5e8eb";
-        ctx.lineWidth = 1;
-        ctx.stroke();
-
-        ctx.fillStyle = "#8b95a1";
-        ctx.font = "600 11px " + fontFamily;
-        ctx.textBaseline = "middle";
-        ctx.textAlign = "left";
-        ctx.fillText("아이온2 편의 메이커 · " + sectionName + " 편성 요약", PAD, bottomY + 20);
-        ctx.textAlign = "right";
-        ctx.fillText("PNG 공유 카드 · " + dateInfo.display, W - PAD, bottomY + 20);
+        // 바닥글
+        const bottomY = totalH - BOTTOM_PAD - FOOTER_H;
+        hLine(PAD, W - PAD, bottomY, C.line, 1);
+        text("아이온2 편의 메이커 · " + sectionName + " 편성 요약", PAD, bottomY + 21, "500 11.5px " + fontFamily, C.subtle, "left", "middle");
+        text("conveniencemaker.vercel.app · " + dateInfo.display, W - PAD, bottomY + 21, "500 11.5px " + fontFamily, C.subtle, "right", "middle");
 
         const scopeSuffix = scopeValue === "all" ? "전체그룹" : (selectedIndices[0] + 1) + "그룹";
         return {
@@ -3842,11 +3725,12 @@
             "ok"
           );
         };
-        if (Object.keys(JOB_CANVAS_IMAGES).length < JOBS.length) {
-          jobImagesReadyPromise.then(draw);
-        } else {
-          draw();
-        }
+        // 캔버스는 웹폰트를 스스로 불러오지 않으므로, 그릴 글자가 든 서브셋을 먼저 받아 둔다 (느린 망이면 1.5초 뒤 대체 글꼴로 그림)
+        const fontSample = characters().map(function (c) { return c.name; }).join("") + (currentSection().departureNote || "") + "아이온2 편의 메이커 무스펠 비탄 파티 편성표 요약 그룹 본캐 부캐 탱커 딜러 힐러 빈 자리 전투력 평균 기준 제한 없음 이상 계정 캐릭터 출발 안내 집합 예정 시각 대상 인원 명 개 0123456789 ·/";
+        const fontsReady = document.fonts && document.fonts.load
+          ? Promise.race([document.fonts.load("16px \"Pretendard Variable\"", fontSample).catch(function () {}), new Promise(function (resolve) { setTimeout(resolve, 1500); })])
+          : Promise.resolve();
+        Promise.all([jobImagesReadyPromise, fontsReady]).then(draw);
       }
 
       function openImageExportDialog(initialScope) {
