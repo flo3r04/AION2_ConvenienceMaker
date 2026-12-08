@@ -206,7 +206,7 @@
     .summary-value small { margin-left: 3px; color: var(--subtle); font-size: 15px; font-weight: 600; letter-spacing: 0; }
     .hero-stat.accent .summary-value { color: var(--blue-text); }
 
-    .layout { display: grid; grid-template-columns: minmax(340px, 400px) minmax(0, 1fr); align-items: stretch; gap: 20px; }
+    .layout { display: grid; grid-template-columns: minmax(360px, 440px) minmax(0, 1fr); align-items: stretch; gap: 20px; }
     /* 왼쪽 = 등록·명단 작업대(어두운 바탕), 오른쪽 = 편성판 */
     .left-column { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 14px; border-radius: 20px; background: var(--sidebar); }
     .left-column > *, .planner > * { flex-shrink: 0; }
@@ -294,7 +294,7 @@
     .filter-main-btn { max-width: 128px; padding: 0 8px; font-size: 12.5px; }
     .filter-main-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .filter-main-btn .job-icon { width: 14px; height: 14px; }
-    .roster-items { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; padding: 0 22px 22px; }
+    .roster-items { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; padding: 0 14px 14px; }
     .account-group { flex: 0 0 auto; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); transition: border-color .15s var(--ease); }
     .account-group.eligible-account { border-color: var(--blue-border); box-shadow: 0 0 0 1px var(--blue-border); }
     .account-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 8px 9px 14px; border-bottom: 1px solid var(--line); background: var(--surface); }
@@ -321,6 +321,16 @@
     .drag-ghost { position: fixed; z-index: 9999; left: 0; top: 0; pointer-events: none; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--blue); border-radius: var(--radius-sm); background: var(--paper); box-shadow: var(--shadow-pop); color: var(--ink); font-size: 14px; font-weight: 700; white-space: nowrap; will-change: transform; animation: ghostPop .14s var(--ease) both; }
     .candidate-check { width: 17px; height: 17px; margin: 0; accent-color: var(--blue); cursor: pointer; }
     .character-main { display: flex; align-items: center; gap: 4px 8px; min-width: 0; flex-wrap: wrap; }
+    /* 명단 행은 고정 칸: 1줄 = 이름 · 수정/배치, 2줄 = 직업 · 본/부캐 · 전투력 · 참여 상태 */
+    .account-group .character-row { grid-template-columns: 18px 70px 52px 56px minmax(0, 1fr) auto; gap: 4px 6px; }
+    .account-group .character-main { display: contents; }
+    .account-group .candidate-check { grid-row: 1 / 3; grid-column: 1; }
+    .account-group .character-name { grid-row: 1; grid-column: 2 / 6; max-width: none; }
+    .account-group .roster-row-actions { grid-row: 1; grid-column: 6; }
+    .account-group .character-row .job-tag { grid-row: 2; grid-column: 2; min-width: 0; overflow: hidden; }
+    .account-group .character-row .type-tag { grid-row: 2; grid-column: 3; justify-self: start; }
+    .account-group .character-row .power { grid-row: 2; grid-column: 4; justify-self: end; }
+    .account-group .assignment-tag, .account-group .eligible-tag { grid-row: 2; grid-column: 5 / 7; justify-self: end; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
     .character-name { max-width: 140px; overflow: hidden; font-size: 15px; font-weight: 700; color: var(--ink); text-overflow: ellipsis; white-space: nowrap; }
     .job-tag, .type-tag { display: inline-flex; align-items: center; gap: 4px; min-height: 22px; padding: 0; border-radius: 0; background: transparent; color: var(--ink-soft); font-size: 13.5px; font-weight: 600; white-space: nowrap; }
     .job-tag.has-icon { padding: 0; }
@@ -683,7 +693,7 @@
     @media (max-width: 1200px) {
       .topbar { padding: 0 20px; }
       .app { padding: 22px 20px 48px; }
-      .layout { grid-template-columns: minmax(320px, 370px) minmax(0, 1fr); gap: 16px; }
+      .layout { grid-template-columns: minmax(360px, 440px) minmax(0, 1fr); gap: 16px; }
       .planner-top { padding: 20px; }
       .parties { grid-template-columns: 1fr; }
       .party-card + .party-card { border-left: 0; border-top: 1px solid var(--line); }
@@ -707,6 +717,8 @@
       .layout { grid-template-columns: 1fr; }
       .roster-panel { position: static; max-height: none; }
       .roster-items { max-height: 480px; }
+      .account-group .candidate-check { grid-row: 1 / 4; }
+      .account-group .assignment-tag, .account-group .eligible-tag { grid-row: 3; grid-column: 2 / 7; justify-self: start; }
       .planner-top { padding: 16px; }
       .dungeon-tabs { display: flex; }
       .dungeon-tab { flex: 1; min-width: 0; }
