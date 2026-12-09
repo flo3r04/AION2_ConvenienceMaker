@@ -882,7 +882,7 @@
         </div>
         <div class="groups" id="groups"></div>
         <div class="planner-foot">
-          <span class="local-note">등록한 명단과 편성은 이 기기에 자동 저장됩니다. <button class="version-foot-btn" id="foot-open-changelog" type="button" title="업데이트 내역 보기">v1.7.0</button></span>
+          <span class="local-note">등록한 명단과 편성은 이 기기에 자동 저장됩니다. <button class="version-foot-btn" id="foot-open-changelog" type="button" title="업데이트 내역 보기">v1.7.1</button></span>
           <button class="button small danger" id="reset-all" type="button">전체 데이터 초기화</button>
         </div>
       </section>
@@ -1026,7 +1026,7 @@
       </div>
       <div class="changelog-list" id="changelog-list"></div>
       <div class="changelog-footer">
-        <span class="changelog-ver-foot" id="changelog-current-foot">현재 버전 v1.7.0</span>
+        <span class="changelog-ver-foot" id="changelog-current-foot">현재 버전 v1.7.1</span>
         <button class="button small" id="cancel-changelog" type="button">닫기</button>
       </div>
     </div>
@@ -3879,8 +3879,19 @@
         }
       });
 
-      const APP_VERSION = "v1.7.0";
+      const APP_VERSION = "v1.7.1";
       const CHANGELOG_ENTRIES = [
+        {
+          version: "v1.7.1",
+          date: "12.09",
+          year: "2026",
+          summary: "화면 다듬기",
+          notes: [
+            { tag: "ui", label: "디자인", text: "상단 소개 영역을 간결하게 줄이고 현황 숫자를 한 줄로 정리" },
+            { tag: "ui", label: "디자인", text: "상단 바를 단색으로 바꾸고 카드 모서리를 덜 둥글게 조정" },
+            { tag: "imp", label: "개선", text: "그룹 제목의 장식 배지와 중복 안내 문구 정리" }
+          ]
+        },
         {
           version: "v1.7.0",
           date: "12.09",
