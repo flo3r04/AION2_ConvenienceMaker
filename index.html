@@ -6,7 +6,7 @@
   <meta name="theme-color" id="meta-theme-color" content="#ffffff">
   <title>아이온2 편의 메이커</title>
   <meta name="description" content="아이온2 무스펠·비탄 파티를 본캐·부캐 명단으로 자동 편성하고, 편성표를 PNG로 공유하는 무료 편의 도구.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1c1a'/%3E%3Cg fill='%23fff'%3E%3Crect x='5.5' y='8' width='3' height='16' rx='1'/%3E%3Crect x='10' y='12' width='3' height='12' rx='1'/%3E%3Crect x='14.5' y='12' width='3' height='12' rx='1'/%3E%3Crect x='19' y='16' width='3' height='8' rx='1'/%3E%3Crect x='23.5' y='16' width='3' height='8' rx='1'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235e6ad2'/%3E%3Cg fill='%23fff'%3E%3Crect x='5.5' y='8' width='3' height='16' rx='1'/%3E%3Crect x='10' y='12' width='3' height='12' rx='1'/%3E%3Crect x='14.5' y='12' width='3' height='12' rx='1'/%3E%3Crect x='19' y='16' width='3' height='8' rx='1'/%3E%3Crect x='23.5' y='16' width='3' height='8' rx='1'/%3E%3C/g%3E%3C/svg%3E">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="아이온2 편의 메이커">
   <meta property="og:title" content="아이온2 편의 메이커 · 파티 자동 편성">
@@ -31,31 +31,31 @@
     /* 디자인 방향: 회색 바탕 위 흰 카드. 글자는 크고 진하게, 색은 직업과 주요 동작(파랑)에만 */
     :root {
       color-scheme: light;
-      --ink: #1d1c1a;
-      --ink-soft: #3a3835;
-      --muted: #5c5953;
-      --subtle: #77736c;
-      --placeholder: #9a958c;
-      --canvas: #f3f1ec;
-      --sidebar: #e8e5de;
-      --paper: #fffdf9;
-      --surface: #f8f6f2;
-      --surface-2: #f0ede7;
-      --surface-hover: #e6e2da;
+      --ink: #1b1d22;
+      --ink-soft: #3a3f48;
+      --muted: #5b616e;
+      --subtle: #767c88;
+      --placeholder: #9aa0ab;
+      --canvas: #f1f2f5;
+      --sidebar: #e7e9ee;
+      --paper: #ffffff;
+      --surface: #f8f9fb;
+      --surface-2: #f1f2f5;
+      --surface-hover: #e6e8ed;
       --topbar-bg: var(--paper);
-      --line: #e6e2da;
-      --line-soft: #f0ede7;
-      --line-strong: #d3cec4;
-      --cta: #1d1c1a;
-      --cta-hover: #3a3835;
-      --cta-fg: #fffdf9;
-      --accent: #1d1c1a;
-      --accent-hover: #3a3835;
-      --accent-soft: #ece8e0;
-      --accent-soft-hover: #e2ddd3;
-      --accent-text: #1d1c1a;
-      --accent-border: #bdb6a9;
-      --accent-ring: rgba(29, 28, 26, .18);
+      --line: #e4e6eb;
+      --line-soft: #eef0f3;
+      --line-strong: #d0d4dc;
+      --cta: #5e6ad2;
+      --cta-hover: #4f5bc4;
+      --cta-fg: #ffffff;
+      --accent: #5e6ad2;
+      --accent-hover: #4f5bc4;
+      --accent-soft: #eef0fd;
+      --accent-soft-hover: #e2e5fb;
+      --accent-text: #4651b8;
+      --accent-border: #c3c8f3;
+      --accent-ring: rgba(94, 106, 210, .25);
       --main-bg: #fff3d1;
       --main-fg: #8a5a00;
       --tank-bg: #f0ebff;
@@ -68,8 +68,8 @@
       --status-open-fg: #4e5968;
       --status-review-bg: #fff3d1;
       --status-review-fg: #8a5a00;
-      --status-progress-bg: #ece8e0;
-      --status-progress-fg: #3a3835;
+      --status-progress-bg: #eef0fd;
+      --status-progress-fg: #4651b8;
       --status-done-bg: #e3f6ec;
       --status-done-fg: #0b7a46;
       --status-hold-bg: #f2eff7;
@@ -78,11 +78,11 @@
       --red-soft: #feeceb;
       --red-fg: #b42318;
       --tab-pill-bg: var(--paper);
-      --shadow: 0 1px 2px rgba(29, 28, 26, .04);
-      --shadow-pop: 0 16px 40px rgba(29, 28, 26, .16), 0 0 0 1px rgba(29, 28, 26, .06);
-      --backdrop-bg: rgba(29, 28, 26, .45);
-      --toast-bg: #1d1c1a;
-      --toast-fg: #fffdf9;
+      --shadow: 0 1px 2px rgba(27, 29, 34, .04);
+      --shadow-pop: 0 16px 40px rgba(27, 29, 34, .16), 0 0 0 1px rgba(27, 29, 34, .06);
+      --backdrop-bg: rgba(27, 29, 34, .45);
+      --toast-bg: #1b1d22;
+      --toast-fg: #ffffff;
       --radius: 12px;
       --radius-sm: 8px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -91,31 +91,31 @@
     }
     html[data-theme="dark"] {
       color-scheme: dark;
-      --ink: #f2efe9;
-      --ink-soft: #d9d5cc;
-      --muted: #b3ada2;
-      --subtle: #8f897e;
-      --placeholder: #6f6a61;
-      --canvas: #121110;
-      --sidebar: #191816;
-      --paper: #1f1e1b;
-      --surface: #252420;
-      --surface-2: #2c2a26;
-      --surface-hover: #36332e;
+      --ink: #eeeff2;
+      --ink-soft: #d2d4da;
+      --muted: #a9adb7;
+      --subtle: #878b96;
+      --placeholder: #686c76;
+      --canvas: #0f1012;
+      --sidebar: #141518;
+      --paper: #191a1e;
+      --surface: #1f2025;
+      --surface-2: #26272d;
+      --surface-hover: #2f3037;
       --topbar-bg: var(--sidebar);
-      --line: #2f2d29;
-      --line-soft: #272522;
-      --line-strong: #423f39;
-      --cta: #f2efe9;
-      --cta-hover: #fbf9f4;
-      --cta-fg: #151412;
-      --accent: #f2efe9;
-      --accent-hover: #fbf9f4;
-      --accent-soft: rgba(242, 239, 233, .10);
-      --accent-soft-hover: rgba(242, 239, 233, .16);
-      --accent-text: #f2efe9;
-      --accent-border: rgba(242, 239, 233, .40);
-      --accent-ring: rgba(242, 239, 233, .28);
+      --line: #2a2b31;
+      --line-soft: #222328;
+      --line-strong: #3a3c44;
+      --cta: #8a93f2;
+      --cta-hover: #a1a9f5;
+      --cta-fg: #0d1030;
+      --accent: #8a93f2;
+      --accent-hover: #a1a9f5;
+      --accent-soft: rgba(138, 147, 242, .16);
+      --accent-soft-hover: rgba(138, 147, 242, .26);
+      --accent-text: #b4baf7;
+      --accent-border: rgba(138, 147, 242, .45);
+      --accent-ring: rgba(138, 147, 242, .32);
       --main-bg: rgba(245, 190, 80, .16);
       --main-fg: #f5c56a;
       --tank-bg: rgba(170, 145, 255, .17);
@@ -128,8 +128,8 @@
       --status-open-fg: #c4cad2;
       --status-review-bg: rgba(245, 190, 80, .16);
       --status-review-fg: #f5c56a;
-      --status-progress-bg: rgba(242, 239, 233, .10);
-      --status-progress-fg: #d9d5cc;
+      --status-progress-bg: rgba(138, 147, 242, .16);
+      --status-progress-fg: #b4baf7;
       --status-done-bg: rgba(70, 200, 140, .16);
       --status-done-fg: #5fd69d;
       --status-hold-bg: rgba(154, 130, 204, .18);
@@ -141,8 +141,8 @@
       --shadow: none;
       --shadow-pop: 0 18px 44px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .06);
       --backdrop-bg: rgba(0, 0, 0, .62);
-      --toast-bg: #f2efe9;
-      --toast-fg: #151412;
+      --toast-bg: #eeeff2;
+      --toast-fg: #0f1012;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -365,7 +365,7 @@
     .planner-top { padding: 22px 24px 20px; }
     .dungeon-tabs { position: relative; display: inline-flex; gap: 0; margin: 0 0 18px; padding: 4px; border-radius: 12px; background: var(--surface-2); }
     /* JS가 활성 탭 위치로 옮겨 주는 요소: 흰 바탕 선택 표시 */
-    .dungeon-tab-pill { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; border-radius: 9px; background: var(--tab-pill-bg); box-shadow: 0 1px 3px rgba(29, 28, 26, .12); pointer-events: none; transition: transform .26s var(--ease), width .26s var(--ease); opacity: 0; }
+    .dungeon-tab-pill { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; border-radius: 9px; background: var(--tab-pill-bg); box-shadow: 0 1px 3px rgba(27, 29, 34, .12); pointer-events: none; transition: transform .26s var(--ease), width .26s var(--ease); opacity: 0; }
     .dungeon-tab-pill.ready { opacity: 1; }
     .dungeon-tab { position: relative; z-index: 1; min-width: 104px; padding: 9px 20px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-size: 16px; font-weight: 700; transition: color .18s var(--ease); }
     .dungeon-tab:hover { color: var(--ink); }
@@ -3502,10 +3502,10 @@
         const fontFamily = '"Pretendard Variable", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif';
         // 사이트 라이트 테마와 같은 구성: 회색 바탕 + 흰 카드, 색은 직업 이름(과 본캐 배지)에만
         const C = {
-          canvas: "#f3f1ec", paper: "#fffdf9", surface: "#f8f6f2", chip: "#f0ede7",
-          ink: "#1d1c1a", inkSoft: "#3a3835", muted: "#5c5953", subtle: "#77736c",
-          placeholder: "#9a958c", line: "#e6e2da", lineStrong: "#d3cec4",
-          blueText: "#1d1c1a", blueBorder: "#bdb6a9", brand: "#1d1c1a", mainBg: "#fff3d1", mainFg: "#8a5a00"
+          canvas: "#f1f2f5", paper: "#ffffff", surface: "#f8f9fb", chip: "#f1f2f5",
+          ink: "#1b1d22", inkSoft: "#3a3f48", muted: "#5b616e", subtle: "#767c88",
+          placeholder: "#9aa0ab", line: "#e4e6eb", lineStrong: "#d0d4dc",
+          blueText: "#4651b8", blueBorder: "#c3c8f3", brand: "#5e6ad2", mainBg: "#fff3d1", mainFg: "#8a5a00"
         };
         const ROLE_SHORT_LABEL = { tank: "탱커", dps: "딜러", healer: "힐러" };
 
