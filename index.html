@@ -882,7 +882,7 @@
         </div>
         <div class="groups" id="groups"></div>
         <div class="planner-foot">
-          <span class="local-note">등록한 명단과 편성은 이 기기에 자동 저장됩니다. <button class="version-foot-btn" id="foot-open-changelog" type="button" title="업데이트 내역 보기">v1.7.1</button></span>
+          <span class="local-note">등록한 명단과 편성은 이 기기에 자동 저장됩니다. <button class="version-foot-btn" id="foot-open-changelog" type="button" title="업데이트 내역 보기">v1.8.0</button></span>
           <button class="button small danger" id="reset-all" type="button">전체 데이터 초기화</button>
         </div>
       </section>
@@ -1026,7 +1026,7 @@
       </div>
       <div class="changelog-list" id="changelog-list"></div>
       <div class="changelog-footer">
-        <span class="changelog-ver-foot" id="changelog-current-foot">현재 버전 v1.7.1</span>
+        <span class="changelog-ver-foot" id="changelog-current-foot">현재 버전 v1.8.0</span>
         <button class="button small" id="cancel-changelog" type="button">닫기</button>
       </div>
     </div>
@@ -3879,8 +3879,19 @@
         }
       });
 
-      const APP_VERSION = "v1.7.1";
+      const APP_VERSION = "v1.8.0";
       const CHANGELOG_ENTRIES = [
+        {
+          version: "v1.8.0",
+          date: "12.09",
+          year: "2026",
+          summary: "새 색상 테마",
+          notes: [
+            { tag: "ui", label: "디자인", text: "대표색을 인디고로 바꾸고 바탕을 더 밝고 깨끗하게 정리" },
+            { tag: "ui", label: "디자인", text: "다크 모드 색감을 새 대표색에 맞춰 조정" },
+            { tag: "ui", label: "디자인", text: "PNG 공유 이미지와 사이트 아이콘 색상도 새 테마로 변경" }
+          ]
+        },
         {
           version: "v1.7.1",
           date: "12.09",
