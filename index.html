@@ -884,7 +884,7 @@
         </div>
         <div class="groups" id="groups"></div>
         <div class="planner-foot">
-          <span class="local-note">등록한 명단과 편성은 이 기기에 자동 저장됩니다. <button class="version-foot-btn" id="foot-open-changelog" type="button" title="업데이트 내역 보기">v1.8.0</button></span>
+          <span class="local-note">등록한 명단과 편성은 이 기기에 자동 저장됩니다. <button class="version-foot-btn" id="foot-open-changelog" type="button" title="업데이트 내역 보기">v1.8.1</button></span>
           <button class="button small danger" id="reset-all" type="button">전체 데이터 초기화</button>
         </div>
       </section>
@@ -1028,7 +1028,7 @@
       </div>
       <div class="changelog-list" id="changelog-list"></div>
       <div class="changelog-footer">
-        <span class="changelog-ver-foot" id="changelog-current-foot">현재 버전 v1.8.0</span>
+        <span class="changelog-ver-foot" id="changelog-current-foot">현재 버전 v1.8.1</span>
         <button class="button small" id="cancel-changelog" type="button">닫기</button>
       </div>
     </div>
@@ -3881,8 +3881,18 @@
         }
       });
 
-      const APP_VERSION = "v1.8.0";
+      const APP_VERSION = "v1.8.1";
       const CHANGELOG_ENTRIES = [
+        {
+          version: "v1.8.1",
+          date: "12.17",
+          year: "2026",
+          summary: "부캐릭터 직업 선택 UI 수정",
+          notes: [
+            { tag: "imp", label: "수정", text: "부캐릭터가 여러 명일 때 위쪽 부캐릭터의 직업 선택 드롭다운이 아래 카드에 가려지던 문제 수정" },
+            { tag: "imp", label: "개선", text: "직업 선택 드롭다운 높이를 조정해 9개 직업이 한눈에 보이도록 개선" }
+          ]
+        },
         {
           version: "v1.8.0",
           date: "12.09",
