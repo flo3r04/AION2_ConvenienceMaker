@@ -156,7 +156,7 @@
     button:focus-visible, [role="tab"]:focus-visible, .group-heading:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     @keyframes smoothReveal { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes softFade { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes softDrop { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes softDrop { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
     @keyframes dialogReveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes ghostPop { from { opacity: 0; scale: 0.96; } to { opacity: 1; scale: 1; } }
     .anim-reveal { animation: smoothReveal .2s var(--ease) both; }
@@ -223,6 +223,7 @@
     .field input:focus, .field select:focus, .target-select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring); }
     .field input::placeholder { color: var(--placeholder); }
     .job-picker { position: relative; width: 100%; }
+    .job-picker.open { z-index: 35; }
     .job-picker-native { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); border: 0; pointer-events: none; }
     .job-picker-trigger { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; height: 44px; padding: 0 12px 0 13px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); outline: none; background: var(--paper); color: var(--ink); font-size: 15px; text-align: left; transition: border-color .14s var(--ease), box-shadow .14s var(--ease); }
     .job-picker-trigger:hover { border-color: var(--subtle); }
@@ -232,7 +233,7 @@
     .job-picker-value .job-icon { width: 20px; height: 20px; }
     .job-picker-caret { flex: 0 0 auto; width: 12px; height: 12px; color: var(--muted); transition: transform .18s var(--ease); }
     .job-picker.open .job-picker-caret { transform: rotate(180deg); }
-    .job-picker-menu { display: none; position: absolute; z-index: 30; top: calc(100% + 6px); right: 0; min-width: 100%; width: 200px; padding: 6px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); box-shadow: var(--shadow-pop); max-height: 340px; overflow-y: auto; }
+    .job-picker-menu { display: none; position: absolute; z-index: 30; top: calc(100% + 6px); right: 0; min-width: 100%; width: 200px; padding: 6px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); box-shadow: var(--shadow-pop); max-height: min(400px, 60vh); overflow-y: auto; }
     .job-picker.open .job-picker-menu { display: grid; gap: 2px; animation: softDrop .14s var(--ease) both; }
     .job-picker-option { display: flex; align-items: center; gap: 9px; width: 100%; padding: 9px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--ink-soft); font-size: 14px; font-weight: 600; text-align: left; transition: background .12s var(--ease), color .12s var(--ease); }
     .job-picker-option:hover { background: var(--surface-2); color: var(--ink); }
@@ -240,7 +241,8 @@
     .job-picker-option .job-icon { width: 20px; height: 20px; }
     .job-picker-option small { margin-left: auto; color: var(--subtle); font-size: 12px; font-weight: 600; }
     .alt-list { display: grid; gap: 8px; }
-    .alt-entry { position: relative; padding: 14px 14px 2px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); animation: softDrop .16s var(--ease) both; }
+    .alt-entry { position: relative; padding: 14px 14px 2px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); animation: softDrop .16s var(--ease) backwards; }
+    .alt-entry:has(.job-picker.open) { z-index: 35; }
     .alt-entry-head { display: flex; align-items: center; justify-content: space-between; margin: -2px 0 8px; color: var(--ink-soft); font-size: 13px; font-weight: 700; }
     .mini-remove { width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--subtle); font-size: 18px; line-height: 1; transition: background .14s, color .14s; }
     .mini-remove:hover { background: var(--red-soft); color: var(--red); }
